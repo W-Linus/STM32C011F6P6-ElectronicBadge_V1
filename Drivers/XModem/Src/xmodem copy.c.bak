@@ -1,0 +1,279 @@
+#include "xmodem.h"
+#include <stdio.h>
+
+extern UART_HandleTypeDef XMODEM_UART;
+volatile uint8_t xmodemDownloadMode = 0;
+volatile uint8_t xmodemDownloadingFlag = 0;
+
+static void xmodemDelay(uint32_t ms){
+    HAL_Delay(ms);
+}
+
+static void xmodemSendResponse(uint8_t response){
+    HAL_UART_Transmit(&XMODEM_UART, &response, 1, HAL_MAX_DELAY);
+}
+
+static uint16_t xmodemCalcCRC16(uint8_t *payload)
+{
+    uint16_t crc = 0x0000;
+    uint16_t poly = 0x1021;
+
+    for (int i = 0; i < 128; i++)   // 128 字节
+    {
+        crc ^= (uint16_t)(payload[i] << 8);
+
+        for (int bit = 0; bit < 8; bit++)
+        {
+            if (crc & 0x8000)
+                crc = (crc << 1) ^ poly;
+            else
+                crc <<= 1;
+        }
+    }
+    return crc & 0xFFFF;
+}
+
+static void xmodemSave2Flash(uint8_t *data, uint32_t packNo){
+    uint32_t flashAddr = (packNo-1) * 128;  // 修正：128字节对齐
+    W25QXX_WriteData(flashAddr, data, 128);
+}
+
+/// @brief 验证XModem单数据包有效性
+/// @param hmodem 
+/// @param data 
+/// @return 0-数据包有效 1-序列号错误 2-CRC错误
+static uint8_t xmodemVerifyPack(XModem_Handle_t *hmodem, uint8_t *data, uint8_t *payload){
+    /*Step1 Judge Pack serno and its complement*/
+    uint8_t packSerno = *(data+1);
+    uint8_t packSernoComplement = *(data+2);
+
+    if((packSerno + packSernoComplement) != 0xFF){
+        hmodem->sequence_errors++;
+        return 1;  // 序列号错误
+    }
+    
+    /*Step2 CRC16 Verify*/
+    uint16_t xmodemCRCFromPack = 0;
+    xmodemCRCFromPack = (uint16_t)*(data+131) << 8 | (uint16_t)*(data+132);
+
+    if(xmodemCalcCRC16(payload) != xmodemCRCFromPack){
+        hmodem->crc_errors++;
+        return 2;  // CRC错误
+    }
+    
+    return 0;  // 数据包有效
+}
+
+/// @brief 处理单个数据包
+/// @param hmodem 
+/// @param packet 完整数据包（133字节）
+static void xmodemHandlePacket(XModem_Handle_t *hmodem, uint8_t *packet){
+    uint8_t response = 0;
+    uint8_t packSerno = packet[1];
+    uint8_t payload[128];
+    memcpy(payload, packet+3, 128);
+    
+    // 验证数据包
+    uint8_t verifyResult = xmodemVerifyPack(hmodem, packet, payload);
+    
+    if(verifyResult == 0){
+        // 数据包有效
+        if(packSerno == hmodem->expected_block){
+            // 是期望的包
+            xmodemSave2Flash(payload, packSerno);
+            hmodem->bytes_received += 128;
+            hmodem->bytes_written += 128;
+            hmodem->total_packets++;
+            hmodem->expected_block = (packSerno + 1) & 0xFF;  // 递增，处理回绕
+            hmodem->flash_address += 128;
+            
+            response = XMODEM_ACK;
+            printf("Packet %d received OK\r\n", packSerno);
+        }
+        else if(packSerno == ((hmodem->expected_block - 1) & 0xFF)){
+            // 重复包，可能是之前的ACK丢失
+            hmodem->duplicate_packets++;
+            response = XMODEM_ACK;
+            printf("Duplicate packet %d\r\n", packSerno);
+        }
+        else{
+            // 序列号错误
+            response = XMODEM_NAK;
+            printf("Sequence error: expected %d, got %d\r\n", 
+                   hmodem->expected_block, packSerno);
+        }
+    }
+    else if(verifyResult == 1){
+        // 序列号错误
+        response = XMODEM_NAK;
+        printf("Packet sequence error\r\n");
+    }
+    else if(verifyResult == 2){
+        // CRC错误
+        response = XMODEM_NAK;
+        printf("CRC error\r\n");
+    }
+    
+    xmodemSendResponse(response);
+    hmodem->retry_count = 0;  // 重置重试计数
+}
+
+void xmodemInit(XModem_Handle_t *hmodem, uint8_t *data){
+    memset(hmodem, 0, sizeof(XModem_Handle_t));
+    hmodem->state = XM_STATE_WAIT_SOH;
+    hmodem->max_retries = MAX_RETRIES;
+    hmodem->timeout_counter = TIMEOUT_MS;
+    hmodem->expected_block = 1;  // 期望的第一个包序列号
+    hmodem->flash_address = 0;   // Flash起始地址
+
+    printf("Erasing flash......\r\n");
+    W25QXX_ChipErase();
+    printf("Erase finished!\r\n");
+    printf("Entering XModem Download Mode...\r\n");
+    HAL_UART_Receive_DMA(&XMODEM_UART, data, 133);
+    
+    xmodemDownloadMode = 1;
+    
+    // 发送'C'启动CRC模式传输
+    xmodemSendResponse(XMODEM_CRC);
+}
+
+void xmodemWaitTimeOut(XModem_Handle_t *hmodem){
+    if (hmodem->state == XM_STATE_IDLE || 
+        hmodem->state == XM_STATE_COMPLETE ||
+        hmodem->state == XM_STATE_ERROR ||
+        hmodem->state == XM_STATE_CANCELED) {
+        return;
+    }
+
+    hmodem->timeout_count++;
+    hmodem->retry_count++;
+
+    if(hmodem->retry_count > MAX_RETRIES){
+        hmodem->state = XM_STATE_ERROR;
+        hmodem->error = XM_ERROR_TIMEOUT;
+        xmodemSendResponse(XMODEM_CAN);
+        xmodemSendResponse(XMODEM_CAN);  // 发送两次CAN
+        printf("No response... Transfer canceled\r\n");
+        xmodemDownloadMode = 0;
+        return;
+    }
+
+    switch(hmodem->state){
+        case XM_STATE_WAIT_SOH:
+            xmodemSendResponse(XMODEM_CRC);
+            printf("Waiting for start of transmission...\r\n");
+            break;
+
+        case XM_STATE_RECEIVING:
+            xmodemSendResponse(XMODEM_NAK);
+            printf("Timeout, requesting retransmission...\r\n");
+            break;
+
+        case XM_STATE_WAIT_EOT:
+            xmodemSendResponse(XMODEM_ACK);
+            printf("Waiting for EOT...\r\n");
+            break;
+    }
+}
+
+void xmodemProcessData(XModem_Handle_t *hmodem, uint8_t *data){
+    uint8_t firstByte = data[0];
+    uint8_t response = 0;
+    
+    switch(hmodem->state){
+        case XM_STATE_WAIT_SOH:
+            if(firstByte == XMODEM_SOH){
+                hmodem->state = XM_STATE_RECEIVING;
+                xmodemHandlePacket(hmodem, data);
+            }
+            else if(firstByte == XMODEM_EOT){
+                // 空文件传输
+                response = XMODEM_ACK;
+                xmodemSendResponse(response);
+                hmodem->state = XM_STATE_COMPLETE;
+                xmodemDownloadMode = 0;
+                printf("Empty file transfer complete\r\n");
+            }
+            else if(firstByte == XMODEM_CAN){
+                hmodem->state = XM_STATE_CANCELED;
+                hmodem->error = XM_ERROR_CANCELED;
+                xmodemDownloadMode = 0;
+                printf("Transfer canceled by sender\r\n");
+            }
+            break;
+            
+        case XM_STATE_RECEIVING:
+            if(firstByte == XMODEM_SOH){
+                xmodemHandlePacket(hmodem, data);
+            }
+            else if(firstByte == XMODEM_EOT){
+                response = XMODEM_ACK;
+                xmodemSendResponse(response);
+                hmodem->state = XM_STATE_COMPLETE;
+                xmodemDownloadMode = 0;
+                
+                printf("\r\nXModem transfer complete!\r\n");
+                printf("Bytes received: %lu\r\n", hmodem->bytes_received);
+                printf("Packets received: %lu\r\n", hmodem->total_packets);
+                printf("Duplicate packets: %lu\r\n", hmodem->duplicate_packets);
+                printf("CRC errors: %lu\r\n", hmodem->crc_errors);
+                printf("Sequence errors: %lu\r\n", hmodem->sequence_errors);
+            }
+            else if(firstByte == XMODEM_CAN){
+                response = XMODEM_ACK;
+                xmodemSendResponse(response);
+                hmodem->state = XM_STATE_CANCELED;
+                hmodem->error = XM_ERROR_CANCELED;
+                xmodemDownloadMode = 0;
+                printf("Transfer canceled by sender\r\n");
+            }
+            else{
+                response = XMODEM_NAK;
+                xmodemSendResponse(response);
+                printf("Invalid packet start byte: 0x%02X\r\n", firstByte);
+            }
+            break;
+            
+        default:
+            break;
+    }
+    
+    // 重新启动DMA接收
+    if(xmodemDownloadMode){
+        HAL_UART_Receive_DMA(&XMODEM_UART, data, 133);
+    }
+}
+
+/// @brief 取消XModem传输
+/// @param hmodem 
+void xmodemCancel(XModem_Handle_t *hmodem){
+    xmodemSendResponse(XMODEM_CAN);
+    xmodemSendResponse(XMODEM_CAN);
+    hmodem->state = XM_STATE_CANCELED;
+    hmodem->error = XM_ERROR_CANCELED;
+    xmodemDownloadMode = 0;
+    printf("XModem transfer canceled\r\n");
+}
+
+/// @brief 获取XModem传输状态
+/// @param hmodem 
+/// @return 当前状态
+XModem_State_t xmodemGetState(XModem_Handle_t *hmodem){
+    return hmodem->state;
+}
+
+/// @brief 获取传输统计信息
+/// @param hmodem 
+void xmodemGetStats(XModem_Handle_t *hmodem){
+    printf("\r\n=== XModem Transfer Statistics ===\r\n");
+    printf("State: %d\r\n", hmodem->state);
+    printf("Bytes received: %lu\r\n", hmodem->bytes_received);
+    printf("Bytes written: %lu\r\n", hmodem->bytes_written);
+    printf("Total packets: %lu\r\n", hmodem->total_packets);
+    printf("Duplicate packets: %lu\r\n", hmodem->duplicate_packets);
+    printf("CRC errors: %lu\r\n", hmodem->crc_errors);
+    printf("Sequence errors: %lu\r\n", hmodem->sequence_errors);
+    printf("Timeout count: %lu\r\n", hmodem->timeout_count);
+    printf("===================================\r\n");
+}

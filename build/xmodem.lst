@@ -1,0 +1,2408 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"xmodem.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/XModem/Src/xmodem.c"
+  18              		.section	.text.xmodemCalcCRC16,"ax",%progbits
+  19              		.align	1
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	xmodemCalcCRC16:
+  25              	.LVL0:
+  26              	.LFB347:
+   1:Drivers/XModem/Src/xmodem.c **** #include "xmodem.h"
+   2:Drivers/XModem/Src/xmodem.c **** #include <stdio.h>
+   3:Drivers/XModem/Src/xmodem.c **** 
+   4:Drivers/XModem/Src/xmodem.c **** extern UART_HandleTypeDef XMODEM_UART;
+   5:Drivers/XModem/Src/xmodem.c **** volatile uint8_t xmodemDownloadMode = 0;
+   6:Drivers/XModem/Src/xmodem.c **** volatile uint8_t xmodemDownloadingFlag = 0;
+   7:Drivers/XModem/Src/xmodem.c **** volatile uint8_t xmodemNewPackComingFlag = 0;
+   8:Drivers/XModem/Src/xmodem.c **** 
+   9:Drivers/XModem/Src/xmodem.c **** static void xmodemDelay(uint32_t ms){
+  10:Drivers/XModem/Src/xmodem.c ****     HAL_Delay(ms);
+  11:Drivers/XModem/Src/xmodem.c **** }
+  12:Drivers/XModem/Src/xmodem.c **** 
+  13:Drivers/XModem/Src/xmodem.c **** static void xmodemSendResponse(uint8_t response){
+  14:Drivers/XModem/Src/xmodem.c ****     HAL_UART_Transmit(&XMODEM_UART, &response, 1, HAL_MAX_DELAY);
+  15:Drivers/XModem/Src/xmodem.c **** }
+  16:Drivers/XModem/Src/xmodem.c **** 
+  17:Drivers/XModem/Src/xmodem.c **** /*
+  18:Drivers/XModem/Src/xmodem.c **** static uint16_t xmodemCalcCRC16(uint8_t *payload)
+  19:Drivers/XModem/Src/xmodem.c **** {
+  20:Drivers/XModem/Src/xmodem.c ****     uint16_t crc = 0x0000;
+  21:Drivers/XModem/Src/xmodem.c ****     uint16_t poly = 0x1021;
+  22:Drivers/XModem/Src/xmodem.c **** 
+  23:Drivers/XModem/Src/xmodem.c ****     for (int i = 0; i < 128; i++)   // 128 字节
+  24:Drivers/XModem/Src/xmodem.c ****     {
+  25:Drivers/XModem/Src/xmodem.c ****         crc ^= (uint16_t)(payload[i] << 8);
+  26:Drivers/XModem/Src/xmodem.c **** 
+  27:Drivers/XModem/Src/xmodem.c ****         for (int bit = 0; bit < 8; bit++)
+  28:Drivers/XModem/Src/xmodem.c ****         {
+  29:Drivers/XModem/Src/xmodem.c ****             if (crc & 0x8000)
+  30:Drivers/XModem/Src/xmodem.c ****                 crc = (crc << 1) ^ poly;
+  31:Drivers/XModem/Src/xmodem.c ****             else
+  32:Drivers/XModem/Src/xmodem.c ****                 crc <<= 1;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 2
+
+
+  33:Drivers/XModem/Src/xmodem.c ****         }
+  34:Drivers/XModem/Src/xmodem.c ****     }
+  35:Drivers/XModem/Src/xmodem.c ****     return crc & 0xFFFF;
+  36:Drivers/XModem/Src/xmodem.c **** }
+  37:Drivers/XModem/Src/xmodem.c **** */
+  38:Drivers/XModem/Src/xmodem.c **** 
+  39:Drivers/XModem/Src/xmodem.c **** static uint16_t xmodemCalcCRC16(uint8_t *payload)
+  40:Drivers/XModem/Src/xmodem.c **** {
+  27              		.loc 1 40 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		.loc 1 40 1 is_stmt 0 view .LVU1
+  32 0000 10B5     		push	{r4, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+  37 0002 0400     		movs	r4, r0
+  41:Drivers/XModem/Src/xmodem.c ****     static const uint16_t crc_table[256] = {
+  38              		.loc 1 41 5 is_stmt 1 view .LVU2
+  42:Drivers/XModem/Src/xmodem.c ****         0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50A5, 0x60C6, 0x70E7,
+  43:Drivers/XModem/Src/xmodem.c ****         0x8108, 0x9129, 0xA14A, 0xB16B, 0xC18C, 0xD1AD, 0xE1CE, 0xF1EF,
+  44:Drivers/XModem/Src/xmodem.c ****         0x1231, 0x0210, 0x3273, 0x2252, 0x52B5, 0x4294, 0x72F7, 0x62D6,
+  45:Drivers/XModem/Src/xmodem.c ****         0x9339, 0x8318, 0xB37B, 0xA35A, 0xD3BD, 0xC39C, 0xF3FF, 0xE3DE,
+  46:Drivers/XModem/Src/xmodem.c ****         0x2462, 0x3443, 0x0420, 0x1401, 0x64E6, 0x74C7, 0x44A4, 0x5485,
+  47:Drivers/XModem/Src/xmodem.c ****         0xA56A, 0xB54B, 0x8528, 0x9509, 0xE5EE, 0xF5CF, 0xC5AC, 0xD58D,
+  48:Drivers/XModem/Src/xmodem.c ****         0x3653, 0x2672, 0x1611, 0x0630, 0x76D7, 0x66F6, 0x5695, 0x46B4,
+  49:Drivers/XModem/Src/xmodem.c ****         0xB75B, 0xA77A, 0x9719, 0x8738, 0xF7DF, 0xE7FE, 0xD79D, 0xC7BC,
+  50:Drivers/XModem/Src/xmodem.c ****         0x48C4, 0x58E5, 0x6886, 0x78A7, 0x0840, 0x1861, 0x2802, 0x3823,
+  51:Drivers/XModem/Src/xmodem.c ****         0xC9CC, 0xD9ED, 0xE98E, 0xF9AF, 0x8948, 0x9969, 0xA90A, 0xB92B,
+  52:Drivers/XModem/Src/xmodem.c ****         0x5AF5, 0x4AD4, 0x7AB7, 0x6A96, 0x1A71, 0x0A50, 0x3A33, 0x2A12,
+  53:Drivers/XModem/Src/xmodem.c ****         0xDBFD, 0xCBDC, 0xFBBF, 0xEB9E, 0x9B79, 0x8B58, 0xBB3B, 0xAB1A,
+  54:Drivers/XModem/Src/xmodem.c ****         0x6CA6, 0x7C87, 0x4CE4, 0x5CC5, 0x2C22, 0x3C03, 0x0C60, 0x1C41,
+  55:Drivers/XModem/Src/xmodem.c ****         0xEDAE, 0xFD8F, 0xCDEC, 0xDDCD, 0xAD2A, 0xBD0B, 0x8D68, 0x9D49,
+  56:Drivers/XModem/Src/xmodem.c ****         0x7E97, 0x6EB6, 0x5ED5, 0x4EF4, 0x3E13, 0x2E32, 0x1E51, 0x0E70,
+  57:Drivers/XModem/Src/xmodem.c ****         0xFF9F, 0xEFBE, 0xDFDD, 0xCFFC, 0xBF1B, 0xAF3A, 0x9F59, 0x8F78,
+  58:Drivers/XModem/Src/xmodem.c ****         0x9188, 0x81A9, 0xB1CA, 0xA1EB, 0xD10C, 0xC12D, 0xF14E, 0xE16F,
+  59:Drivers/XModem/Src/xmodem.c ****         0x1080, 0x00A1, 0x30C2, 0x20E3, 0x5004, 0x4025, 0x7046, 0x6067,
+  60:Drivers/XModem/Src/xmodem.c ****         0x83B9, 0x9398, 0xA3FB, 0xB3DA, 0xC33D, 0xD31C, 0xE37F, 0xF35E,
+  61:Drivers/XModem/Src/xmodem.c ****         0x02B1, 0x1290, 0x22F3, 0x32D2, 0x4235, 0x5214, 0x6277, 0x7256,
+  62:Drivers/XModem/Src/xmodem.c ****         0xB5EA, 0xA5CB, 0x95A8, 0x8589, 0xF56E, 0xE54F, 0xD52C, 0xC50D,
+  63:Drivers/XModem/Src/xmodem.c ****         0x34E2, 0x24C3, 0x14A0, 0x0481, 0x7466, 0x6447, 0x5424, 0x4405,
+  64:Drivers/XModem/Src/xmodem.c ****         0xA7DB, 0xB7FA, 0x8799, 0x97B8, 0xE75F, 0xF77E, 0xC71D, 0xD73C,
+  65:Drivers/XModem/Src/xmodem.c ****         0x26D3, 0x36F2, 0x0691, 0x16B0, 0x6657, 0x7676, 0x4615, 0x5634,
+  66:Drivers/XModem/Src/xmodem.c ****         0xD94C, 0xC96D, 0xF90E, 0xE92F, 0x99C8, 0x89E9, 0xB98A, 0xA9AB,
+  67:Drivers/XModem/Src/xmodem.c ****         0x5844, 0x4865, 0x7806, 0x6827, 0x18C0, 0x08E1, 0x3882, 0x28A3,
+  68:Drivers/XModem/Src/xmodem.c ****         0xCB7D, 0xDB5C, 0xEB3F, 0xFB1E, 0x8BF9, 0x9BD8, 0xABBB, 0xBB9A,
+  69:Drivers/XModem/Src/xmodem.c ****         0x4A75, 0x5A54, 0x6A37, 0x7A16, 0x0AF1, 0x1AD0, 0x2AB3, 0x3A92,
+  70:Drivers/XModem/Src/xmodem.c ****         0xFD2E, 0xED0F, 0xDD6C, 0xCD4D, 0xBDAA, 0xAD8B, 0x9DE8, 0x8DC9,
+  71:Drivers/XModem/Src/xmodem.c ****         0x7C26, 0x6C07, 0x5C64, 0x4C45, 0x3CA2, 0x2C83, 0x1CE0, 0x0CC1,
+  72:Drivers/XModem/Src/xmodem.c ****         0xEF1F, 0xFF3E, 0xCF5D, 0xDF7C, 0xAF9B, 0xBFBA, 0x8FD9, 0x9FF8,
+  73:Drivers/XModem/Src/xmodem.c ****         0x6E17, 0x7E36, 0x4E55, 0x5E74, 0x2E93, 0x3EB2, 0x0ED1, 0x1EF0
+  74:Drivers/XModem/Src/xmodem.c ****     };
+  75:Drivers/XModem/Src/xmodem.c ****     
+  76:Drivers/XModem/Src/xmodem.c ****     uint16_t crc = 0x0000;
+  39              		.loc 1 76 5 view .LVU3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 3
+
+
+  40              	.LVL1:
+  77:Drivers/XModem/Src/xmodem.c ****     
+  78:Drivers/XModem/Src/xmodem.c ****     for (int i = 0; i < 128; i++)
+  41              		.loc 1 78 5 view .LVU4
+  42              	.LBB2:
+  43              		.loc 1 78 10 view .LVU5
+  44              		.loc 1 78 14 is_stmt 0 view .LVU6
+  45 0004 0022     		movs	r2, #0
+  46              	.LBE2:
+  76:Drivers/XModem/Src/xmodem.c ****     
+  47              		.loc 1 76 14 view .LVU7
+  48 0006 0020     		movs	r0, #0
+  49              	.LVL2:
+  50              	.LBB3:
+  51              		.loc 1 78 5 view .LVU8
+  52 0008 09E0     		b	.L2
+  53              	.LVL3:
+  54              	.L3:
+  79:Drivers/XModem/Src/xmodem.c ****     {
+  80:Drivers/XModem/Src/xmodem.c ****         crc = (crc << 8) ^ crc_table[((crc >> 8) ^ payload[i]) & 0xFF];
+  55              		.loc 1 80 9 is_stmt 1 view .LVU9
+  56              		.loc 1 80 44 is_stmt 0 view .LVU10
+  57 000a 030A     		lsrs	r3, r0, #8
+  58              		.loc 1 80 59 view .LVU11
+  59 000c A15C     		ldrb	r1, [r4, r2]
+  60              		.loc 1 80 64 view .LVU12
+  61 000e 4B40     		eors	r3, r1
+  62              		.loc 1 80 37 view .LVU13
+  63 0010 0449     		ldr	r1, .L4
+  64 0012 5B00     		lsls	r3, r3, #1
+  65 0014 5B5A     		ldrh	r3, [r3, r1]
+  66 0016 0002     		lsls	r0, r0, #8
+  67              	.LVL4:
+  68              		.loc 1 80 37 view .LVU14
+  69 0018 80B2     		uxth	r0, r0
+  70              		.loc 1 80 13 view .LVU15
+  71 001a 5840     		eors	r0, r3
+  72              	.LVL5:
+  78:Drivers/XModem/Src/xmodem.c ****     {
+  73              		.loc 1 78 31 is_stmt 1 discriminator 3 view .LVU16
+  74 001c 0132     		adds	r2, r2, #1
+  75              	.LVL6:
+  76              	.L2:
+  78:Drivers/XModem/Src/xmodem.c ****     {
+  77              		.loc 1 78 23 discriminator 1 view .LVU17
+  78 001e 7F2A     		cmp	r2, #127
+  79 0020 F3DD     		ble	.L3
+  80              	.LBE3:
+  81:Drivers/XModem/Src/xmodem.c ****     }
+  82:Drivers/XModem/Src/xmodem.c ****     
+  83:Drivers/XModem/Src/xmodem.c ****     return crc;
+  81              		.loc 1 83 5 view .LVU18
+  84:Drivers/XModem/Src/xmodem.c **** }
+  82              		.loc 1 84 1 is_stmt 0 view .LVU19
+  83              		@ sp needed
+  84              	.LVL7:
+  85              		.loc 1 84 1 view .LVU20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 4
+
+
+  86 0022 10BD     		pop	{r4, pc}
+  87              	.L5:
+  88              		.align	2
+  89              	.L4:
+  90 0024 00000000 		.word	crc_table.0
+  91              		.cfi_endproc
+  92              	.LFE347:
+  94              		.section	.text.xmodemVerifyPack,"ax",%progbits
+  95              		.align	1
+  96              		.syntax unified
+  97              		.code	16
+  98              		.thumb_func
+ 100              	xmodemVerifyPack:
+ 101              	.LVL8:
+ 102              	.LFB350:
+  85:Drivers/XModem/Src/xmodem.c **** 
+  86:Drivers/XModem/Src/xmodem.c **** static void xmodemSave2Flash(uint8_t *data, uint32_t addr){
+  87:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;  // 修正：128字节对齐
+  88:Drivers/XModem/Src/xmodem.c ****     W25QXX_WriteData(addr, data, 128);
+  89:Drivers/XModem/Src/xmodem.c **** }
+  90:Drivers/XModem/Src/xmodem.c **** 
+  91:Drivers/XModem/Src/xmodem.c **** static void xmodemReadfromFlash(uint8_t *data, uint32_t addr){
+  92:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;
+  93:Drivers/XModem/Src/xmodem.c ****     W25QXX_ReadData(addr, data, 128);
+  94:Drivers/XModem/Src/xmodem.c **** }
+  95:Drivers/XModem/Src/xmodem.c **** 
+  96:Drivers/XModem/Src/xmodem.c **** /// @brief 验证XModem单数据包有效性
+  97:Drivers/XModem/Src/xmodem.c **** /// @param hmodem 
+  98:Drivers/XModem/Src/xmodem.c **** /// @param data 
+  99:Drivers/XModem/Src/xmodem.c **** /// @return 0-数据包有效 1-序列号错误 2-CRC错误
+ 100:Drivers/XModem/Src/xmodem.c **** static uint8_t xmodemVerifyPack(XModem_Handle_t *hmodem, uint8_t *data, uint8_t *payload){
+ 103              		.loc 1 100 90 is_stmt 1 view -0
+ 104              		.cfi_startproc
+ 105              		@ args = 0, pretend = 0, frame = 0
+ 106              		@ frame_needed = 0, uses_anonymous_args = 0
+ 107              		.loc 1 100 90 is_stmt 0 view .LVU22
+ 108 0000 70B5     		push	{r4, r5, r6, lr}
+ 109              	.LCFI1:
+ 110              		.cfi_def_cfa_offset 16
+ 111              		.cfi_offset 4, -16
+ 112              		.cfi_offset 5, -12
+ 113              		.cfi_offset 6, -8
+ 114              		.cfi_offset 14, -4
+ 115 0002 0400     		movs	r4, r0
+ 116 0004 1000     		movs	r0, r2
+ 117              	.LVL9:
+ 101:Drivers/XModem/Src/xmodem.c ****     /*Step1 Judge Pack serno and its complement*/
+ 102:Drivers/XModem/Src/xmodem.c ****     uint8_t packSerno = *(data+1);
+ 118              		.loc 1 102 5 is_stmt 1 view .LVU23
+ 119              		.loc 1 102 13 is_stmt 0 view .LVU24
+ 120 0006 4B78     		ldrb	r3, [r1, #1]
+ 121              	.LVL10:
+ 103:Drivers/XModem/Src/xmodem.c ****     uint8_t packSernoComplement = *(data+2);
+ 122              		.loc 1 103 5 is_stmt 1 view .LVU25
+ 123              		.loc 1 103 13 is_stmt 0 view .LVU26
+ 124 0008 8A78     		ldrb	r2, [r1, #2]
+ 125              	.LVL11:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 5
+
+
+ 104:Drivers/XModem/Src/xmodem.c **** 
+ 105:Drivers/XModem/Src/xmodem.c ****     if((packSerno + packSernoComplement) != 0xFF){
+ 126              		.loc 1 105 5 is_stmt 1 view .LVU27
+ 127              		.loc 1 105 19 is_stmt 0 view .LVU28
+ 128 000a 9B18     		adds	r3, r3, r2
+ 129              		.loc 1 105 7 view .LVU29
+ 130 000c FF2B     		cmp	r3, #255
+ 131 000e 04D0     		beq	.L7
+ 106:Drivers/XModem/Src/xmodem.c ****         hmodem->sequence_errors++;
+ 132              		.loc 1 106 9 is_stmt 1 view .LVU30
+ 133              		.loc 1 106 15 is_stmt 0 view .LVU31
+ 134 0010 A36A     		ldr	r3, [r4, #40]
+ 135              		.loc 1 106 32 view .LVU32
+ 136 0012 0133     		adds	r3, r3, #1
+ 137 0014 A362     		str	r3, [r4, #40]
+ 138              	.LVL12:
+ 107:Drivers/XModem/Src/xmodem.c ****         return 1;  // 序列号错误
+ 139              		.loc 1 107 9 is_stmt 1 view .LVU33
+ 140              		.loc 1 107 16 is_stmt 0 view .LVU34
+ 141 0016 0120     		movs	r0, #1
+ 142              	.LVL13:
+ 143              	.L8:
+ 108:Drivers/XModem/Src/xmodem.c ****     }
+ 109:Drivers/XModem/Src/xmodem.c **** 
+ 110:Drivers/XModem/Src/xmodem.c ****     /*Step2 CRC16 Verify*/
+ 111:Drivers/XModem/Src/xmodem.c ****     uint16_t xmodemCRCFromPack = 0;
+ 112:Drivers/XModem/Src/xmodem.c ****     xmodemCRCFromPack = (uint16_t)*(data+131) << 8 | (uint16_t)*(data+132);
+ 113:Drivers/XModem/Src/xmodem.c **** 
+ 114:Drivers/XModem/Src/xmodem.c ****     if(xmodemCalcCRC16(payload) != xmodemCRCFromPack){
+ 115:Drivers/XModem/Src/xmodem.c ****         hmodem->crc_errors++;
+ 116:Drivers/XModem/Src/xmodem.c ****         return 2;  // CRC错误
+ 117:Drivers/XModem/Src/xmodem.c ****     }
+ 118:Drivers/XModem/Src/xmodem.c **** 
+ 119:Drivers/XModem/Src/xmodem.c ****     return 0;  // 数据包有效
+ 120:Drivers/XModem/Src/xmodem.c **** }
+ 144              		.loc 1 120 1 view .LVU35
+ 145              		@ sp needed
+ 146              	.LVL14:
+ 147              		.loc 1 120 1 view .LVU36
+ 148 0018 70BD     		pop	{r4, r5, r6, pc}
+ 149              	.LVL15:
+ 150              	.L7:
+ 111:Drivers/XModem/Src/xmodem.c ****     xmodemCRCFromPack = (uint16_t)*(data+131) << 8 | (uint16_t)*(data+132);
+ 151              		.loc 1 111 5 is_stmt 1 view .LVU37
+ 112:Drivers/XModem/Src/xmodem.c **** 
+ 152              		.loc 1 112 5 view .LVU38
+ 112:Drivers/XModem/Src/xmodem.c **** 
+ 153              		.loc 1 112 35 is_stmt 0 view .LVU39
+ 154 001a 8323     		movs	r3, #131
+ 155 001c CB5C     		ldrb	r3, [r1, r3]
+ 112:Drivers/XModem/Src/xmodem.c **** 
+ 156              		.loc 1 112 64 view .LVU40
+ 157 001e 8422     		movs	r2, #132
+ 158 0020 8D5C     		ldrb	r5, [r1, r2]
+ 112:Drivers/XModem/Src/xmodem.c **** 
+ 159              		.loc 1 112 52 view .LVU41
+ 160 0022 1B02     		lsls	r3, r3, #8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 6
+
+
+ 112:Drivers/XModem/Src/xmodem.c **** 
+ 161              		.loc 1 112 23 view .LVU42
+ 162 0024 1D43     		orrs	r5, r3
+ 163              	.LVL16:
+ 114:Drivers/XModem/Src/xmodem.c ****         hmodem->crc_errors++;
+ 164              		.loc 1 114 5 is_stmt 1 view .LVU43
+ 114:Drivers/XModem/Src/xmodem.c ****         hmodem->crc_errors++;
+ 165              		.loc 1 114 8 is_stmt 0 view .LVU44
+ 166 0026 FFF7FEFF 		bl	xmodemCalcCRC16
+ 167              	.LVL17:
+ 114:Drivers/XModem/Src/xmodem.c ****         hmodem->crc_errors++;
+ 168              		.loc 1 114 7 discriminator 1 view .LVU45
+ 169 002a A842     		cmp	r0, r5
+ 170 002c 01D1     		bne	.L10
+ 119:Drivers/XModem/Src/xmodem.c **** }
+ 171              		.loc 1 119 12 view .LVU46
+ 172 002e 0020     		movs	r0, #0
+ 173 0030 F2E7     		b	.L8
+ 174              	.L10:
+ 115:Drivers/XModem/Src/xmodem.c ****         return 2;  // CRC错误
+ 175              		.loc 1 115 9 is_stmt 1 view .LVU47
+ 115:Drivers/XModem/Src/xmodem.c ****         return 2;  // CRC错误
+ 176              		.loc 1 115 15 is_stmt 0 view .LVU48
+ 177 0032 636A     		ldr	r3, [r4, #36]
+ 115:Drivers/XModem/Src/xmodem.c ****         return 2;  // CRC错误
+ 178              		.loc 1 115 27 view .LVU49
+ 179 0034 0133     		adds	r3, r3, #1
+ 180 0036 6362     		str	r3, [r4, #36]
+ 116:Drivers/XModem/Src/xmodem.c ****     }
+ 181              		.loc 1 116 9 is_stmt 1 view .LVU50
+ 116:Drivers/XModem/Src/xmodem.c ****     }
+ 182              		.loc 1 116 16 is_stmt 0 view .LVU51
+ 183 0038 0220     		movs	r0, #2
+ 184 003a EDE7     		b	.L8
+ 185              		.cfi_endproc
+ 186              	.LFE350:
+ 188              		.section	.text.xmodemSendResponse,"ax",%progbits
+ 189              		.align	1
+ 190              		.syntax unified
+ 191              		.code	16
+ 192              		.thumb_func
+ 194              	xmodemSendResponse:
+ 195              	.LVL18:
+ 196              	.LFB346:
+  13:Drivers/XModem/Src/xmodem.c ****     HAL_UART_Transmit(&XMODEM_UART, &response, 1, HAL_MAX_DELAY);
+ 197              		.loc 1 13 49 is_stmt 1 view -0
+ 198              		.cfi_startproc
+ 199              		@ args = 0, pretend = 0, frame = 8
+ 200              		@ frame_needed = 0, uses_anonymous_args = 0
+  13:Drivers/XModem/Src/xmodem.c ****     HAL_UART_Transmit(&XMODEM_UART, &response, 1, HAL_MAX_DELAY);
+ 201              		.loc 1 13 49 is_stmt 0 view .LVU53
+ 202 0000 00B5     		push	{lr}
+ 203              	.LCFI2:
+ 204              		.cfi_def_cfa_offset 4
+ 205              		.cfi_offset 14, -4
+ 206 0002 83B0     		sub	sp, sp, #12
+ 207              	.LCFI3:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 7
+
+
+ 208              		.cfi_def_cfa_offset 16
+ 209 0004 6B46     		mov	r3, sp
+ 210 0006 D91D     		adds	r1, r3, #7
+ 211 0008 0870     		strb	r0, [r1]
+  14:Drivers/XModem/Src/xmodem.c **** }
+ 212              		.loc 1 14 5 is_stmt 1 view .LVU54
+ 213 000a 0123     		movs	r3, #1
+ 214 000c 0348     		ldr	r0, .L12
+ 215              	.LVL19:
+  14:Drivers/XModem/Src/xmodem.c **** }
+ 216              		.loc 1 14 5 is_stmt 0 view .LVU55
+ 217 000e 5B42     		rsbs	r3, r3, #0
+ 218 0010 0122     		movs	r2, #1
+ 219 0012 FFF7FEFF 		bl	HAL_UART_Transmit
+ 220              	.LVL20:
+  15:Drivers/XModem/Src/xmodem.c **** 
+ 221              		.loc 1 15 1 view .LVU56
+ 222 0016 03B0     		add	sp, sp, #12
+ 223              		@ sp needed
+ 224 0018 00BD     		pop	{pc}
+ 225              	.L13:
+ 226 001a C046     		.align	2
+ 227              	.L12:
+ 228 001c 00000000 		.word	huart1
+ 229              		.cfi_endproc
+ 230              	.LFE346:
+ 232              		.section	.text.xmodemReadfromFlash,"ax",%progbits
+ 233              		.align	1
+ 234              		.syntax unified
+ 235              		.code	16
+ 236              		.thumb_func
+ 238              	xmodemReadfromFlash:
+ 239              	.LVL21:
+ 240              	.LFB349:
+  91:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;
+ 241              		.loc 1 91 62 is_stmt 1 view -0
+ 242              		.cfi_startproc
+ 243              		@ args = 0, pretend = 0, frame = 0
+ 244              		@ frame_needed = 0, uses_anonymous_args = 0
+  91:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;
+ 245              		.loc 1 91 62 is_stmt 0 view .LVU58
+ 246 0000 10B5     		push	{r4, lr}
+ 247              	.LCFI4:
+ 248              		.cfi_def_cfa_offset 8
+ 249              		.cfi_offset 4, -8
+ 250              		.cfi_offset 14, -4
+ 251 0002 0300     		movs	r3, r0
+ 252 0004 0800     		movs	r0, r1
+ 253              	.LVL22:
+  93:Drivers/XModem/Src/xmodem.c **** }
+ 254              		.loc 1 93 5 is_stmt 1 view .LVU59
+ 255 0006 8022     		movs	r2, #128
+ 256 0008 1900     		movs	r1, r3
+ 257              	.LVL23:
+  93:Drivers/XModem/Src/xmodem.c **** }
+ 258              		.loc 1 93 5 is_stmt 0 view .LVU60
+ 259 000a FFF7FEFF 		bl	W25QXX_ReadData
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 8
+
+
+ 260              	.LVL24:
+  94:Drivers/XModem/Src/xmodem.c **** 
+ 261              		.loc 1 94 1 view .LVU61
+ 262              		@ sp needed
+ 263 000e 10BD     		pop	{r4, pc}
+ 264              		.cfi_endproc
+ 265              	.LFE349:
+ 267              		.section	.text.xmodemSave2Flash,"ax",%progbits
+ 268              		.align	1
+ 269              		.syntax unified
+ 270              		.code	16
+ 271              		.thumb_func
+ 273              	xmodemSave2Flash:
+ 274              	.LVL25:
+ 275              	.LFB348:
+  86:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;  // 修正：128字节对齐
+ 276              		.loc 1 86 59 is_stmt 1 view -0
+ 277              		.cfi_startproc
+ 278              		@ args = 0, pretend = 0, frame = 0
+ 279              		@ frame_needed = 0, uses_anonymous_args = 0
+  86:Drivers/XModem/Src/xmodem.c ****     //uint32_t flashAddr = (packNo-1) * 128;  // 修正：128字节对齐
+ 280              		.loc 1 86 59 is_stmt 0 view .LVU63
+ 281 0000 10B5     		push	{r4, lr}
+ 282              	.LCFI5:
+ 283              		.cfi_def_cfa_offset 8
+ 284              		.cfi_offset 4, -8
+ 285              		.cfi_offset 14, -4
+ 286 0002 0300     		movs	r3, r0
+ 287 0004 0800     		movs	r0, r1
+ 288              	.LVL26:
+  88:Drivers/XModem/Src/xmodem.c **** }
+ 289              		.loc 1 88 5 is_stmt 1 view .LVU64
+ 290 0006 8022     		movs	r2, #128
+ 291 0008 1900     		movs	r1, r3
+ 292              	.LVL27:
+  88:Drivers/XModem/Src/xmodem.c **** }
+ 293              		.loc 1 88 5 is_stmt 0 view .LVU65
+ 294 000a FFF7FEFF 		bl	W25QXX_WriteData
+ 295              	.LVL28:
+  89:Drivers/XModem/Src/xmodem.c **** 
+ 296              		.loc 1 89 1 view .LVU66
+ 297              		@ sp needed
+ 298 000e 10BD     		pop	{r4, pc}
+ 299              		.cfi_endproc
+ 300              	.LFE348:
+ 302              		.section	.text.xmodemHandlePacket,"ax",%progbits
+ 303              		.align	1
+ 304              		.syntax unified
+ 305              		.code	16
+ 306              		.thumb_func
+ 308              	xmodemHandlePacket:
+ 309              	.LVL29:
+ 310              	.LFB351:
+ 121:Drivers/XModem/Src/xmodem.c **** 
+ 122:Drivers/XModem/Src/xmodem.c **** /// @brief 处理单个数据包
+ 123:Drivers/XModem/Src/xmodem.c **** /// @param hmodem 
+ 124:Drivers/XModem/Src/xmodem.c **** /// @param packet 完整数据包（133字节）
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 9
+
+
+ 125:Drivers/XModem/Src/xmodem.c **** static void xmodemHandlePacket(XModem_Handle_t *hmodem, uint8_t *packet){
+ 311              		.loc 1 125 73 is_stmt 1 view -0
+ 312              		.cfi_startproc
+ 313              		@ args = 0, pretend = 0, frame = 264
+ 314              		@ frame_needed = 0, uses_anonymous_args = 0
+ 315              		.loc 1 125 73 is_stmt 0 view .LVU68
+ 316 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 317              	.LCFI6:
+ 318              		.cfi_def_cfa_offset 20
+ 319              		.cfi_offset 4, -20
+ 320              		.cfi_offset 5, -16
+ 321              		.cfi_offset 6, -12
+ 322              		.cfi_offset 7, -8
+ 323              		.cfi_offset 14, -4
+ 324 0002 C3B0     		sub	sp, sp, #268
+ 325              	.LCFI7:
+ 326              		.cfi_def_cfa_offset 288
+ 327 0004 0400     		movs	r4, r0
+ 328 0006 0D00     		movs	r5, r1
+ 126:Drivers/XModem/Src/xmodem.c ****     uint8_t response = 0;
+ 329              		.loc 1 126 5 is_stmt 1 view .LVU69
+ 330              	.LVL30:
+ 127:Drivers/XModem/Src/xmodem.c ****     uint8_t packSerno = packet[1];
+ 331              		.loc 1 127 5 view .LVU70
+ 332              		.loc 1 127 13 is_stmt 0 view .LVU71
+ 333 0008 4F78     		ldrb	r7, [r1, #1]
+ 334              	.LVL31:
+ 128:Drivers/XModem/Src/xmodem.c ****     volatile uint8_t payload[129];
+ 335              		.loc 1 128 5 is_stmt 1 view .LVU72
+ 129:Drivers/XModem/Src/xmodem.c ****     volatile uint8_t verifyPayload[129];
+ 336              		.loc 1 129 5 view .LVU73
+ 130:Drivers/XModem/Src/xmodem.c **** 
+ 131:Drivers/XModem/Src/xmodem.c ****     memset(payload,0,129);
+ 337              		.loc 1 131 5 view .LVU74
+ 338 000a 21AE     		add	r6, sp, #132
+ 339 000c 8122     		movs	r2, #129
+ 340 000e 0021     		movs	r1, #0
+ 341              	.LVL32:
+ 342              		.loc 1 131 5 is_stmt 0 view .LVU75
+ 343 0010 3000     		movs	r0, r6
+ 344              	.LVL33:
+ 345              		.loc 1 131 5 view .LVU76
+ 346 0012 FFF7FEFF 		bl	memset
+ 347              	.LVL34:
+ 132:Drivers/XModem/Src/xmodem.c ****     memset(verifyPayload,0,129);
+ 348              		.loc 1 132 5 is_stmt 1 view .LVU77
+ 349 0016 8122     		movs	r2, #129
+ 350 0018 0021     		movs	r1, #0
+ 351 001a 6846     		mov	r0, sp
+ 352 001c FFF7FEFF 		bl	memset
+ 353              	.LVL35:
+ 133:Drivers/XModem/Src/xmodem.c ****     memcpy(payload, packet+3, 128);
+ 354              		.loc 1 133 5 view .LVU78
+ 355              		.loc 1 133 27 is_stmt 0 view .LVU79
+ 356 0020 E91C     		adds	r1, r5, #3
+ 357              		.loc 1 133 5 view .LVU80
+ 358 0022 8022     		movs	r2, #128
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 10
+
+
+ 359 0024 3000     		movs	r0, r6
+ 360 0026 FFF7FEFF 		bl	memcpy
+ 361              	.LVL36:
+ 134:Drivers/XModem/Src/xmodem.c **** 
+ 135:Drivers/XModem/Src/xmodem.c ****     // 验证数据包
+ 136:Drivers/XModem/Src/xmodem.c ****     uint8_t verifyResult = xmodemVerifyPack(hmodem, packet, payload);
+ 362              		.loc 1 136 5 is_stmt 1 view .LVU81
+ 363              		.loc 1 136 28 is_stmt 0 view .LVU82
+ 364 002a 3200     		movs	r2, r6
+ 365 002c 2900     		movs	r1, r5
+ 366 002e 2000     		movs	r0, r4
+ 367 0030 FFF7FEFF 		bl	xmodemVerifyPack
+ 368              	.LVL37:
+ 137:Drivers/XModem/Src/xmodem.c **** 
+ 138:Drivers/XModem/Src/xmodem.c ****     if(verifyResult == 0){
+ 369              		.loc 1 138 5 is_stmt 1 view .LVU83
+ 370              		.loc 1 138 7 is_stmt 0 view .LVU84
+ 371 0034 0028     		cmp	r0, #0
+ 372 0036 40D1     		bne	.L17
+ 139:Drivers/XModem/Src/xmodem.c ****         // 数据包有效
+ 140:Drivers/XModem/Src/xmodem.c ****         if(packSerno == hmodem->expected_block){
+ 373              		.loc 1 140 9 is_stmt 1 view .LVU85
+ 374              		.loc 1 140 31 is_stmt 0 view .LVU86
+ 375 0038 237D     		ldrb	r3, [r4, #20]
+ 376              		.loc 1 140 11 view .LVU87
+ 377 003a BB42     		cmp	r3, r7
+ 378 003c 09D0     		beq	.L24
+ 141:Drivers/XModem/Src/xmodem.c ****             // 是期望的包
+ 142:Drivers/XModem/Src/xmodem.c ****             xmodemSave2Flash(payload, hmodem->flash_address);
+ 143:Drivers/XModem/Src/xmodem.c ****             xmodemReadfromFlash(verifyPayload,hmodem->flash_address);
+ 144:Drivers/XModem/Src/xmodem.c ****             if(strcmp(payload,verifyPayload)!=0){
+ 145:Drivers/XModem/Src/xmodem.c ****                 xmodemSave2Flash(payload, hmodem->flash_address);
+ 146:Drivers/XModem/Src/xmodem.c ****                 HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_RESET);
+ 147:Drivers/XModem/Src/xmodem.c ****             } 
+ 148:Drivers/XModem/Src/xmodem.c ****             hmodem->bytes_received += 128;
+ 149:Drivers/XModem/Src/xmodem.c ****             hmodem->bytes_written += 128;
+ 150:Drivers/XModem/Src/xmodem.c ****             hmodem->total_packets++;
+ 151:Drivers/XModem/Src/xmodem.c ****             hmodem->expected_block = (packSerno + 1) & 0xFF;  // 递增，处理回绕
+ 152:Drivers/XModem/Src/xmodem.c ****             hmodem->flash_address += 128;
+ 153:Drivers/XModem/Src/xmodem.c **** 
+ 154:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_ACK;
+ 155:Drivers/XModem/Src/xmodem.c **** 
+ 156:Drivers/XModem/Src/xmodem.c ****             // 成功接收一个包后，重置与启动相关的计数器（避免以前的超时
+ 157:Drivers/XModem/Src/xmodem.c ****             hmodem->retry_count = 0;
+ 158:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 159:Drivers/XModem/Src/xmodem.c ****         }
+ 160:Drivers/XModem/Src/xmodem.c ****         else if(packSerno == ((hmodem->expected_block - 1) & 0xFF)){
+ 379              		.loc 1 160 14 is_stmt 1 view .LVU88
+ 380              		.loc 1 160 55 is_stmt 0 view .LVU89
+ 381 003e 013B     		subs	r3, r3, #1
+ 382              		.loc 1 160 60 view .LVU90
+ 383 0040 FF22     		movs	r2, #255
+ 384 0042 1340     		ands	r3, r2
+ 385              		.loc 1 160 16 view .LVU91
+ 386 0044 9F42     		cmp	r7, r3
+ 387 0046 30D0     		beq	.L25
+ 161:Drivers/XModem/Src/xmodem.c ****             // 重复包，可能是之前的ACK丢失
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 11
+
+
+ 162:Drivers/XModem/Src/xmodem.c ****             hmodem->duplicate_packets++;
+ 163:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_ACK;
+ 164:Drivers/XModem/Src/xmodem.c **** 
+ 165:Drivers/XModem/Src/xmodem.c ****             // 对重复包也重置启动相关计数（避免误判）
+ 166:Drivers/XModem/Src/xmodem.c ****             hmodem->retry_count = 0;
+ 167:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 168:Drivers/XModem/Src/xmodem.c ****         }
+ 169:Drivers/XModem/Src/xmodem.c ****         else{
+ 170:Drivers/XModem/Src/xmodem.c ****             // 序列号错误
+ 171:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_NAK;
+ 388              		.loc 1 171 22 view .LVU92
+ 389 0048 1520     		movs	r0, #21
+ 390              	.LVL38:
+ 391              	.L20:
+ 172:Drivers/XModem/Src/xmodem.c ****         }
+ 173:Drivers/XModem/Src/xmodem.c ****     }
+ 174:Drivers/XModem/Src/xmodem.c ****     else if(verifyResult == 1){
+ 175:Drivers/XModem/Src/xmodem.c ****         // 序列号错误
+ 176:Drivers/XModem/Src/xmodem.c ****         response = XMODEM_NAK;
+ 177:Drivers/XModem/Src/xmodem.c ****     }
+ 178:Drivers/XModem/Src/xmodem.c ****     else if(verifyResult == 2){
+ 179:Drivers/XModem/Src/xmodem.c ****         // CRC错误
+ 180:Drivers/XModem/Src/xmodem.c ****         response = XMODEM_NAK;
+ 181:Drivers/XModem/Src/xmodem.c ****     }
+ 182:Drivers/XModem/Src/xmodem.c **** 
+ 183:Drivers/XModem/Src/xmodem.c ****     xmodemSendResponse(response);
+ 392              		.loc 1 183 5 is_stmt 1 view .LVU93
+ 393 004a FFF7FEFF 		bl	xmodemSendResponse
+ 394              	.LVL39:
+ 184:Drivers/XModem/Src/xmodem.c ****     // 注意：不总是把重试次数置零（上面在成功或重复包处已经处理）
+ 185:Drivers/XModem/Src/xmodem.c **** }
+ 395              		.loc 1 185 1 is_stmt 0 view .LVU94
+ 396 004e 43B0     		add	sp, sp, #268
+ 397              		@ sp needed
+ 398              	.LVL40:
+ 399              		.loc 1 185 1 view .LVU95
+ 400 0050 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 401              	.LVL41:
+ 402              	.L24:
+ 142:Drivers/XModem/Src/xmodem.c ****             xmodemReadfromFlash(verifyPayload,hmodem->flash_address);
+ 403              		.loc 1 142 13 is_stmt 1 view .LVU96
+ 404 0052 2169     		ldr	r1, [r4, #16]
+ 405 0054 3500     		movs	r5, r6
+ 406              	.LVL42:
+ 142:Drivers/XModem/Src/xmodem.c ****             xmodemReadfromFlash(verifyPayload,hmodem->flash_address);
+ 407              		.loc 1 142 13 is_stmt 0 view .LVU97
+ 408 0056 3000     		movs	r0, r6
+ 409              	.LVL43:
+ 142:Drivers/XModem/Src/xmodem.c ****             xmodemReadfromFlash(verifyPayload,hmodem->flash_address);
+ 410              		.loc 1 142 13 view .LVU98
+ 411 0058 FFF7FEFF 		bl	xmodemSave2Flash
+ 412              	.LVL44:
+ 143:Drivers/XModem/Src/xmodem.c ****             if(strcmp(payload,verifyPayload)!=0){
+ 413              		.loc 1 143 13 is_stmt 1 view .LVU99
+ 414 005c 2169     		ldr	r1, [r4, #16]
+ 415 005e 6846     		mov	r0, sp
+ 416 0060 FFF7FEFF 		bl	xmodemReadfromFlash
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 12
+
+
+ 417              	.LVL45:
+ 144:Drivers/XModem/Src/xmodem.c ****                 xmodemSave2Flash(payload, hmodem->flash_address);
+ 418              		.loc 1 144 13 view .LVU100
+ 144:Drivers/XModem/Src/xmodem.c ****                 xmodemSave2Flash(payload, hmodem->flash_address);
+ 419              		.loc 1 144 16 is_stmt 0 view .LVU101
+ 420 0064 6946     		mov	r1, sp
+ 421 0066 3000     		movs	r0, r6
+ 422 0068 FFF7FEFF 		bl	strcmp
+ 423              	.LVL46:
+ 144:Drivers/XModem/Src/xmodem.c ****                 xmodemSave2Flash(payload, hmodem->flash_address);
+ 424              		.loc 1 144 15 discriminator 1 view .LVU102
+ 425 006c 0028     		cmp	r0, #0
+ 426 006e 12D1     		bne	.L26
+ 427              	.L19:
+ 148:Drivers/XModem/Src/xmodem.c ****             hmodem->bytes_written += 128;
+ 428              		.loc 1 148 13 is_stmt 1 view .LVU103
+ 148:Drivers/XModem/Src/xmodem.c ****             hmodem->bytes_written += 128;
+ 429              		.loc 1 148 19 is_stmt 0 view .LVU104
+ 430 0070 A368     		ldr	r3, [r4, #8]
+ 148:Drivers/XModem/Src/xmodem.c ****             hmodem->bytes_written += 128;
+ 431              		.loc 1 148 36 view .LVU105
+ 432 0072 8033     		adds	r3, r3, #128
+ 433 0074 A360     		str	r3, [r4, #8]
+ 149:Drivers/XModem/Src/xmodem.c ****             hmodem->total_packets++;
+ 434              		.loc 1 149 13 is_stmt 1 view .LVU106
+ 149:Drivers/XModem/Src/xmodem.c ****             hmodem->total_packets++;
+ 435              		.loc 1 149 19 is_stmt 0 view .LVU107
+ 436 0076 E368     		ldr	r3, [r4, #12]
+ 149:Drivers/XModem/Src/xmodem.c ****             hmodem->total_packets++;
+ 437              		.loc 1 149 35 view .LVU108
+ 438 0078 8033     		adds	r3, r3, #128
+ 439 007a E360     		str	r3, [r4, #12]
+ 150:Drivers/XModem/Src/xmodem.c ****             hmodem->expected_block = (packSerno + 1) & 0xFF;  // 递增，处理回绕
+ 440              		.loc 1 150 13 is_stmt 1 view .LVU109
+ 150:Drivers/XModem/Src/xmodem.c ****             hmodem->expected_block = (packSerno + 1) & 0xFF;  // 递增，处理回绕
+ 441              		.loc 1 150 19 is_stmt 0 view .LVU110
+ 442 007c A369     		ldr	r3, [r4, #24]
+ 150:Drivers/XModem/Src/xmodem.c ****             hmodem->expected_block = (packSerno + 1) & 0xFF;  // 递增，处理回绕
+ 443              		.loc 1 150 34 view .LVU111
+ 444 007e 0133     		adds	r3, r3, #1
+ 445 0080 A361     		str	r3, [r4, #24]
+ 151:Drivers/XModem/Src/xmodem.c ****             hmodem->flash_address += 128;
+ 446              		.loc 1 151 13 is_stmt 1 view .LVU112
+ 151:Drivers/XModem/Src/xmodem.c ****             hmodem->flash_address += 128;
+ 447              		.loc 1 151 49 is_stmt 0 view .LVU113
+ 448 0082 0137     		adds	r7, r7, #1
+ 449              	.LVL47:
+ 151:Drivers/XModem/Src/xmodem.c ****             hmodem->flash_address += 128;
+ 450              		.loc 1 151 36 view .LVU114
+ 451 0084 2775     		strb	r7, [r4, #20]
+ 152:Drivers/XModem/Src/xmodem.c **** 
+ 452              		.loc 1 152 13 is_stmt 1 view .LVU115
+ 152:Drivers/XModem/Src/xmodem.c **** 
+ 453              		.loc 1 152 19 is_stmt 0 view .LVU116
+ 454 0086 2369     		ldr	r3, [r4, #16]
+ 152:Drivers/XModem/Src/xmodem.c **** 
+ 455              		.loc 1 152 35 view .LVU117
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 13
+
+
+ 456 0088 8033     		adds	r3, r3, #128
+ 457 008a 2361     		str	r3, [r4, #16]
+ 154:Drivers/XModem/Src/xmodem.c **** 
+ 458              		.loc 1 154 13 is_stmt 1 view .LVU118
+ 459              	.LVL48:
+ 157:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 460              		.loc 1 157 13 view .LVU119
+ 157:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 461              		.loc 1 157 33 is_stmt 0 view .LVU120
+ 462 008c 0023     		movs	r3, #0
+ 463 008e A370     		strb	r3, [r4, #2]
+ 158:Drivers/XModem/Src/xmodem.c ****         }
+ 464              		.loc 1 158 13 is_stmt 1 view .LVU121
+ 158:Drivers/XModem/Src/xmodem.c ****         }
+ 465              		.loc 1 158 35 is_stmt 0 view .LVU122
+ 466 0090 E362     		str	r3, [r4, #44]
+ 154:Drivers/XModem/Src/xmodem.c **** 
+ 467              		.loc 1 154 22 view .LVU123
+ 468 0092 0620     		movs	r0, #6
+ 469 0094 D9E7     		b	.L20
+ 470              	.LVL49:
+ 471              	.L26:
+ 145:Drivers/XModem/Src/xmodem.c ****                 HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_RESET);
+ 472              		.loc 1 145 17 is_stmt 1 view .LVU124
+ 473 0096 2169     		ldr	r1, [r4, #16]
+ 474 0098 2800     		movs	r0, r5
+ 475 009a FFF7FEFF 		bl	xmodemSave2Flash
+ 476              	.LVL50:
+ 146:Drivers/XModem/Src/xmodem.c ****             } 
+ 477              		.loc 1 146 17 view .LVU125
+ 478 009e 0022     		movs	r2, #0
+ 479 00a0 8021     		movs	r1, #128
+ 480 00a2 0B48     		ldr	r0, .L27
+ 481 00a4 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 482              	.LVL51:
+ 483 00a8 E2E7     		b	.L19
+ 484              	.LVL52:
+ 485              	.L25:
+ 162:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_ACK;
+ 486              		.loc 1 162 13 view .LVU126
+ 162:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_ACK;
+ 487              		.loc 1 162 19 is_stmt 0 view .LVU127
+ 488 00aa E369     		ldr	r3, [r4, #28]
+ 162:Drivers/XModem/Src/xmodem.c ****             response = XMODEM_ACK;
+ 489              		.loc 1 162 38 view .LVU128
+ 490 00ac 0133     		adds	r3, r3, #1
+ 491 00ae E361     		str	r3, [r4, #28]
+ 163:Drivers/XModem/Src/xmodem.c **** 
+ 492              		.loc 1 163 13 is_stmt 1 view .LVU129
+ 493              	.LVL53:
+ 166:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 494              		.loc 1 166 13 view .LVU130
+ 166:Drivers/XModem/Src/xmodem.c ****             hmodem->timeout_count = 0;
+ 495              		.loc 1 166 33 is_stmt 0 view .LVU131
+ 496 00b0 0023     		movs	r3, #0
+ 497 00b2 A370     		strb	r3, [r4, #2]
+ 167:Drivers/XModem/Src/xmodem.c ****         }
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 14
+
+
+ 498              		.loc 1 167 13 is_stmt 1 view .LVU132
+ 167:Drivers/XModem/Src/xmodem.c ****         }
+ 499              		.loc 1 167 35 is_stmt 0 view .LVU133
+ 500 00b4 E362     		str	r3, [r4, #44]
+ 163:Drivers/XModem/Src/xmodem.c **** 
+ 501              		.loc 1 163 22 view .LVU134
+ 502 00b6 0620     		movs	r0, #6
+ 503              	.LVL54:
+ 163:Drivers/XModem/Src/xmodem.c **** 
+ 504              		.loc 1 163 22 view .LVU135
+ 505 00b8 C7E7     		b	.L20
+ 506              	.LVL55:
+ 507              	.L17:
+ 174:Drivers/XModem/Src/xmodem.c ****         // 序列号错误
+ 508              		.loc 1 174 10 is_stmt 1 view .LVU136
+ 174:Drivers/XModem/Src/xmodem.c ****         // 序列号错误
+ 509              		.loc 1 174 12 is_stmt 0 view .LVU137
+ 510 00ba 0128     		cmp	r0, #1
+ 511 00bc 03D0     		beq	.L22
+ 178:Drivers/XModem/Src/xmodem.c ****         // CRC错误
+ 512              		.loc 1 178 10 is_stmt 1 view .LVU138
+ 178:Drivers/XModem/Src/xmodem.c ****         // CRC错误
+ 513              		.loc 1 178 12 is_stmt 0 view .LVU139
+ 514 00be 0228     		cmp	r0, #2
+ 515 00c0 03D0     		beq	.L23
+ 126:Drivers/XModem/Src/xmodem.c ****     uint8_t packSerno = packet[1];
+ 516              		.loc 1 126 13 view .LVU140
+ 517 00c2 0020     		movs	r0, #0
+ 518              	.LVL56:
+ 126:Drivers/XModem/Src/xmodem.c ****     uint8_t packSerno = packet[1];
+ 519              		.loc 1 126 13 view .LVU141
+ 520 00c4 C1E7     		b	.L20
+ 521              	.LVL57:
+ 522              	.L22:
+ 176:Drivers/XModem/Src/xmodem.c ****     }
+ 523              		.loc 1 176 18 view .LVU142
+ 524 00c6 1520     		movs	r0, #21
+ 525              	.LVL58:
+ 176:Drivers/XModem/Src/xmodem.c ****     }
+ 526              		.loc 1 176 18 view .LVU143
+ 527 00c8 BFE7     		b	.L20
+ 528              	.LVL59:
+ 529              	.L23:
+ 180:Drivers/XModem/Src/xmodem.c ****     }
+ 530              		.loc 1 180 18 view .LVU144
+ 531 00ca 1520     		movs	r0, #21
+ 532              	.LVL60:
+ 180:Drivers/XModem/Src/xmodem.c ****     }
+ 533              		.loc 1 180 18 view .LVU145
+ 534 00cc BDE7     		b	.L20
+ 535              	.L28:
+ 536 00ce C046     		.align	2
+ 537              	.L27:
+ 538 00d0 00040050 		.word	1342178304
+ 539              		.cfi_endproc
+ 540              	.LFE351:
+ 542              		.section	.rodata.xmodemInit.str1.4,"aMS",%progbits,1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 15
+
+
+ 543              		.align	2
+ 544              	.LC2:
+ 545 0000 45726173 		.ascii	"Erasing flash......\015\000"
+ 545      696E6720 
+ 545      666C6173 
+ 545      682E2E2E 
+ 545      2E2E2E0D 
+ 546 0015 000000   		.align	2
+ 547              	.LC4:
+ 548 0018 45726173 		.ascii	"Erase finished!\015\000"
+ 548      65206669 
+ 548      6E697368 
+ 548      6564210D 
+ 548      00
+ 549 0029 000000   		.align	2
+ 550              	.LC6:
+ 551 002c 456E7465 		.ascii	"Entering XModem Download Mode...\015\000"
+ 551      72696E67 
+ 551      20584D6F 
+ 551      64656D20 
+ 551      446F776E 
+ 552              		.section	.text.xmodemInit,"ax",%progbits
+ 553              		.align	1
+ 554              		.global	xmodemInit
+ 555              		.syntax unified
+ 556              		.code	16
+ 557              		.thumb_func
+ 559              	xmodemInit:
+ 560              	.LVL61:
+ 561              	.LFB352:
+ 186:Drivers/XModem/Src/xmodem.c **** 
+ 187:Drivers/XModem/Src/xmodem.c **** void xmodemInit(XModem_Handle_t *hmodem, uint8_t *data, uint16_t vidWidth, uint16_t vidHeight, uint
+ 562              		.loc 1 187 126 is_stmt 1 view -0
+ 563              		.cfi_startproc
+ 564              		@ args = 8, pretend = 0, frame = 0
+ 565              		@ frame_needed = 0, uses_anonymous_args = 0
+ 566              		.loc 1 187 126 is_stmt 0 view .LVU147
+ 567 0000 70B5     		push	{r4, r5, r6, lr}
+ 568              	.LCFI8:
+ 569              		.cfi_def_cfa_offset 16
+ 570              		.cfi_offset 4, -16
+ 571              		.cfi_offset 5, -12
+ 572              		.cfi_offset 6, -8
+ 573              		.cfi_offset 14, -4
+ 574 0002 0400     		movs	r4, r0
+ 575 0004 0E00     		movs	r6, r1
+ 188:Drivers/XModem/Src/xmodem.c ****     memset(hmodem, 0, sizeof(XModem_Handle_t));
+ 576              		.loc 1 188 5 is_stmt 1 view .LVU148
+ 577 0006 3022     		movs	r2, #48
+ 578              	.LVL62:
+ 579              		.loc 1 188 5 is_stmt 0 view .LVU149
+ 580 0008 0021     		movs	r1, #0
+ 581              	.LVL63:
+ 582              		.loc 1 188 5 view .LVU150
+ 583 000a FFF7FEFF 		bl	memset
+ 584              	.LVL64:
+ 189:Drivers/XModem/Src/xmodem.c ****     // 初始进入等待第一个包的状态（会发送 'C' 请求 CRC）
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 16
+
+
+ 190:Drivers/XModem/Src/xmodem.c ****     hmodem->state = XM_STATE_WAITING_FIRST_PACKET;
+ 585              		.loc 1 190 5 is_stmt 1 view .LVU151
+ 586              		.loc 1 190 19 is_stmt 0 view .LVU152
+ 587 000e 0125     		movs	r5, #1
+ 588 0010 2570     		strb	r5, [r4]
+ 191:Drivers/XModem/Src/xmodem.c ****     hmodem->max_retries = MAX_RETRIES;
+ 589              		.loc 1 191 5 is_stmt 1 view .LVU153
+ 590              		.loc 1 191 25 is_stmt 0 view .LVU154
+ 591 0012 6423     		movs	r3, #100
+ 592 0014 E370     		strb	r3, [r4, #3]
+ 192:Drivers/XModem/Src/xmodem.c ****     hmodem->timeout_counter = TIMEOUT_MS;
+ 593              		.loc 1 192 5 is_stmt 1 view .LVU155
+ 594              		.loc 1 192 29 is_stmt 0 view .LVU156
+ 595 0016 0B4B     		ldr	r3, .L30
+ 596 0018 A380     		strh	r3, [r4, #4]
+ 193:Drivers/XModem/Src/xmodem.c ****     hmodem->expected_block = 1;  // 期望的第一个包序列号
+ 597              		.loc 1 193 5 is_stmt 1 view .LVU157
+ 598              		.loc 1 193 28 is_stmt 0 view .LVU158
+ 599 001a 2575     		strb	r5, [r4, #20]
+ 194:Drivers/XModem/Src/xmodem.c ****     hmodem->flash_address = 0;   // Flash起始地址
+ 600              		.loc 1 194 5 is_stmt 1 view .LVU159
+ 195:Drivers/XModem/Src/xmodem.c ****     hmodem->retry_count = 0;
+ 601              		.loc 1 195 5 view .LVU160
+ 196:Drivers/XModem/Src/xmodem.c ****     hmodem->timeout_count = 0;
+ 602              		.loc 1 196 5 view .LVU161
+ 197:Drivers/XModem/Src/xmodem.c **** 
+ 198:Drivers/XModem/Src/xmodem.c ****     printf("Erasing flash......\r\n");
+ 603              		.loc 1 198 5 view .LVU162
+ 604 001c 0A48     		ldr	r0, .L30+4
+ 605 001e FFF7FEFF 		bl	puts
+ 606              	.LVL65:
+ 199:Drivers/XModem/Src/xmodem.c ****     //videoDelete(vidWidth,vidHeight,FPS,frames);
+ 200:Drivers/XModem/Src/xmodem.c ****     printf("Erase finished!\r\n");
+ 607              		.loc 1 200 5 view .LVU163
+ 608 0022 0A48     		ldr	r0, .L30+8
+ 609 0024 FFF7FEFF 		bl	puts
+ 610              	.LVL66:
+ 201:Drivers/XModem/Src/xmodem.c ****     printf("Entering XModem Download Mode...\r\n");
+ 611              		.loc 1 201 5 view .LVU164
+ 612 0028 0948     		ldr	r0, .L30+12
+ 613 002a FFF7FEFF 		bl	puts
+ 614              	.LVL67:
+ 202:Drivers/XModem/Src/xmodem.c **** 
+ 203:Drivers/XModem/Src/xmodem.c ****     // 启动DMA接收（保持接收133字节的数据包缓冲）
+ 204:Drivers/XModem/Src/xmodem.c ****     HAL_UART_Receive_DMA(&XMODEM_UART, data, 133);
+ 615              		.loc 1 204 5 view .LVU165
+ 616 002e 0948     		ldr	r0, .L30+16
+ 617 0030 8522     		movs	r2, #133
+ 618 0032 3100     		movs	r1, r6
+ 619 0034 FFF7FEFF 		bl	HAL_UART_Receive_DMA
+ 620              	.LVL68:
+ 205:Drivers/XModem/Src/xmodem.c **** 
+ 206:Drivers/XModem/Src/xmodem.c ****     xmodemDownloadMode = 1;
+ 621              		.loc 1 206 5 view .LVU166
+ 622              		.loc 1 206 24 is_stmt 0 view .LVU167
+ 623 0038 074B     		ldr	r3, .L30+20
+ 624 003a 1D70     		strb	r5, [r3]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 17
+
+
+ 207:Drivers/XModem/Src/xmodem.c **** 
+ 208:Drivers/XModem/Src/xmodem.c ****     // 发送 'C' 启动 CRC-mode 传输（等待第一个包）
+ 209:Drivers/XModem/Src/xmodem.c ****     xmodemSendResponse(XMODEM_CRC);
+ 625              		.loc 1 209 5 is_stmt 1 view .LVU168
+ 626 003c 4320     		movs	r0, #67
+ 627 003e FFF7FEFF 		bl	xmodemSendResponse
+ 628              	.LVL69:
+ 210:Drivers/XModem/Src/xmodem.c **** }
+ 629              		.loc 1 210 1 is_stmt 0 view .LVU169
+ 630              		@ sp needed
+ 631              	.LVL70:
+ 632              	.LVL71:
+ 633              		.loc 1 210 1 view .LVU170
+ 634 0042 70BD     		pop	{r4, r5, r6, pc}
+ 635              	.L31:
+ 636              		.align	2
+ 637              	.L30:
+ 638 0044 10270000 		.word	10000
+ 639 0048 00000000 		.word	.LC2
+ 640 004c 18000000 		.word	.LC4
+ 641 0050 2C000000 		.word	.LC6
+ 642 0054 00000000 		.word	huart1
+ 643 0058 00000000 		.word	xmodemDownloadMode
+ 644              		.cfi_endproc
+ 645              	.LFE352:
+ 647              		.section	.text.xmodemWaitTimeOut,"ax",%progbits
+ 648              		.align	1
+ 649              		.global	xmodemWaitTimeOut
+ 650              		.syntax unified
+ 651              		.code	16
+ 652              		.thumb_func
+ 654              	xmodemWaitTimeOut:
+ 655              	.LVL72:
+ 656              	.LFB353:
+ 211:Drivers/XModem/Src/xmodem.c **** 
+ 212:Drivers/XModem/Src/xmodem.c **** void xmodemWaitTimeOut(XModem_Handle_t *hmodem){
+ 657              		.loc 1 212 48 is_stmt 1 view -0
+ 658              		.cfi_startproc
+ 659              		@ args = 0, pretend = 0, frame = 0
+ 660              		@ frame_needed = 0, uses_anonymous_args = 0
+ 661              		.loc 1 212 48 is_stmt 0 view .LVU172
+ 662 0000 10B5     		push	{r4, lr}
+ 663              	.LCFI9:
+ 664              		.cfi_def_cfa_offset 8
+ 665              		.cfi_offset 4, -8
+ 666              		.cfi_offset 14, -4
+ 213:Drivers/XModem/Src/xmodem.c ****     if (!hmodem) return;
+ 667              		.loc 1 213 5 is_stmt 1 view .LVU173
+ 668              		.loc 1 213 8 is_stmt 0 view .LVU174
+ 669 0002 0028     		cmp	r0, #0
+ 670 0004 2BD0     		beq	.L32
+ 214:Drivers/XModem/Src/xmodem.c **** 
+ 215:Drivers/XModem/Src/xmodem.c ****     // 如果处于终止/空闲状态，不处理超时
+ 216:Drivers/XModem/Src/xmodem.c ****     if (hmodem->state == XM_STATE_IDLE ||
+ 671              		.loc 1 216 5 is_stmt 1 view .LVU175
+ 672              		.loc 1 216 15 is_stmt 0 view .LVU176
+ 673 0006 0378     		ldrb	r3, [r0]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 18
+
+
+ 674              		.loc 1 216 8 view .LVU177
+ 675 0008 002B     		cmp	r3, #0
+ 676 000a 28D0     		beq	.L32
+ 677              		.loc 1 216 40 discriminator 1 view .LVU178
+ 678 000c 052B     		cmp	r3, #5
+ 679 000e 26D0     		beq	.L32
+ 217:Drivers/XModem/Src/xmodem.c ****         hmodem->state == XM_STATE_COMPLETE ||
+ 680              		.loc 1 217 44 view .LVU179
+ 681 0010 062B     		cmp	r3, #6
+ 682 0012 24D0     		beq	.L32
+ 218:Drivers/XModem/Src/xmodem.c ****         hmodem->state == XM_STATE_ERROR ||
+ 683              		.loc 1 218 41 view .LVU180
+ 684 0014 072B     		cmp	r3, #7
+ 685 0016 22D0     		beq	.L32
+ 219:Drivers/XModem/Src/xmodem.c ****         hmodem->state == XM_STATE_CANCELED) {
+ 220:Drivers/XModem/Src/xmodem.c ****         return;
+ 221:Drivers/XModem/Src/xmodem.c ****     }
+ 222:Drivers/XModem/Src/xmodem.c **** 
+ 223:Drivers/XModem/Src/xmodem.c ****     // 任何情况下都记录一次超时统计
+ 224:Drivers/XModem/Src/xmodem.c ****     hmodem->timeout_count++;
+ 686              		.loc 1 224 5 is_stmt 1 view .LVU181
+ 687              		.loc 1 224 11 is_stmt 0 view .LVU182
+ 688 0018 C26A     		ldr	r2, [r0, #44]
+ 689              		.loc 1 224 26 view .LVU183
+ 690 001a 0132     		adds	r2, r2, #1
+ 691 001c C262     		str	r2, [r0, #44]
+ 225:Drivers/XModem/Src/xmodem.c **** 
+ 226:Drivers/XModem/Src/xmodem.c ****     // 只有在等待第一个包阶段才累加 retry_count（用于启动时中止判断）
+ 227:Drivers/XModem/Src/xmodem.c ****     if (hmodem->state == XM_STATE_WAITING_FIRST_PACKET) {
+ 692              		.loc 1 227 5 is_stmt 1 view .LVU184
+ 693              		.loc 1 227 8 is_stmt 0 view .LVU185
+ 694 001e 012B     		cmp	r3, #1
+ 695 0020 09D0     		beq	.L38
+ 228:Drivers/XModem/Src/xmodem.c ****         hmodem->retry_count++;
+ 229:Drivers/XModem/Src/xmodem.c ****         if (hmodem->retry_count > hmodem->max_retries) {
+ 230:Drivers/XModem/Src/xmodem.c ****             hmodem->state = XM_STATE_ERROR;
+ 231:Drivers/XModem/Src/xmodem.c ****             hmodem->error = XM_ERROR_TIMEOUT;
+ 232:Drivers/XModem/Src/xmodem.c ****             // 发送两次 CAN 表示中止
+ 233:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_CAN);
+ 234:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_CAN);
+ 235:Drivers/XModem/Src/xmodem.c ****             xmodemDownloadMode = 0;
+ 236:Drivers/XModem/Src/xmodem.c ****             return;
+ 237:Drivers/XModem/Src/xmodem.c ****         }
+ 238:Drivers/XModem/Src/xmodem.c **** 
+ 239:Drivers/XModem/Src/xmodem.c ****         // 仍在等待第一个包，继续发送 CRC 请求
+ 240:Drivers/XModem/Src/xmodem.c ****         xmodemSendResponse(XMODEM_CRC);
+ 241:Drivers/XModem/Src/xmodem.c ****         return;
+ 242:Drivers/XModem/Src/xmodem.c ****     }
+ 243:Drivers/XModem/Src/xmodem.c **** 
+ 244:Drivers/XModem/Src/xmodem.c ****     // 以下对于已经开始传输后的超时：不要增加 startup retry_count，不要直接
+ 245:Drivers/XModem/Src/xmodem.c ****     switch(hmodem->state){
+ 696              		.loc 1 245 5 is_stmt 1 view .LVU186
+ 697 0022 032B     		cmp	r3, #3
+ 698 0024 20D0     		beq	.L36
+ 699 0026 042B     		cmp	r3, #4
+ 700 0028 22D0     		beq	.L37
+ 701 002a 022B     		cmp	r3, #2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 19
+
+
+ 702 002c 17D1     		bne	.L32
+ 246:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_WAIT_SOH:
+ 247:Drivers/XModem/Src/xmodem.c ****             // 处于等待 SOH（但不是启动等待）时，尝试请求 CRC（谨慎）
+ 248:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_CRC);
+ 703              		.loc 1 248 13 view .LVU187
+ 704 002e 4320     		movs	r0, #67
+ 705              	.LVL73:
+ 706              		.loc 1 248 13 is_stmt 0 view .LVU188
+ 707 0030 FFF7FEFF 		bl	xmodemSendResponse
+ 708              	.LVL74:
+ 249:Drivers/XModem/Src/xmodem.c ****             break;
+ 709              		.loc 1 249 13 is_stmt 1 view .LVU189
+ 710 0034 13E0     		b	.L32
+ 711              	.LVL75:
+ 712              	.L38:
+ 228:Drivers/XModem/Src/xmodem.c ****         hmodem->retry_count++;
+ 713              		.loc 1 228 9 view .LVU190
+ 228:Drivers/XModem/Src/xmodem.c ****         hmodem->retry_count++;
+ 714              		.loc 1 228 15 is_stmt 0 view .LVU191
+ 715 0036 8378     		ldrb	r3, [r0, #2]
+ 228:Drivers/XModem/Src/xmodem.c ****         hmodem->retry_count++;
+ 716              		.loc 1 228 28 view .LVU192
+ 717 0038 0133     		adds	r3, r3, #1
+ 718 003a DBB2     		uxtb	r3, r3
+ 719 003c 8370     		strb	r3, [r0, #2]
+ 229:Drivers/XModem/Src/xmodem.c ****             hmodem->state = XM_STATE_ERROR;
+ 720              		.loc 1 229 9 is_stmt 1 view .LVU193
+ 229:Drivers/XModem/Src/xmodem.c ****             hmodem->state = XM_STATE_ERROR;
+ 721              		.loc 1 229 41 is_stmt 0 view .LVU194
+ 722 003e C278     		ldrb	r2, [r0, #3]
+ 229:Drivers/XModem/Src/xmodem.c ****             hmodem->state = XM_STATE_ERROR;
+ 723              		.loc 1 229 12 view .LVU195
+ 724 0040 9342     		cmp	r3, r2
+ 725 0042 0DD9     		bls	.L35
+ 230:Drivers/XModem/Src/xmodem.c ****             hmodem->error = XM_ERROR_TIMEOUT;
+ 726              		.loc 1 230 13 is_stmt 1 view .LVU196
+ 230:Drivers/XModem/Src/xmodem.c ****             hmodem->error = XM_ERROR_TIMEOUT;
+ 727              		.loc 1 230 27 is_stmt 0 view .LVU197
+ 728 0044 0623     		movs	r3, #6
+ 729 0046 0370     		strb	r3, [r0]
+ 231:Drivers/XModem/Src/xmodem.c ****             // 发送两次 CAN 表示中止
+ 730              		.loc 1 231 13 is_stmt 1 view .LVU198
+ 231:Drivers/XModem/Src/xmodem.c ****             // 发送两次 CAN 表示中止
+ 731              		.loc 1 231 27 is_stmt 0 view .LVU199
+ 732 0048 053B     		subs	r3, r3, #5
+ 733 004a 4370     		strb	r3, [r0, #1]
+ 233:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_CAN);
+ 734              		.loc 1 233 13 is_stmt 1 view .LVU200
+ 735 004c 1820     		movs	r0, #24
+ 736              	.LVL76:
+ 233:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_CAN);
+ 737              		.loc 1 233 13 is_stmt 0 view .LVU201
+ 738 004e FFF7FEFF 		bl	xmodemSendResponse
+ 739              	.LVL77:
+ 234:Drivers/XModem/Src/xmodem.c ****             xmodemDownloadMode = 0;
+ 740              		.loc 1 234 13 is_stmt 1 view .LVU202
+ 741 0052 1820     		movs	r0, #24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 20
+
+
+ 742 0054 FFF7FEFF 		bl	xmodemSendResponse
+ 743              	.LVL78:
+ 235:Drivers/XModem/Src/xmodem.c ****             return;
+ 744              		.loc 1 235 13 view .LVU203
+ 235:Drivers/XModem/Src/xmodem.c ****             return;
+ 745              		.loc 1 235 32 is_stmt 0 view .LVU204
+ 746 0058 074B     		ldr	r3, .L39
+ 747 005a 0022     		movs	r2, #0
+ 748 005c 1A70     		strb	r2, [r3]
+ 236:Drivers/XModem/Src/xmodem.c ****         }
+ 749              		.loc 1 236 13 is_stmt 1 view .LVU205
+ 750              	.L32:
+ 250:Drivers/XModem/Src/xmodem.c **** 
+ 251:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_RECEIVING:
+ 252:Drivers/XModem/Src/xmodem.c ****             // 在接收阶段超时，向发送端请求重传当前包（发送 NAK），但不�
+ 253:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_NAK);
+ 254:Drivers/XModem/Src/xmodem.c ****             break;
+ 255:Drivers/XModem/Src/xmodem.c **** 
+ 256:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_WAIT_EOT:
+ 257:Drivers/XModem/Src/xmodem.c ****             // 等待 EOT 时，发送 ACK（如果对方再次发送 EOT 时能结束）
+ 258:Drivers/XModem/Src/xmodem.c ****             xmodemSendResponse(XMODEM_ACK);
+ 259:Drivers/XModem/Src/xmodem.c ****             break;
+ 260:Drivers/XModem/Src/xmodem.c **** 
+ 261:Drivers/XModem/Src/xmodem.c ****         default:
+ 262:Drivers/XModem/Src/xmodem.c ****             break;
+ 263:Drivers/XModem/Src/xmodem.c ****     }
+ 264:Drivers/XModem/Src/xmodem.c **** }
+ 751              		.loc 1 264 1 is_stmt 0 view .LVU206
+ 752              		@ sp needed
+ 753 005e 10BD     		pop	{r4, pc}
+ 754              	.LVL79:
+ 755              	.L35:
+ 240:Drivers/XModem/Src/xmodem.c ****         return;
+ 756              		.loc 1 240 9 is_stmt 1 view .LVU207
+ 757 0060 4320     		movs	r0, #67
+ 758              	.LVL80:
+ 240:Drivers/XModem/Src/xmodem.c ****         return;
+ 759              		.loc 1 240 9 is_stmt 0 view .LVU208
+ 760 0062 FFF7FEFF 		bl	xmodemSendResponse
+ 761              	.LVL81:
+ 241:Drivers/XModem/Src/xmodem.c ****     }
+ 762              		.loc 1 241 9 is_stmt 1 view .LVU209
+ 763 0066 FAE7     		b	.L32
+ 764              	.LVL82:
+ 765              	.L36:
+ 253:Drivers/XModem/Src/xmodem.c ****             break;
+ 766              		.loc 1 253 13 view .LVU210
+ 767 0068 1520     		movs	r0, #21
+ 768              	.LVL83:
+ 253:Drivers/XModem/Src/xmodem.c ****             break;
+ 769              		.loc 1 253 13 is_stmt 0 view .LVU211
+ 770 006a FFF7FEFF 		bl	xmodemSendResponse
+ 771              	.LVL84:
+ 254:Drivers/XModem/Src/xmodem.c **** 
+ 772              		.loc 1 254 13 is_stmt 1 view .LVU212
+ 773 006e F6E7     		b	.L32
+ 774              	.LVL85:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 21
+
+
+ 775              	.L37:
+ 258:Drivers/XModem/Src/xmodem.c ****             break;
+ 776              		.loc 1 258 13 view .LVU213
+ 777 0070 0620     		movs	r0, #6
+ 778              	.LVL86:
+ 258:Drivers/XModem/Src/xmodem.c ****             break;
+ 779              		.loc 1 258 13 is_stmt 0 view .LVU214
+ 780 0072 FFF7FEFF 		bl	xmodemSendResponse
+ 781              	.LVL87:
+ 259:Drivers/XModem/Src/xmodem.c **** 
+ 782              		.loc 1 259 13 is_stmt 1 view .LVU215
+ 783 0076 F2E7     		b	.L32
+ 784              	.L40:
+ 785              		.align	2
+ 786              	.L39:
+ 787 0078 00000000 		.word	xmodemDownloadMode
+ 788              		.cfi_endproc
+ 789              	.LFE353:
+ 791              		.section	.rodata.xmodemProcessData.str1.4,"aMS",%progbits,1
+ 792              		.align	2
+ 793              	.LC12:
+ 794 0000 0D0A584D 		.ascii	"\015\012XModem transfer complete!\015\000"
+ 794      6F64656D 
+ 794      20747261 
+ 794      6E736665 
+ 794      7220636F 
+ 795 001d 000000   		.align	2
+ 796              	.LC14:
+ 797 0020 42797465 		.ascii	"Bytes received: %lu\015\012\000"
+ 797      73207265 
+ 797      63656976 
+ 797      65643A20 
+ 797      256C750D 
+ 798 0036 0000     		.align	2
+ 799              	.LC16:
+ 800 0038 5061636B 		.ascii	"Packets received: %lu\015\012\000"
+ 800      65747320 
+ 800      72656365 
+ 800      69766564 
+ 800      3A20256C 
+ 801              		.align	2
+ 802              	.LC18:
+ 803 0050 4475706C 		.ascii	"Duplicate packets: %lu\015\012\000"
+ 803      69636174 
+ 803      65207061 
+ 803      636B6574 
+ 803      733A2025 
+ 804 0069 000000   		.align	2
+ 805              	.LC20:
+ 806 006c 43524320 		.ascii	"CRC errors: %lu\015\012\000"
+ 806      6572726F 
+ 806      72733A20 
+ 806      256C750D 
+ 806      0A00
+ 807 007e 0000     		.align	2
+ 808              	.LC22:
+ 809 0080 53657175 		.ascii	"Sequence errors: %lu\015\012\000"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 22
+
+
+ 809      656E6365 
+ 809      20657272 
+ 809      6F72733A 
+ 809      20256C75 
+ 810              		.section	.text.xmodemProcessData,"ax",%progbits
+ 811              		.align	1
+ 812              		.global	xmodemProcessData
+ 813              		.syntax unified
+ 814              		.code	16
+ 815              		.thumb_func
+ 817              	xmodemProcessData:
+ 818              	.LVL88:
+ 819              	.LFB354:
+ 265:Drivers/XModem/Src/xmodem.c **** 
+ 266:Drivers/XModem/Src/xmodem.c **** void xmodemProcessData(XModem_Handle_t *hmodem, uint8_t *data){
+ 820              		.loc 1 266 63 view -0
+ 821              		.cfi_startproc
+ 822              		@ args = 0, pretend = 0, frame = 0
+ 823              		@ frame_needed = 0, uses_anonymous_args = 0
+ 824              		.loc 1 266 63 is_stmt 0 view .LVU217
+ 825 0000 70B5     		push	{r4, r5, r6, lr}
+ 826              	.LCFI10:
+ 827              		.cfi_def_cfa_offset 16
+ 828              		.cfi_offset 4, -16
+ 829              		.cfi_offset 5, -12
+ 830              		.cfi_offset 6, -8
+ 831              		.cfi_offset 14, -4
+ 832 0002 0400     		movs	r4, r0
+ 833 0004 0D00     		movs	r5, r1
+ 267:Drivers/XModem/Src/xmodem.c ****     if (!hmodem || !data) return;
+ 834              		.loc 1 267 5 is_stmt 1 view .LVU218
+ 835              		.loc 1 267 8 is_stmt 0 view .LVU219
+ 836 0006 0028     		cmp	r0, #0
+ 837 0008 14D0     		beq	.L41
+ 838              		.loc 1 267 17 discriminator 2 view .LVU220
+ 839 000a 0029     		cmp	r1, #0
+ 840 000c 12D0     		beq	.L41
+ 268:Drivers/XModem/Src/xmodem.c **** 
+ 269:Drivers/XModem/Src/xmodem.c ****     uint8_t firstByte = data[0];
+ 841              		.loc 1 269 5 is_stmt 1 view .LVU221
+ 842              		.loc 1 269 13 is_stmt 0 view .LVU222
+ 843 000e 0A78     		ldrb	r2, [r1]
+ 844              	.LVL89:
+ 270:Drivers/XModem/Src/xmodem.c ****     uint8_t response = 0;
+ 845              		.loc 1 270 5 is_stmt 1 view .LVU223
+ 271:Drivers/XModem/Src/xmodem.c **** 
+ 272:Drivers/XModem/Src/xmodem.c ****     switch(hmodem->state){
+ 846              		.loc 1 272 5 view .LVU224
+ 847              		.loc 1 272 18 is_stmt 0 view .LVU225
+ 848 0010 0378     		ldrb	r3, [r0]
+ 849              		.loc 1 272 5 view .LVU226
+ 850 0012 022B     		cmp	r3, #2
+ 851 0014 28D0     		beq	.L43
+ 852 0016 032B     		cmp	r3, #3
+ 853 0018 45D0     		beq	.L44
+ 854 001a 012B     		cmp	r3, #1
+ 855 001c 05D1     		bne	.L45
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 23
+
+
+ 273:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_WAITING_FIRST_PACKET:
+ 274:Drivers/XModem/Src/xmodem.c ****             if(firstByte == XMODEM_SOH){
+ 856              		.loc 1 274 13 is_stmt 1 view .LVU227
+ 857              		.loc 1 274 15 is_stmt 0 view .LVU228
+ 858 001e 012A     		cmp	r2, #1
+ 859 0020 09D0     		beq	.L53
+ 275:Drivers/XModem/Src/xmodem.c ****                 // 收到第一个包，进入接收状态并处理它
+ 276:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_RECEIVING;
+ 277:Drivers/XModem/Src/xmodem.c ****                 // 处理包
+ 278:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 279:Drivers/XModem/Src/xmodem.c ****             }
+ 280:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_EOT){
+ 860              		.loc 1 280 18 is_stmt 1 view .LVU229
+ 861              		.loc 1 280 20 is_stmt 0 view .LVU230
+ 862 0022 042A     		cmp	r2, #4
+ 863 0024 0CD0     		beq	.L54
+ 281:Drivers/XModem/Src/xmodem.c ****                 // 发送 EOT 的情况：空文件或发送端直接发 EOT
+ 282:Drivers/XModem/Src/xmodem.c ****                 // 发送双 ACK 提高兼容性，并结束传输
+ 283:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 284:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 285:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 286:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 287:Drivers/XModem/Src/xmodem.c ****             }
+ 288:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_CAN){
+ 864              		.loc 1 288 18 is_stmt 1 view .LVU231
+ 865              		.loc 1 288 20 is_stmt 0 view .LVU232
+ 866 0026 182A     		cmp	r2, #24
+ 867 0028 16D0     		beq	.L55
+ 868              	.LVL90:
+ 869              	.L45:
+ 289:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 290:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 291:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 292:Drivers/XModem/Src/xmodem.c ****             }
+ 293:Drivers/XModem/Src/xmodem.c ****             else{
+ 294:Drivers/XModem/Src/xmodem.c ****                 // 忽略其它字节（仍处于启动等待）
+ 295:Drivers/XModem/Src/xmodem.c ****             }
+ 296:Drivers/XModem/Src/xmodem.c ****             break;
+ 297:Drivers/XModem/Src/xmodem.c **** 
+ 298:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_WAIT_SOH:
+ 299:Drivers/XModem/Src/xmodem.c ****             if(firstByte == XMODEM_SOH){
+ 300:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_RECEIVING;
+ 301:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 302:Drivers/XModem/Src/xmodem.c ****             }
+ 303:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_EOT){
+ 304:Drivers/XModem/Src/xmodem.c ****                 // 结束（空文件）
+ 305:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 306:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK); // 额外一次确认兼容性
+ 307:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 308:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 309:Drivers/XModem/Src/xmodem.c ****             }
+ 310:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_CAN){
+ 311:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 312:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 313:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 314:Drivers/XModem/Src/xmodem.c ****             }
+ 315:Drivers/XModem/Src/xmodem.c ****             break;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 24
+
+
+ 316:Drivers/XModem/Src/xmodem.c **** 
+ 317:Drivers/XModem/Src/xmodem.c ****         case XM_STATE_RECEIVING:
+ 318:Drivers/XModem/Src/xmodem.c ****             if(firstByte == XMODEM_SOH){
+ 319:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 320:Drivers/XModem/Src/xmodem.c ****             }
+ 321:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_EOT){
+ 322:Drivers/XModem/Src/xmodem.c ****                 // 发送 ACK（并额外再发一次 ACK 以提高兼容性），结束传输
+ 323:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 324:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 325:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 326:Drivers/XModem/Src/xmodem.c **** 
+ 327:Drivers/XModem/Src/xmodem.c ****                 printf("\r\nXModem transfer complete!\r\n");
+ 328:Drivers/XModem/Src/xmodem.c ****                 printf("Bytes received: %lu\r\n", hmodem->bytes_received);
+ 329:Drivers/XModem/Src/xmodem.c ****                 printf("Packets received: %lu\r\n", hmodem->total_packets);
+ 330:Drivers/XModem/Src/xmodem.c ****                 printf("Duplicate packets: %lu\r\n", hmodem->duplicate_packets);
+ 331:Drivers/XModem/Src/xmodem.c ****                 printf("CRC errors: %lu\r\n", hmodem->crc_errors);
+ 332:Drivers/XModem/Src/xmodem.c ****                 printf("Sequence errors: %lu\r\n", hmodem->sequence_errors);
+ 333:Drivers/XModem/Src/xmodem.c ****             }
+ 334:Drivers/XModem/Src/xmodem.c ****             else if(firstByte == XMODEM_CAN){
+ 335:Drivers/XModem/Src/xmodem.c ****                 // 主机取消，确认并结束
+ 336:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 337:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 338:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 339:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 340:Drivers/XModem/Src/xmodem.c ****             }
+ 341:Drivers/XModem/Src/xmodem.c ****             else{
+ 342:Drivers/XModem/Src/xmodem.c ****                 // 非法首字节：请求重发（NAK），但不要把它当成启动重试
+ 343:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_NAK);
+ 344:Drivers/XModem/Src/xmodem.c ****             }
+ 345:Drivers/XModem/Src/xmodem.c ****             break;
+ 346:Drivers/XModem/Src/xmodem.c **** 
+ 347:Drivers/XModem/Src/xmodem.c ****         default:
+ 348:Drivers/XModem/Src/xmodem.c ****             break;
+ 349:Drivers/XModem/Src/xmodem.c ****     }
+ 350:Drivers/XModem/Src/xmodem.c **** 
+ 351:Drivers/XModem/Src/xmodem.c ****     // 重新启动DMA接收（只要仍在下载模式）
+ 352:Drivers/XModem/Src/xmodem.c ****     if(xmodemDownloadMode){
+ 870              		.loc 1 352 5 is_stmt 1 view .LVU233
+ 871              		.loc 1 352 8 is_stmt 0 view .LVU234
+ 872 002a 3E4B     		ldr	r3, .L62
+ 873 002c 1B78     		ldrb	r3, [r3]
+ 874              		.loc 1 352 7 view .LVU235
+ 875 002e 002B     		cmp	r3, #0
+ 876 0030 00D0     		beq	.LCB722
+ 877 0032 70E0     		b	.L56	@long jump
+ 878              	.LCB722:
+ 879              	.LVL91:
+ 880              	.L41:
+ 353:Drivers/XModem/Src/xmodem.c ****         HAL_UART_Receive_DMA(&XMODEM_UART, data, 133);
+ 354:Drivers/XModem/Src/xmodem.c ****     }
+ 355:Drivers/XModem/Src/xmodem.c **** }
+ 881              		.loc 1 355 1 view .LVU236
+ 882              		@ sp needed
+ 883              	.LVL92:
+ 884              	.LVL93:
+ 885              		.loc 1 355 1 view .LVU237
+ 886 0034 70BD     		pop	{r4, r5, r6, pc}
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 25
+
+
+ 887              	.LVL94:
+ 888              	.L53:
+ 276:Drivers/XModem/Src/xmodem.c ****                 // 处理包
+ 889              		.loc 1 276 17 is_stmt 1 view .LVU238
+ 276:Drivers/XModem/Src/xmodem.c ****                 // 处理包
+ 890              		.loc 1 276 31 is_stmt 0 view .LVU239
+ 891 0036 0233     		adds	r3, r3, #2
+ 892 0038 0370     		strb	r3, [r0]
+ 278:Drivers/XModem/Src/xmodem.c ****             }
+ 893              		.loc 1 278 17 is_stmt 1 view .LVU240
+ 894 003a FFF7FEFF 		bl	xmodemHandlePacket
+ 895              	.LVL95:
+ 278:Drivers/XModem/Src/xmodem.c ****             }
+ 896              		.loc 1 278 17 is_stmt 0 view .LVU241
+ 897 003e F4E7     		b	.L45
+ 898              	.LVL96:
+ 899              	.L54:
+ 283:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 900              		.loc 1 283 17 is_stmt 1 view .LVU242
+ 901 0040 0620     		movs	r0, #6
+ 902              	.LVL97:
+ 283:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK);
+ 903              		.loc 1 283 17 is_stmt 0 view .LVU243
+ 904 0042 FFF7FEFF 		bl	xmodemSendResponse
+ 905              	.LVL98:
+ 284:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 906              		.loc 1 284 17 is_stmt 1 view .LVU244
+ 907 0046 0620     		movs	r0, #6
+ 908 0048 FFF7FEFF 		bl	xmodemSendResponse
+ 909              	.LVL99:
+ 285:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 910              		.loc 1 285 17 view .LVU245
+ 285:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 911              		.loc 1 285 31 is_stmt 0 view .LVU246
+ 912 004c 0523     		movs	r3, #5
+ 913 004e 2370     		strb	r3, [r4]
+ 286:Drivers/XModem/Src/xmodem.c ****             }
+ 914              		.loc 1 286 17 is_stmt 1 view .LVU247
+ 286:Drivers/XModem/Src/xmodem.c ****             }
+ 915              		.loc 1 286 36 is_stmt 0 view .LVU248
+ 916 0050 344B     		ldr	r3, .L62
+ 917 0052 0022     		movs	r2, #0
+ 918 0054 1A70     		strb	r2, [r3]
+ 919 0056 E8E7     		b	.L45
+ 920              	.LVL100:
+ 921              	.L55:
+ 289:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 922              		.loc 1 289 17 is_stmt 1 view .LVU249
+ 289:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 923              		.loc 1 289 31 is_stmt 0 view .LVU250
+ 924 0058 0723     		movs	r3, #7
+ 925 005a 0370     		strb	r3, [r0]
+ 290:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 926              		.loc 1 290 17 is_stmt 1 view .LVU251
+ 290:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 927              		.loc 1 290 31 is_stmt 0 view .LVU252
+ 928 005c 023B     		subs	r3, r3, #2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 26
+
+
+ 929 005e 4370     		strb	r3, [r0, #1]
+ 291:Drivers/XModem/Src/xmodem.c ****             }
+ 930              		.loc 1 291 17 is_stmt 1 view .LVU253
+ 291:Drivers/XModem/Src/xmodem.c ****             }
+ 931              		.loc 1 291 36 is_stmt 0 view .LVU254
+ 932 0060 304B     		ldr	r3, .L62
+ 933 0062 0022     		movs	r2, #0
+ 934              	.LVL101:
+ 291:Drivers/XModem/Src/xmodem.c ****             }
+ 935              		.loc 1 291 36 view .LVU255
+ 936 0064 1A70     		strb	r2, [r3]
+ 937 0066 E0E7     		b	.L45
+ 938              	.LVL102:
+ 939              	.L43:
+ 299:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_RECEIVING;
+ 940              		.loc 1 299 13 is_stmt 1 view .LVU256
+ 299:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_RECEIVING;
+ 941              		.loc 1 299 15 is_stmt 0 view .LVU257
+ 942 0068 012A     		cmp	r2, #1
+ 943 006a 0BD0     		beq	.L57
+ 303:Drivers/XModem/Src/xmodem.c ****                 // 结束（空文件）
+ 944              		.loc 1 303 18 is_stmt 1 view .LVU258
+ 303:Drivers/XModem/Src/xmodem.c ****                 // 结束（空文件）
+ 945              		.loc 1 303 20 is_stmt 0 view .LVU259
+ 946 006c 042A     		cmp	r2, #4
+ 947 006e 0ED0     		beq	.L58
+ 310:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 948              		.loc 1 310 18 is_stmt 1 view .LVU260
+ 310:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 949              		.loc 1 310 20 is_stmt 0 view .LVU261
+ 950 0070 182A     		cmp	r2, #24
+ 951 0072 DAD1     		bne	.L45
+ 311:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 952              		.loc 1 311 17 is_stmt 1 view .LVU262
+ 311:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 953              		.loc 1 311 31 is_stmt 0 view .LVU263
+ 954 0074 0723     		movs	r3, #7
+ 955 0076 0370     		strb	r3, [r0]
+ 312:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 956              		.loc 1 312 17 is_stmt 1 view .LVU264
+ 312:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 957              		.loc 1 312 31 is_stmt 0 view .LVU265
+ 958 0078 023B     		subs	r3, r3, #2
+ 959 007a 4370     		strb	r3, [r0, #1]
+ 313:Drivers/XModem/Src/xmodem.c ****             }
+ 960              		.loc 1 313 17 is_stmt 1 view .LVU266
+ 313:Drivers/XModem/Src/xmodem.c ****             }
+ 961              		.loc 1 313 36 is_stmt 0 view .LVU267
+ 962 007c 294B     		ldr	r3, .L62
+ 963 007e 0022     		movs	r2, #0
+ 964              	.LVL103:
+ 313:Drivers/XModem/Src/xmodem.c ****             }
+ 965              		.loc 1 313 36 view .LVU268
+ 966 0080 1A70     		strb	r2, [r3]
+ 967 0082 D2E7     		b	.L45
+ 968              	.LVL104:
+ 969              	.L57:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 27
+
+
+ 300:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 970              		.loc 1 300 17 is_stmt 1 view .LVU269
+ 300:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 971              		.loc 1 300 31 is_stmt 0 view .LVU270
+ 972 0084 0323     		movs	r3, #3
+ 973 0086 0370     		strb	r3, [r0]
+ 301:Drivers/XModem/Src/xmodem.c ****             }
+ 974              		.loc 1 301 17 is_stmt 1 view .LVU271
+ 975 0088 FFF7FEFF 		bl	xmodemHandlePacket
+ 976              	.LVL105:
+ 301:Drivers/XModem/Src/xmodem.c ****             }
+ 977              		.loc 1 301 17 is_stmt 0 view .LVU272
+ 978 008c CDE7     		b	.L45
+ 979              	.LVL106:
+ 980              	.L58:
+ 305:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK); // 额外一次确认兼容性
+ 981              		.loc 1 305 17 is_stmt 1 view .LVU273
+ 982 008e 0620     		movs	r0, #6
+ 983              	.LVL107:
+ 305:Drivers/XModem/Src/xmodem.c ****                 xmodemSendResponse(XMODEM_ACK); // 额外一次确认兼容性
+ 984              		.loc 1 305 17 is_stmt 0 view .LVU274
+ 985 0090 FFF7FEFF 		bl	xmodemSendResponse
+ 986              	.LVL108:
+ 306:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 987              		.loc 1 306 17 is_stmt 1 view .LVU275
+ 988 0094 0620     		movs	r0, #6
+ 989 0096 FFF7FEFF 		bl	xmodemSendResponse
+ 990              	.LVL109:
+ 307:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 991              		.loc 1 307 17 view .LVU276
+ 307:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 992              		.loc 1 307 31 is_stmt 0 view .LVU277
+ 993 009a 0523     		movs	r3, #5
+ 994 009c 2370     		strb	r3, [r4]
+ 308:Drivers/XModem/Src/xmodem.c ****             }
+ 995              		.loc 1 308 17 is_stmt 1 view .LVU278
+ 308:Drivers/XModem/Src/xmodem.c ****             }
+ 996              		.loc 1 308 36 is_stmt 0 view .LVU279
+ 997 009e 214B     		ldr	r3, .L62
+ 998 00a0 0022     		movs	r2, #0
+ 999 00a2 1A70     		strb	r2, [r3]
+ 1000 00a4 C1E7     		b	.L45
+ 1001              	.LVL110:
+ 1002              	.L44:
+ 318:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 1003              		.loc 1 318 13 is_stmt 1 view .LVU280
+ 318:Drivers/XModem/Src/xmodem.c ****                 xmodemHandlePacket(hmodem, data);
+ 1004              		.loc 1 318 15 is_stmt 0 view .LVU281
+ 1005 00a6 012A     		cmp	r2, #1
+ 1006 00a8 07D0     		beq	.L59
+ 321:Drivers/XModem/Src/xmodem.c ****                 // 发送 ACK（并额外再发一次 ACK 以提高兼容性），结束传输
+ 1007              		.loc 1 321 18 is_stmt 1 view .LVU282
+ 321:Drivers/XModem/Src/xmodem.c ****                 // 发送 ACK（并额外再发一次 ACK 以提高兼容性），结束传输
+ 1008              		.loc 1 321 20 is_stmt 0 view .LVU283
+ 1009 00aa 042A     		cmp	r2, #4
+ 1010 00ac 08D0     		beq	.L60
+ 334:Drivers/XModem/Src/xmodem.c ****                 // 主机取消，确认并结束
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 28
+
+
+ 1011              		.loc 1 334 18 is_stmt 1 view .LVU284
+ 334:Drivers/XModem/Src/xmodem.c ****                 // 主机取消，确认并结束
+ 1012              		.loc 1 334 20 is_stmt 0 view .LVU285
+ 1013 00ae 182A     		cmp	r2, #24
+ 1014 00b0 26D0     		beq	.L61
+ 343:Drivers/XModem/Src/xmodem.c ****             }
+ 1015              		.loc 1 343 17 is_stmt 1 view .LVU286
+ 1016 00b2 1520     		movs	r0, #21
+ 1017              	.LVL111:
+ 343:Drivers/XModem/Src/xmodem.c ****             }
+ 1018              		.loc 1 343 17 is_stmt 0 view .LVU287
+ 1019 00b4 FFF7FEFF 		bl	xmodemSendResponse
+ 1020              	.LVL112:
+ 343:Drivers/XModem/Src/xmodem.c ****             }
+ 1021              		.loc 1 343 17 view .LVU288
+ 1022 00b8 B7E7     		b	.L45
+ 1023              	.LVL113:
+ 1024              	.L59:
+ 319:Drivers/XModem/Src/xmodem.c ****             }
+ 1025              		.loc 1 319 17 is_stmt 1 view .LVU289
+ 1026 00ba FFF7FEFF 		bl	xmodemHandlePacket
+ 1027              	.LVL114:
+ 319:Drivers/XModem/Src/xmodem.c ****             }
+ 1028              		.loc 1 319 17 is_stmt 0 view .LVU290
+ 1029 00be B4E7     		b	.L45
+ 1030              	.LVL115:
+ 1031              	.L60:
+ 323:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 1032              		.loc 1 323 17 is_stmt 1 view .LVU291
+ 1033 00c0 0620     		movs	r0, #6
+ 1034              	.LVL116:
+ 323:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_COMPLETE;
+ 1035              		.loc 1 323 17 is_stmt 0 view .LVU292
+ 1036 00c2 FFF7FEFF 		bl	xmodemSendResponse
+ 1037              	.LVL117:
+ 324:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 1038              		.loc 1 324 17 is_stmt 1 view .LVU293
+ 324:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 1039              		.loc 1 324 31 is_stmt 0 view .LVU294
+ 1040 00c6 0523     		movs	r3, #5
+ 1041 00c8 2370     		strb	r3, [r4]
+ 325:Drivers/XModem/Src/xmodem.c **** 
+ 1042              		.loc 1 325 17 is_stmt 1 view .LVU295
+ 325:Drivers/XModem/Src/xmodem.c **** 
+ 1043              		.loc 1 325 36 is_stmt 0 view .LVU296
+ 1044 00ca 164B     		ldr	r3, .L62
+ 1045 00cc 0022     		movs	r2, #0
+ 1046 00ce 1A70     		strb	r2, [r3]
+ 327:Drivers/XModem/Src/xmodem.c ****                 printf("Bytes received: %lu\r\n", hmodem->bytes_received);
+ 1047              		.loc 1 327 17 is_stmt 1 view .LVU297
+ 1048 00d0 1548     		ldr	r0, .L62+4
+ 1049 00d2 FFF7FEFF 		bl	puts
+ 1050              	.LVL118:
+ 328:Drivers/XModem/Src/xmodem.c ****                 printf("Packets received: %lu\r\n", hmodem->total_packets);
+ 1051              		.loc 1 328 17 view .LVU298
+ 1052 00d6 A168     		ldr	r1, [r4, #8]
+ 1053 00d8 1448     		ldr	r0, .L62+8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 29
+
+
+ 1054 00da FFF7FEFF 		bl	printf
+ 1055              	.LVL119:
+ 329:Drivers/XModem/Src/xmodem.c ****                 printf("Duplicate packets: %lu\r\n", hmodem->duplicate_packets);
+ 1056              		.loc 1 329 17 view .LVU299
+ 1057 00de A169     		ldr	r1, [r4, #24]
+ 1058 00e0 1348     		ldr	r0, .L62+12
+ 1059 00e2 FFF7FEFF 		bl	printf
+ 1060              	.LVL120:
+ 330:Drivers/XModem/Src/xmodem.c ****                 printf("CRC errors: %lu\r\n", hmodem->crc_errors);
+ 1061              		.loc 1 330 17 view .LVU300
+ 1062 00e6 E169     		ldr	r1, [r4, #28]
+ 1063 00e8 1248     		ldr	r0, .L62+16
+ 1064 00ea FFF7FEFF 		bl	printf
+ 1065              	.LVL121:
+ 331:Drivers/XModem/Src/xmodem.c ****                 printf("Sequence errors: %lu\r\n", hmodem->sequence_errors);
+ 1066              		.loc 1 331 17 view .LVU301
+ 1067 00ee 616A     		ldr	r1, [r4, #36]
+ 1068 00f0 1148     		ldr	r0, .L62+20
+ 1069 00f2 FFF7FEFF 		bl	printf
+ 1070              	.LVL122:
+ 332:Drivers/XModem/Src/xmodem.c ****             }
+ 1071              		.loc 1 332 17 view .LVU302
+ 1072 00f6 A16A     		ldr	r1, [r4, #40]
+ 1073 00f8 1048     		ldr	r0, .L62+24
+ 1074 00fa FFF7FEFF 		bl	printf
+ 1075              	.LVL123:
+ 1076 00fe 94E7     		b	.L45
+ 1077              	.LVL124:
+ 1078              	.L61:
+ 336:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 1079              		.loc 1 336 17 view .LVU303
+ 1080 0100 0620     		movs	r0, #6
+ 1081              	.LVL125:
+ 336:Drivers/XModem/Src/xmodem.c ****                 hmodem->state = XM_STATE_CANCELED;
+ 1082              		.loc 1 336 17 is_stmt 0 view .LVU304
+ 1083 0102 FFF7FEFF 		bl	xmodemSendResponse
+ 1084              	.LVL126:
+ 337:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 1085              		.loc 1 337 17 is_stmt 1 view .LVU305
+ 337:Drivers/XModem/Src/xmodem.c ****                 hmodem->error = XM_ERROR_CANCELED;
+ 1086              		.loc 1 337 31 is_stmt 0 view .LVU306
+ 1087 0106 0723     		movs	r3, #7
+ 1088 0108 2370     		strb	r3, [r4]
+ 338:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 1089              		.loc 1 338 17 is_stmt 1 view .LVU307
+ 338:Drivers/XModem/Src/xmodem.c ****                 xmodemDownloadMode = 0;
+ 1090              		.loc 1 338 31 is_stmt 0 view .LVU308
+ 1091 010a 023B     		subs	r3, r3, #2
+ 1092 010c 6370     		strb	r3, [r4, #1]
+ 339:Drivers/XModem/Src/xmodem.c ****             }
+ 1093              		.loc 1 339 17 is_stmt 1 view .LVU309
+ 339:Drivers/XModem/Src/xmodem.c ****             }
+ 1094              		.loc 1 339 36 is_stmt 0 view .LVU310
+ 1095 010e 054B     		ldr	r3, .L62
+ 1096 0110 0022     		movs	r2, #0
+ 1097 0112 1A70     		strb	r2, [r3]
+ 1098 0114 89E7     		b	.L45
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 30
+
+
+ 1099              	.L56:
+ 353:Drivers/XModem/Src/xmodem.c ****     }
+ 1100              		.loc 1 353 9 is_stmt 1 view .LVU311
+ 1101 0116 0A48     		ldr	r0, .L62+28
+ 1102 0118 8522     		movs	r2, #133
+ 1103 011a 2900     		movs	r1, r5
+ 1104 011c FFF7FEFF 		bl	HAL_UART_Receive_DMA
+ 1105              	.LVL127:
+ 1106 0120 88E7     		b	.L41
+ 1107              	.L63:
+ 1108 0122 C046     		.align	2
+ 1109              	.L62:
+ 1110 0124 00000000 		.word	xmodemDownloadMode
+ 1111 0128 00000000 		.word	.LC12
+ 1112 012c 20000000 		.word	.LC14
+ 1113 0130 38000000 		.word	.LC16
+ 1114 0134 50000000 		.word	.LC18
+ 1115 0138 6C000000 		.word	.LC20
+ 1116 013c 80000000 		.word	.LC22
+ 1117 0140 00000000 		.word	huart1
+ 1118              		.cfi_endproc
+ 1119              	.LFE354:
+ 1121              		.section	.rodata.xmodemCancel.str1.4,"aMS",%progbits,1
+ 1122              		.align	2
+ 1123              	.LC26:
+ 1124 0000 584D6F64 		.ascii	"XModem transfer canceled\015\000"
+ 1124      656D2074 
+ 1124      72616E73 
+ 1124      66657220 
+ 1124      63616E63 
+ 1125              		.section	.text.xmodemCancel,"ax",%progbits
+ 1126              		.align	1
+ 1127              		.global	xmodemCancel
+ 1128              		.syntax unified
+ 1129              		.code	16
+ 1130              		.thumb_func
+ 1132              	xmodemCancel:
+ 1133              	.LVL128:
+ 1134              	.LFB355:
+ 356:Drivers/XModem/Src/xmodem.c **** 
+ 357:Drivers/XModem/Src/xmodem.c **** /// @brief 取消XModem传输
+ 358:Drivers/XModem/Src/xmodem.c **** /// @param hmodem 
+ 359:Drivers/XModem/Src/xmodem.c **** void xmodemCancel(XModem_Handle_t *hmodem){
+ 1135              		.loc 1 359 43 view -0
+ 1136              		.cfi_startproc
+ 1137              		@ args = 0, pretend = 0, frame = 0
+ 1138              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1139              		.loc 1 359 43 is_stmt 0 view .LVU313
+ 1140 0000 10B5     		push	{r4, lr}
+ 1141              	.LCFI11:
+ 1142              		.cfi_def_cfa_offset 8
+ 1143              		.cfi_offset 4, -8
+ 1144              		.cfi_offset 14, -4
+ 1145 0002 0400     		movs	r4, r0
+ 360:Drivers/XModem/Src/xmodem.c ****     xmodemSendResponse(XMODEM_CAN);
+ 1146              		.loc 1 360 5 is_stmt 1 view .LVU314
+ 1147 0004 1820     		movs	r0, #24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 31
+
+
+ 1148              	.LVL129:
+ 1149              		.loc 1 360 5 is_stmt 0 view .LVU315
+ 1150 0006 FFF7FEFF 		bl	xmodemSendResponse
+ 1151              	.LVL130:
+ 361:Drivers/XModem/Src/xmodem.c ****     xmodemSendResponse(XMODEM_CAN);
+ 1152              		.loc 1 361 5 is_stmt 1 view .LVU316
+ 1153 000a 1820     		movs	r0, #24
+ 1154 000c FFF7FEFF 		bl	xmodemSendResponse
+ 1155              	.LVL131:
+ 362:Drivers/XModem/Src/xmodem.c ****     if(hmodem){
+ 1156              		.loc 1 362 5 view .LVU317
+ 1157              		.loc 1 362 7 is_stmt 0 view .LVU318
+ 1158 0010 002C     		cmp	r4, #0
+ 1159 0012 03D0     		beq	.L65
+ 363:Drivers/XModem/Src/xmodem.c ****         hmodem->state = XM_STATE_CANCELED;
+ 1160              		.loc 1 363 9 is_stmt 1 view .LVU319
+ 1161              		.loc 1 363 23 is_stmt 0 view .LVU320
+ 1162 0014 0723     		movs	r3, #7
+ 1163 0016 2370     		strb	r3, [r4]
+ 364:Drivers/XModem/Src/xmodem.c ****         hmodem->error = XM_ERROR_CANCELED;
+ 1164              		.loc 1 364 9 is_stmt 1 view .LVU321
+ 1165              		.loc 1 364 23 is_stmt 0 view .LVU322
+ 1166 0018 023B     		subs	r3, r3, #2
+ 1167 001a 6370     		strb	r3, [r4, #1]
+ 1168              	.L65:
+ 365:Drivers/XModem/Src/xmodem.c ****     }
+ 366:Drivers/XModem/Src/xmodem.c ****     xmodemDownloadMode = 0;
+ 1169              		.loc 1 366 5 is_stmt 1 view .LVU323
+ 1170              		.loc 1 366 24 is_stmt 0 view .LVU324
+ 1171 001c 034B     		ldr	r3, .L66
+ 1172 001e 0022     		movs	r2, #0
+ 1173 0020 1A70     		strb	r2, [r3]
+ 367:Drivers/XModem/Src/xmodem.c ****     printf("XModem transfer canceled\r\n");
+ 1174              		.loc 1 367 5 is_stmt 1 view .LVU325
+ 1175 0022 0348     		ldr	r0, .L66+4
+ 1176 0024 FFF7FEFF 		bl	puts
+ 1177              	.LVL132:
+ 368:Drivers/XModem/Src/xmodem.c **** }
+ 1178              		.loc 1 368 1 is_stmt 0 view .LVU326
+ 1179              		@ sp needed
+ 1180              	.LVL133:
+ 1181              		.loc 1 368 1 view .LVU327
+ 1182 0028 10BD     		pop	{r4, pc}
+ 1183              	.L67:
+ 1184 002a C046     		.align	2
+ 1185              	.L66:
+ 1186 002c 00000000 		.word	xmodemDownloadMode
+ 1187 0030 00000000 		.word	.LC26
+ 1188              		.cfi_endproc
+ 1189              	.LFE355:
+ 1191              		.section	.text.xmodemGetState,"ax",%progbits
+ 1192              		.align	1
+ 1193              		.global	xmodemGetState
+ 1194              		.syntax unified
+ 1195              		.code	16
+ 1196              		.thumb_func
+ 1198              	xmodemGetState:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 32
+
+
+ 1199              	.LVL134:
+ 1200              	.LFB356:
+ 369:Drivers/XModem/Src/xmodem.c **** 
+ 370:Drivers/XModem/Src/xmodem.c **** /// @brief 获取XModem传输状态
+ 371:Drivers/XModem/Src/xmodem.c **** /// @param hmodem 
+ 372:Drivers/XModem/Src/xmodem.c **** /// @return 当前状态
+ 373:Drivers/XModem/Src/xmodem.c **** XModem_State_t xmodemGetState(XModem_Handle_t *hmodem){
+ 1201              		.loc 1 373 55 is_stmt 1 view -0
+ 1202              		.cfi_startproc
+ 1203              		@ args = 0, pretend = 0, frame = 0
+ 1204              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1205              		@ link register save eliminated.
+ 374:Drivers/XModem/Src/xmodem.c ****     return hmodem->state;
+ 1206              		.loc 1 374 5 view .LVU329
+ 1207              		.loc 1 374 18 is_stmt 0 discriminator 1 view .LVU330
+ 1208 0000 0078     		ldrb	r0, [r0]
+ 1209              	.LVL135:
+ 375:Drivers/XModem/Src/xmodem.c **** }
+ 1210              		.loc 1 375 1 view .LVU331
+ 1211              		@ sp needed
+ 1212 0002 7047     		bx	lr
+ 1213              		.cfi_endproc
+ 1214              	.LFE356:
+ 1216              		.section	.rodata.xmodemGetStats.str1.4,"aMS",%progbits,1
+ 1217              		.align	2
+ 1218              	.LC28:
+ 1219 0000 0D0A3D3D 		.ascii	"\015\012=== XModem Transfer Statistics ===\015\000"
+ 1219      3D20584D 
+ 1219      6F64656D 
+ 1219      20547261 
+ 1219      6E736665 
+ 1220 0026 0000     		.align	2
+ 1221              	.LC30:
+ 1222 0028 53746174 		.ascii	"State: %d\015\012\000"
+ 1222      653A2025 
+ 1222      640D0A00 
+ 1223              		.align	2
+ 1224              	.LC33:
+ 1225 0034 42797465 		.ascii	"Bytes written: %lu\015\012\000"
+ 1225      73207772 
+ 1225      69747465 
+ 1225      6E3A2025 
+ 1225      6C750D0A 
+ 1226 0049 000000   		.align	2
+ 1227              	.LC35:
+ 1228 004c 546F7461 		.ascii	"Total packets: %lu\015\012\000"
+ 1228      6C207061 
+ 1228      636B6574 
+ 1228      733A2025 
+ 1228      6C750D0A 
+ 1229 0061 000000   		.align	2
+ 1230              	.LC40:
+ 1231 0064 54696D65 		.ascii	"Timeout count: %lu\015\012\000"
+ 1231      6F757420 
+ 1231      636F756E 
+ 1231      743A2025 
+ 1231      6C750D0A 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 33
+
+
+ 1232 0079 000000   		.align	2
+ 1233              	.LC42:
+ 1234 007c 3D3D3D3D 		.ascii	"===================================\015\000"
+ 1234      3D3D3D3D 
+ 1234      3D3D3D3D 
+ 1234      3D3D3D3D 
+ 1234      3D3D3D3D 
+ 1235              		.section	.text.xmodemGetStats,"ax",%progbits
+ 1236              		.align	1
+ 1237              		.global	xmodemGetStats
+ 1238              		.syntax unified
+ 1239              		.code	16
+ 1240              		.thumb_func
+ 1242              	xmodemGetStats:
+ 1243              	.LVL136:
+ 1244              	.LFB357:
+ 376:Drivers/XModem/Src/xmodem.c **** 
+ 377:Drivers/XModem/Src/xmodem.c **** /// @brief 获取传输统计信息
+ 378:Drivers/XModem/Src/xmodem.c **** /// @param hmodem 
+ 379:Drivers/XModem/Src/xmodem.c **** void xmodemGetStats(XModem_Handle_t *hmodem){
+ 1245              		.loc 1 379 45 is_stmt 1 view -0
+ 1246              		.cfi_startproc
+ 1247              		@ args = 0, pretend = 0, frame = 0
+ 1248              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1249              		.loc 1 379 45 is_stmt 0 view .LVU333
+ 1250 0000 10B5     		push	{r4, lr}
+ 1251              	.LCFI12:
+ 1252              		.cfi_def_cfa_offset 8
+ 1253              		.cfi_offset 4, -8
+ 1254              		.cfi_offset 14, -4
+ 1255 0002 0400     		movs	r4, r0
+ 380:Drivers/XModem/Src/xmodem.c ****     printf("\r\n=== XModem Transfer Statistics ===\r\n");
+ 1256              		.loc 1 380 5 is_stmt 1 view .LVU334
+ 1257 0004 1348     		ldr	r0, .L70
+ 1258              	.LVL137:
+ 1259              		.loc 1 380 5 is_stmt 0 view .LVU335
+ 1260 0006 FFF7FEFF 		bl	puts
+ 1261              	.LVL138:
+ 381:Drivers/XModem/Src/xmodem.c ****     printf("State: %d\r\n", hmodem->state);
+ 1262              		.loc 1 381 5 is_stmt 1 view .LVU336
+ 1263              		.loc 1 381 35 is_stmt 0 view .LVU337
+ 1264 000a 2178     		ldrb	r1, [r4]
+ 1265              		.loc 1 381 5 view .LVU338
+ 1266 000c 1248     		ldr	r0, .L70+4
+ 1267 000e FFF7FEFF 		bl	printf
+ 1268              	.LVL139:
+ 382:Drivers/XModem/Src/xmodem.c ****     printf("Bytes received: %lu\r\n", hmodem->bytes_received);
+ 1269              		.loc 1 382 5 is_stmt 1 view .LVU339
+ 1270 0012 A168     		ldr	r1, [r4, #8]
+ 1271 0014 1148     		ldr	r0, .L70+8
+ 1272 0016 FFF7FEFF 		bl	printf
+ 1273              	.LVL140:
+ 383:Drivers/XModem/Src/xmodem.c ****     printf("Bytes written: %lu\r\n", hmodem->bytes_written);
+ 1274              		.loc 1 383 5 view .LVU340
+ 1275 001a E168     		ldr	r1, [r4, #12]
+ 1276 001c 1048     		ldr	r0, .L70+12
+ 1277 001e FFF7FEFF 		bl	printf
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 34
+
+
+ 1278              	.LVL141:
+ 384:Drivers/XModem/Src/xmodem.c ****     printf("Total packets: %lu\r\n", hmodem->total_packets);
+ 1279              		.loc 1 384 5 view .LVU341
+ 1280 0022 A169     		ldr	r1, [r4, #24]
+ 1281 0024 0F48     		ldr	r0, .L70+16
+ 1282 0026 FFF7FEFF 		bl	printf
+ 1283              	.LVL142:
+ 385:Drivers/XModem/Src/xmodem.c ****     printf("Duplicate packets: %lu\r\n", hmodem->duplicate_packets);
+ 1284              		.loc 1 385 5 view .LVU342
+ 1285 002a E169     		ldr	r1, [r4, #28]
+ 1286 002c 0E48     		ldr	r0, .L70+20
+ 1287 002e FFF7FEFF 		bl	printf
+ 1288              	.LVL143:
+ 386:Drivers/XModem/Src/xmodem.c ****     printf("CRC errors: %lu\r\n", hmodem->crc_errors);
+ 1289              		.loc 1 386 5 view .LVU343
+ 1290 0032 616A     		ldr	r1, [r4, #36]
+ 1291 0034 0D48     		ldr	r0, .L70+24
+ 1292 0036 FFF7FEFF 		bl	printf
+ 1293              	.LVL144:
+ 387:Drivers/XModem/Src/xmodem.c ****     printf("Sequence errors: %lu\r\n", hmodem->sequence_errors);
+ 1294              		.loc 1 387 5 view .LVU344
+ 1295 003a A16A     		ldr	r1, [r4, #40]
+ 1296 003c 0C48     		ldr	r0, .L70+28
+ 1297 003e FFF7FEFF 		bl	printf
+ 1298              	.LVL145:
+ 388:Drivers/XModem/Src/xmodem.c ****     printf("Timeout count: %lu\r\n", hmodem->timeout_count);
+ 1299              		.loc 1 388 5 view .LVU345
+ 1300 0042 E16A     		ldr	r1, [r4, #44]
+ 1301 0044 0B48     		ldr	r0, .L70+32
+ 1302 0046 FFF7FEFF 		bl	printf
+ 1303              	.LVL146:
+ 389:Drivers/XModem/Src/xmodem.c ****     printf("===================================\r\n");
+ 1304              		.loc 1 389 5 view .LVU346
+ 1305 004a 0B48     		ldr	r0, .L70+36
+ 1306 004c FFF7FEFF 		bl	puts
+ 1307              	.LVL147:
+ 390:Drivers/XModem/Src/xmodem.c **** }
+ 1308              		.loc 1 390 1 is_stmt 0 view .LVU347
+ 1309              		@ sp needed
+ 1310              	.LVL148:
+ 1311              		.loc 1 390 1 view .LVU348
+ 1312 0050 10BD     		pop	{r4, pc}
+ 1313              	.L71:
+ 1314 0052 C046     		.align	2
+ 1315              	.L70:
+ 1316 0054 00000000 		.word	.LC28
+ 1317 0058 28000000 		.word	.LC30
+ 1318 005c 20000000 		.word	.LC14
+ 1319 0060 34000000 		.word	.LC33
+ 1320 0064 4C000000 		.word	.LC35
+ 1321 0068 50000000 		.word	.LC18
+ 1322 006c 6C000000 		.word	.LC20
+ 1323 0070 80000000 		.word	.LC22
+ 1324 0074 64000000 		.word	.LC40
+ 1325 0078 7C000000 		.word	.LC42
+ 1326              		.cfi_endproc
+ 1327              	.LFE357:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 35
+
+
+ 1329              		.section	.rodata.crc_table.0,"a"
+ 1330              		.align	2
+ 1333              	crc_table.0:
+ 1334 0000 0000     		.short	0
+ 1335 0002 2110     		.short	4129
+ 1336 0004 4220     		.short	8258
+ 1337 0006 6330     		.short	12387
+ 1338 0008 8440     		.short	16516
+ 1339 000a A550     		.short	20645
+ 1340 000c C660     		.short	24774
+ 1341 000e E770     		.short	28903
+ 1342 0010 0881     		.short	-32504
+ 1343 0012 2991     		.short	-28375
+ 1344 0014 4AA1     		.short	-24246
+ 1345 0016 6BB1     		.short	-20117
+ 1346 0018 8CC1     		.short	-15988
+ 1347 001a ADD1     		.short	-11859
+ 1348 001c CEE1     		.short	-7730
+ 1349 001e EFF1     		.short	-3601
+ 1350 0020 3112     		.short	4657
+ 1351 0022 1002     		.short	528
+ 1352 0024 7332     		.short	12915
+ 1353 0026 5222     		.short	8786
+ 1354 0028 B552     		.short	21173
+ 1355 002a 9442     		.short	17044
+ 1356 002c F772     		.short	29431
+ 1357 002e D662     		.short	25302
+ 1358 0030 3993     		.short	-27847
+ 1359 0032 1883     		.short	-31976
+ 1360 0034 7BB3     		.short	-19589
+ 1361 0036 5AA3     		.short	-23718
+ 1362 0038 BDD3     		.short	-11331
+ 1363 003a 9CC3     		.short	-15460
+ 1364 003c FFF3     		.short	-3073
+ 1365 003e DEE3     		.short	-7202
+ 1366 0040 6224     		.short	9314
+ 1367 0042 4334     		.short	13379
+ 1368 0044 2004     		.short	1056
+ 1369 0046 0114     		.short	5121
+ 1370 0048 E664     		.short	25830
+ 1371 004a C774     		.short	29895
+ 1372 004c A444     		.short	17572
+ 1373 004e 8554     		.short	21637
+ 1374 0050 6AA5     		.short	-23190
+ 1375 0052 4BB5     		.short	-19125
+ 1376 0054 2885     		.short	-31448
+ 1377 0056 0995     		.short	-27383
+ 1378 0058 EEE5     		.short	-6674
+ 1379 005a CFF5     		.short	-2609
+ 1380 005c ACC5     		.short	-14932
+ 1381 005e 8DD5     		.short	-10867
+ 1382 0060 5336     		.short	13907
+ 1383 0062 7226     		.short	9842
+ 1384 0064 1116     		.short	5649
+ 1385 0066 3006     		.short	1584
+ 1386 0068 D776     		.short	30423
+ 1387 006a F666     		.short	26358
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 36
+
+
+ 1388 006c 9556     		.short	22165
+ 1389 006e B446     		.short	18100
+ 1390 0070 5BB7     		.short	-18597
+ 1391 0072 7AA7     		.short	-22662
+ 1392 0074 1997     		.short	-26855
+ 1393 0076 3887     		.short	-30920
+ 1394 0078 DFF7     		.short	-2081
+ 1395 007a FEE7     		.short	-6146
+ 1396 007c 9DD7     		.short	-10339
+ 1397 007e BCC7     		.short	-14404
+ 1398 0080 C448     		.short	18628
+ 1399 0082 E558     		.short	22757
+ 1400 0084 8668     		.short	26758
+ 1401 0086 A778     		.short	30887
+ 1402 0088 4008     		.short	2112
+ 1403 008a 6118     		.short	6241
+ 1404 008c 0228     		.short	10242
+ 1405 008e 2338     		.short	14371
+ 1406 0090 CCC9     		.short	-13876
+ 1407 0092 EDD9     		.short	-9747
+ 1408 0094 8EE9     		.short	-5746
+ 1409 0096 AFF9     		.short	-1617
+ 1410 0098 4889     		.short	-30392
+ 1411 009a 6999     		.short	-26263
+ 1412 009c 0AA9     		.short	-22262
+ 1413 009e 2BB9     		.short	-18133
+ 1414 00a0 F55A     		.short	23285
+ 1415 00a2 D44A     		.short	19156
+ 1416 00a4 B77A     		.short	31415
+ 1417 00a6 966A     		.short	27286
+ 1418 00a8 711A     		.short	6769
+ 1419 00aa 500A     		.short	2640
+ 1420 00ac 333A     		.short	14899
+ 1421 00ae 122A     		.short	10770
+ 1422 00b0 FDDB     		.short	-9219
+ 1423 00b2 DCCB     		.short	-13348
+ 1424 00b4 BFFB     		.short	-1089
+ 1425 00b6 9EEB     		.short	-5218
+ 1426 00b8 799B     		.short	-25735
+ 1427 00ba 588B     		.short	-29864
+ 1428 00bc 3BBB     		.short	-17605
+ 1429 00be 1AAB     		.short	-21734
+ 1430 00c0 A66C     		.short	27814
+ 1431 00c2 877C     		.short	31879
+ 1432 00c4 E44C     		.short	19684
+ 1433 00c6 C55C     		.short	23749
+ 1434 00c8 222C     		.short	11298
+ 1435 00ca 033C     		.short	15363
+ 1436 00cc 600C     		.short	3168
+ 1437 00ce 411C     		.short	7233
+ 1438 00d0 AEED     		.short	-4690
+ 1439 00d2 8FFD     		.short	-625
+ 1440 00d4 ECCD     		.short	-12820
+ 1441 00d6 CDDD     		.short	-8755
+ 1442 00d8 2AAD     		.short	-21206
+ 1443 00da 0BBD     		.short	-17141
+ 1444 00dc 688D     		.short	-29336
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 37
+
+
+ 1445 00de 499D     		.short	-25271
+ 1446 00e0 977E     		.short	32407
+ 1447 00e2 B66E     		.short	28342
+ 1448 00e4 D55E     		.short	24277
+ 1449 00e6 F44E     		.short	20212
+ 1450 00e8 133E     		.short	15891
+ 1451 00ea 322E     		.short	11826
+ 1452 00ec 511E     		.short	7761
+ 1453 00ee 700E     		.short	3696
+ 1454 00f0 9FFF     		.short	-97
+ 1455 00f2 BEEF     		.short	-4162
+ 1456 00f4 DDDF     		.short	-8227
+ 1457 00f6 FCCF     		.short	-12292
+ 1458 00f8 1BBF     		.short	-16613
+ 1459 00fa 3AAF     		.short	-20678
+ 1460 00fc 599F     		.short	-24743
+ 1461 00fe 788F     		.short	-28808
+ 1462 0100 8891     		.short	-28280
+ 1463 0102 A981     		.short	-32343
+ 1464 0104 CAB1     		.short	-20022
+ 1465 0106 EBA1     		.short	-24085
+ 1466 0108 0CD1     		.short	-12020
+ 1467 010a 2DC1     		.short	-16083
+ 1468 010c 4EF1     		.short	-3762
+ 1469 010e 6FE1     		.short	-7825
+ 1470 0110 8010     		.short	4224
+ 1471 0112 A100     		.short	161
+ 1472 0114 C230     		.short	12482
+ 1473 0116 E320     		.short	8419
+ 1474 0118 0450     		.short	20484
+ 1475 011a 2540     		.short	16421
+ 1476 011c 4670     		.short	28742
+ 1477 011e 6760     		.short	24679
+ 1478 0120 B983     		.short	-31815
+ 1479 0122 9893     		.short	-27752
+ 1480 0124 FBA3     		.short	-23557
+ 1481 0126 DAB3     		.short	-19494
+ 1482 0128 3DC3     		.short	-15555
+ 1483 012a 1CD3     		.short	-11492
+ 1484 012c 7FE3     		.short	-7297
+ 1485 012e 5EF3     		.short	-3234
+ 1486 0130 B102     		.short	689
+ 1487 0132 9012     		.short	4752
+ 1488 0134 F322     		.short	8947
+ 1489 0136 D232     		.short	13010
+ 1490 0138 3542     		.short	16949
+ 1491 013a 1452     		.short	21012
+ 1492 013c 7762     		.short	25207
+ 1493 013e 5672     		.short	29270
+ 1494 0140 EAB5     		.short	-18966
+ 1495 0142 CBA5     		.short	-23093
+ 1496 0144 A895     		.short	-27224
+ 1497 0146 8985     		.short	-31351
+ 1498 0148 6EF5     		.short	-2706
+ 1499 014a 4FE5     		.short	-6833
+ 1500 014c 2CD5     		.short	-10964
+ 1501 014e 0DC5     		.short	-15091
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 38
+
+
+ 1502 0150 E234     		.short	13538
+ 1503 0152 C324     		.short	9411
+ 1504 0154 A014     		.short	5280
+ 1505 0156 8104     		.short	1153
+ 1506 0158 6674     		.short	29798
+ 1507 015a 4764     		.short	25671
+ 1508 015c 2454     		.short	21540
+ 1509 015e 0544     		.short	17413
+ 1510 0160 DBA7     		.short	-22565
+ 1511 0162 FAB7     		.short	-18438
+ 1512 0164 9987     		.short	-30823
+ 1513 0166 B897     		.short	-26696
+ 1514 0168 5FE7     		.short	-6305
+ 1515 016a 7EF7     		.short	-2178
+ 1516 016c 1DC7     		.short	-14563
+ 1517 016e 3CD7     		.short	-10436
+ 1518 0170 D326     		.short	9939
+ 1519 0172 F236     		.short	14066
+ 1520 0174 9106     		.short	1681
+ 1521 0176 B016     		.short	5808
+ 1522 0178 5766     		.short	26199
+ 1523 017a 7676     		.short	30326
+ 1524 017c 1546     		.short	17941
+ 1525 017e 3456     		.short	22068
+ 1526 0180 4CD9     		.short	-9908
+ 1527 0182 6DC9     		.short	-13971
+ 1528 0184 0EF9     		.short	-1778
+ 1529 0186 2FE9     		.short	-5841
+ 1530 0188 C899     		.short	-26168
+ 1531 018a E989     		.short	-30231
+ 1532 018c 8AB9     		.short	-18038
+ 1533 018e ABA9     		.short	-22101
+ 1534 0190 4458     		.short	22596
+ 1535 0192 6548     		.short	18533
+ 1536 0194 0678     		.short	30726
+ 1537 0196 2768     		.short	26663
+ 1538 0198 C018     		.short	6336
+ 1539 019a E108     		.short	2273
+ 1540 019c 8238     		.short	14466
+ 1541 019e A328     		.short	10403
+ 1542 01a0 7DCB     		.short	-13443
+ 1543 01a2 5CDB     		.short	-9380
+ 1544 01a4 3FEB     		.short	-5313
+ 1545 01a6 1EFB     		.short	-1250
+ 1546 01a8 F98B     		.short	-29703
+ 1547 01aa D89B     		.short	-25640
+ 1548 01ac BBAB     		.short	-21573
+ 1549 01ae 9ABB     		.short	-17510
+ 1550 01b0 754A     		.short	19061
+ 1551 01b2 545A     		.short	23124
+ 1552 01b4 376A     		.short	27191
+ 1553 01b6 167A     		.short	31254
+ 1554 01b8 F10A     		.short	2801
+ 1555 01ba D01A     		.short	6864
+ 1556 01bc B32A     		.short	10931
+ 1557 01be 923A     		.short	14994
+ 1558 01c0 2EFD     		.short	-722
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 39
+
+
+ 1559 01c2 0FED     		.short	-4849
+ 1560 01c4 6CDD     		.short	-8852
+ 1561 01c6 4DCD     		.short	-12979
+ 1562 01c8 AABD     		.short	-16982
+ 1563 01ca 8BAD     		.short	-21109
+ 1564 01cc E89D     		.short	-25112
+ 1565 01ce C98D     		.short	-29239
+ 1566 01d0 267C     		.short	31782
+ 1567 01d2 076C     		.short	27655
+ 1568 01d4 645C     		.short	23652
+ 1569 01d6 454C     		.short	19525
+ 1570 01d8 A23C     		.short	15522
+ 1571 01da 832C     		.short	11395
+ 1572 01dc E01C     		.short	7392
+ 1573 01de C10C     		.short	3265
+ 1574 01e0 1FEF     		.short	-4321
+ 1575 01e2 3EFF     		.short	-194
+ 1576 01e4 5DCF     		.short	-12451
+ 1577 01e6 7CDF     		.short	-8324
+ 1578 01e8 9BAF     		.short	-20581
+ 1579 01ea BABF     		.short	-16454
+ 1580 01ec D98F     		.short	-28711
+ 1581 01ee F89F     		.short	-24584
+ 1582 01f0 176E     		.short	28183
+ 1583 01f2 367E     		.short	32310
+ 1584 01f4 554E     		.short	20053
+ 1585 01f6 745E     		.short	24180
+ 1586 01f8 932E     		.short	11923
+ 1587 01fa B23E     		.short	16050
+ 1588 01fc D10E     		.short	3793
+ 1589 01fe F01E     		.short	7920
+ 1590              		.global	xmodemNewPackComingFlag
+ 1591              		.section	.bss.xmodemNewPackComingFlag,"aw",%nobits
+ 1594              	xmodemNewPackComingFlag:
+ 1595 0000 00       		.space	1
+ 1596              		.global	xmodemDownloadingFlag
+ 1597              		.section	.bss.xmodemDownloadingFlag,"aw",%nobits
+ 1600              	xmodemDownloadingFlag:
+ 1601 0000 00       		.space	1
+ 1602              		.global	xmodemDownloadMode
+ 1603              		.section	.bss.xmodemDownloadMode,"aw",%nobits
+ 1606              	xmodemDownloadMode:
+ 1607 0000 00       		.space	1
+ 1608              		.text
+ 1609              	.Letext0:
+ 1610              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 1611              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 1612              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 1613              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 1614              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
+ 1615              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
+ 1616              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h"
+ 1617              		.file 9 "Drivers/XModem/Inc/xmodem.h"
+ 1618              		.file 10 "Drivers/SPI_Flash/Inc/flash.h"
+ 1619              		.file 11 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
+ 1620              		.file 12 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/stdio.h"
+ 1621              		.file 13 "<built-in>"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 40
+
+
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 41
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 xmodem.c
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:19     .text.xmodemCalcCRC16:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:24     .text.xmodemCalcCRC16:00000000 xmodemCalcCRC16
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:90     .text.xmodemCalcCRC16:00000024 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1333   .rodata.crc_table.0:00000000 crc_table.0
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:95     .text.xmodemVerifyPack:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:100    .text.xmodemVerifyPack:00000000 xmodemVerifyPack
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:189    .text.xmodemSendResponse:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:194    .text.xmodemSendResponse:00000000 xmodemSendResponse
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:228    .text.xmodemSendResponse:0000001c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:233    .text.xmodemReadfromFlash:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:238    .text.xmodemReadfromFlash:00000000 xmodemReadfromFlash
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:268    .text.xmodemSave2Flash:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:273    .text.xmodemSave2Flash:00000000 xmodemSave2Flash
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:303    .text.xmodemHandlePacket:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:308    .text.xmodemHandlePacket:00000000 xmodemHandlePacket
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:538    .text.xmodemHandlePacket:000000d0 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:543    .rodata.xmodemInit.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:553    .text.xmodemInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:559    .text.xmodemInit:00000000 xmodemInit
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:638    .text.xmodemInit:00000044 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1606   .bss.xmodemDownloadMode:00000000 xmodemDownloadMode
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:648    .text.xmodemWaitTimeOut:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:654    .text.xmodemWaitTimeOut:00000000 xmodemWaitTimeOut
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:787    .text.xmodemWaitTimeOut:00000078 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:792    .rodata.xmodemProcessData.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:811    .text.xmodemProcessData:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:817    .text.xmodemProcessData:00000000 xmodemProcessData
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1110   .text.xmodemProcessData:00000124 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1122   .rodata.xmodemCancel.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1126   .text.xmodemCancel:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1132   .text.xmodemCancel:00000000 xmodemCancel
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1186   .text.xmodemCancel:0000002c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1192   .text.xmodemGetState:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1198   .text.xmodemGetState:00000000 xmodemGetState
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1217   .rodata.xmodemGetStats.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1236   .text.xmodemGetStats:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1242   .text.xmodemGetStats:00000000 xmodemGetStats
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1316   .text.xmodemGetStats:00000054 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1330   .rodata.crc_table.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1594   .bss.xmodemNewPackComingFlag:00000000 xmodemNewPackComingFlag
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1595   .bss.xmodemNewPackComingFlag:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1600   .bss.xmodemDownloadingFlag:00000000 xmodemDownloadingFlag
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1601   .bss.xmodemDownloadingFlag:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s:1607   .bss.xmodemDownloadMode:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_UART_Transmit
+huart1
+W25QXX_ReadData
+W25QXX_WriteData
+memset
+memcpy
+strcmp
+HAL_GPIO_WritePin
+puts
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJMabXG.s 			page 42
+
+
+HAL_UART_Receive_DMA
+printf

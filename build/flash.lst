@@ -1,0 +1,2870 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"flash.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/SPI_Flash/Src/flash.c"
+  18              		.section	.text.SPI_TxRx_DMA_Block,"ax",%progbits
+  19              		.align	1
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	SPI_TxRx_DMA_Block:
+  25              	.LVL0:
+  26              	.LFB345:
+   1:Drivers/SPI_Flash/Src/flash.c **** // flash.c  — DMA 版 W25QXX 驱动
+   2:Drivers/SPI_Flash/Src/flash.c **** #include "flash.h"
+   3:Drivers/SPI_Flash/Src/flash.c **** 
+   4:Drivers/SPI_Flash/Src/flash.c **** // 外部 SPI handle
+   5:Drivers/SPI_Flash/Src/flash.c **** extern SPI_HandleTypeDef W25QXX_SPI_PORT;
+   6:Drivers/SPI_Flash/Src/flash.c **** 
+   7:Drivers/SPI_Flash/Src/flash.c **** // 内部完成标志（volatile，因为在中断/回调中修改）
+   8:Drivers/SPI_Flash/Src/flash.c **** static volatile uint8_t spi_dma_done_flag = 0;
+   9:Drivers/SPI_Flash/Src/flash.c **** 
+  10:Drivers/SPI_Flash/Src/flash.c **** // 超时时间默认（毫秒）
+  11:Drivers/SPI_Flash/Src/flash.c **** #ifndef W25QXX_DMA_TIMEOUT_MS
+  12:Drivers/SPI_Flash/Src/flash.c **** #define W25QXX_DMA_TIMEOUT_MS 5000
+  13:Drivers/SPI_Flash/Src/flash.c **** #endif
+  14:Drivers/SPI_Flash/Src/flash.c **** 
+  15:Drivers/SPI_Flash/Src/flash.c **** // 内部 DMA 阻塞封装：TransmitReceive（全双工）
+  16:Drivers/SPI_Flash/Src/flash.c **** static HAL_StatusTypeDef SPI_TxRx_DMA_Block(uint8_t *txBuf, uint8_t *rxBuf, uint16_t len, uint32_t 
+  17:Drivers/SPI_Flash/Src/flash.c **** {
+  27              		.loc 1 17 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		.loc 1 17 1 is_stmt 0 view .LVU1
+  32 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 20
+  35              		.cfi_offset 4, -20
+  36              		.cfi_offset 5, -16
+  37              		.cfi_offset 6, -12
+  38              		.cfi_offset 7, -8
+  39              		.cfi_offset 14, -4
+  40 0002 C646     		mov	lr, r8
+  41 0004 00B5     		push	{lr}
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 2
+
+
+  42              	.LCFI1:
+  43              		.cfi_def_cfa_offset 24
+  44              		.cfi_offset 8, -24
+  45 0006 0600     		movs	r6, r0
+  46 0008 0F00     		movs	r7, r1
+  47 000a 9046     		mov	r8, r2
+  48 000c 1D00     		movs	r5, r3
+  18:Drivers/SPI_Flash/Src/flash.c ****     uint32_t start = HAL_GetTick();
+  49              		.loc 1 18 5 is_stmt 1 view .LVU2
+  50              		.loc 1 18 22 is_stmt 0 view .LVU3
+  51 000e FFF7FEFF 		bl	HAL_GetTick
+  52              	.LVL1:
+  53              		.loc 1 18 22 view .LVU4
+  54 0012 0400     		movs	r4, r0
+  55              	.LVL2:
+  19:Drivers/SPI_Flash/Src/flash.c ****     spi_dma_done_flag = 0;
+  56              		.loc 1 19 5 is_stmt 1 view .LVU5
+  57              		.loc 1 19 23 is_stmt 0 view .LVU6
+  58 0014 0D4B     		ldr	r3, .L5
+  59 0016 0022     		movs	r2, #0
+  60 0018 1A70     		strb	r2, [r3]
+  20:Drivers/SPI_Flash/Src/flash.c ****     HAL_StatusTypeDef st = HAL_SPI_TransmitReceive_DMA(&W25QXX_SPI_PORT, txBuf, rxBuf, len);
+  61              		.loc 1 20 5 is_stmt 1 view .LVU7
+  62              		.loc 1 20 28 is_stmt 0 view .LVU8
+  63 001a 0D48     		ldr	r0, .L5+4
+  64              	.LVL3:
+  65              		.loc 1 20 28 view .LVU9
+  66 001c 4346     		mov	r3, r8
+  67 001e 3A00     		movs	r2, r7
+  68 0020 3100     		movs	r1, r6
+  69 0022 FFF7FEFF 		bl	HAL_SPI_TransmitReceive_DMA
+  70              	.LVL4:
+  71 0026 061E     		subs	r6, r0, #0
+  72              	.LVL5:
+  21:Drivers/SPI_Flash/Src/flash.c ****     if (st != HAL_OK) return st;
+  73              		.loc 1 21 5 is_stmt 1 view .LVU10
+  74              		.loc 1 21 8 is_stmt 0 view .LVU11
+  75 0028 0CD1     		bne	.L2
+  76              	.LVL6:
+  77              	.L3:
+  22:Drivers/SPI_Flash/Src/flash.c **** 
+  23:Drivers/SPI_Flash/Src/flash.c ****     // 等待完成或超时
+  24:Drivers/SPI_Flash/Src/flash.c ****     while (!spi_dma_done_flag) {
+  78              		.loc 1 24 12 is_stmt 1 view .LVU12
+  79 002a 084A     		ldr	r2, .L5
+  80 002c 1278     		ldrb	r2, [r2]
+  81 002e 002A     		cmp	r2, #0
+  82 0030 08D1     		bne	.L2
+  25:Drivers/SPI_Flash/Src/flash.c ****         if ((HAL_GetTick() - start) > timeout_ms) {
+  83              		.loc 1 25 9 view .LVU13
+  84              		.loc 1 25 14 is_stmt 0 view .LVU14
+  85 0032 FFF7FEFF 		bl	HAL_GetTick
+  86              	.LVL7:
+  87              		.loc 1 25 28 discriminator 1 view .LVU15
+  88 0036 001B     		subs	r0, r0, r4
+  89              		.loc 1 25 12 discriminator 1 view .LVU16
+  90 0038 A842     		cmp	r0, r5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 3
+
+
+  91 003a F6D9     		bls	.L3
+  26:Drivers/SPI_Flash/Src/flash.c ****             // 超时：尝试中止并返回错误
+  27:Drivers/SPI_Flash/Src/flash.c ****             HAL_SPI_Abort(&W25QXX_SPI_PORT);
+  92              		.loc 1 27 13 is_stmt 1 view .LVU17
+  93 003c 0448     		ldr	r0, .L5+4
+  94 003e FFF7FEFF 		bl	HAL_SPI_Abort
+  95              	.LVL8:
+  28:Drivers/SPI_Flash/Src/flash.c ****             return HAL_TIMEOUT;
+  96              		.loc 1 28 13 view .LVU18
+  97              		.loc 1 28 20 is_stmt 0 view .LVU19
+  98 0042 0326     		movs	r6, #3
+  99              	.LVL9:
+ 100              	.L2:
+  29:Drivers/SPI_Flash/Src/flash.c ****         }
+  30:Drivers/SPI_Flash/Src/flash.c ****     }
+  31:Drivers/SPI_Flash/Src/flash.c ****     return HAL_OK;
+  32:Drivers/SPI_Flash/Src/flash.c **** }
+ 101              		.loc 1 32 1 view .LVU20
+ 102 0044 3000     		movs	r0, r6
+ 103              		@ sp needed
+ 104              	.LVL10:
+ 105              	.LVL11:
+ 106              	.LVL12:
+ 107              	.LVL13:
+ 108              		.loc 1 32 1 view .LVU21
+ 109 0046 80BC     		pop	{r7}
+ 110 0048 B846     		mov	r8, r7
+ 111 004a F0BD     		pop	{r4, r5, r6, r7, pc}
+ 112              	.L6:
+ 113              		.align	2
+ 114              	.L5:
+ 115 004c 00000000 		.word	spi_dma_done_flag
+ 116 0050 00000000 		.word	hspi1
+ 117              		.cfi_endproc
+ 118              	.LFE345:
+ 120              		.section	.text.SPI_Tx_DMA_Block,"ax",%progbits
+ 121              		.align	1
+ 122              		.syntax unified
+ 123              		.code	16
+ 124              		.thumb_func
+ 126              	SPI_Tx_DMA_Block:
+ 127              	.LVL14:
+ 128              	.LFB346:
+  33:Drivers/SPI_Flash/Src/flash.c **** 
+  34:Drivers/SPI_Flash/Src/flash.c **** // 内部 DMA 阻塞封装：Transmit（单向）
+  35:Drivers/SPI_Flash/Src/flash.c **** static HAL_StatusTypeDef SPI_Tx_DMA_Block(uint8_t *txBuf, uint16_t len, uint32_t timeout_ms)
+  36:Drivers/SPI_Flash/Src/flash.c **** {
+ 129              		.loc 1 36 1 is_stmt 1 view -0
+ 130              		.cfi_startproc
+ 131              		@ args = 0, pretend = 0, frame = 0
+ 132              		@ frame_needed = 0, uses_anonymous_args = 0
+ 133              		.loc 1 36 1 is_stmt 0 view .LVU23
+ 134 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 135              	.LCFI2:
+ 136              		.cfi_def_cfa_offset 24
+ 137              		.cfi_offset 3, -24
+ 138              		.cfi_offset 4, -20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 4
+
+
+ 139              		.cfi_offset 5, -16
+ 140              		.cfi_offset 6, -12
+ 141              		.cfi_offset 7, -8
+ 142              		.cfi_offset 14, -4
+ 143 0002 0600     		movs	r6, r0
+ 144 0004 0F00     		movs	r7, r1
+ 145 0006 1500     		movs	r5, r2
+  37:Drivers/SPI_Flash/Src/flash.c ****     uint32_t start = HAL_GetTick();
+ 146              		.loc 1 37 5 is_stmt 1 view .LVU24
+ 147              		.loc 1 37 22 is_stmt 0 view .LVU25
+ 148 0008 FFF7FEFF 		bl	HAL_GetTick
+ 149              	.LVL15:
+ 150              		.loc 1 37 22 view .LVU26
+ 151 000c 0400     		movs	r4, r0
+ 152              	.LVL16:
+  38:Drivers/SPI_Flash/Src/flash.c ****     spi_dma_done_flag = 0;
+ 153              		.loc 1 38 5 is_stmt 1 view .LVU27
+ 154              		.loc 1 38 23 is_stmt 0 view .LVU28
+ 155 000e 0C4B     		ldr	r3, .L11
+ 156 0010 0022     		movs	r2, #0
+ 157 0012 1A70     		strb	r2, [r3]
+  39:Drivers/SPI_Flash/Src/flash.c ****     HAL_StatusTypeDef st = HAL_SPI_Transmit_DMA(&W25QXX_SPI_PORT, txBuf, len);
+ 158              		.loc 1 39 5 is_stmt 1 view .LVU29
+ 159              		.loc 1 39 28 is_stmt 0 view .LVU30
+ 160 0014 0B48     		ldr	r0, .L11+4
+ 161              	.LVL17:
+ 162              		.loc 1 39 28 view .LVU31
+ 163 0016 3A00     		movs	r2, r7
+ 164 0018 3100     		movs	r1, r6
+ 165 001a FFF7FEFF 		bl	HAL_SPI_Transmit_DMA
+ 166              	.LVL18:
+ 167 001e 061E     		subs	r6, r0, #0
+ 168              	.LVL19:
+  40:Drivers/SPI_Flash/Src/flash.c ****     if (st != HAL_OK) return st;
+ 169              		.loc 1 40 5 is_stmt 1 view .LVU32
+ 170              		.loc 1 40 8 is_stmt 0 view .LVU33
+ 171 0020 0CD1     		bne	.L8
+ 172              	.LVL20:
+ 173              	.L9:
+  41:Drivers/SPI_Flash/Src/flash.c **** 
+  42:Drivers/SPI_Flash/Src/flash.c ****     while (!spi_dma_done_flag) {
+ 174              		.loc 1 42 12 is_stmt 1 view .LVU34
+ 175 0022 074B     		ldr	r3, .L11
+ 176 0024 1B78     		ldrb	r3, [r3]
+ 177 0026 002B     		cmp	r3, #0
+ 178 0028 08D1     		bne	.L8
+  43:Drivers/SPI_Flash/Src/flash.c ****         if ((HAL_GetTick() - start) > timeout_ms) {
+ 179              		.loc 1 43 9 view .LVU35
+ 180              		.loc 1 43 14 is_stmt 0 view .LVU36
+ 181 002a FFF7FEFF 		bl	HAL_GetTick
+ 182              	.LVL21:
+ 183              		.loc 1 43 28 discriminator 1 view .LVU37
+ 184 002e 001B     		subs	r0, r0, r4
+ 185              		.loc 1 43 12 discriminator 1 view .LVU38
+ 186 0030 A842     		cmp	r0, r5
+ 187 0032 F6D9     		bls	.L9
+  44:Drivers/SPI_Flash/Src/flash.c ****             HAL_SPI_Abort(&W25QXX_SPI_PORT);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 5
+
+
+ 188              		.loc 1 44 13 is_stmt 1 view .LVU39
+ 189 0034 0348     		ldr	r0, .L11+4
+ 190 0036 FFF7FEFF 		bl	HAL_SPI_Abort
+ 191              	.LVL22:
+  45:Drivers/SPI_Flash/Src/flash.c ****             return HAL_TIMEOUT;
+ 192              		.loc 1 45 13 view .LVU40
+ 193              		.loc 1 45 20 is_stmt 0 view .LVU41
+ 194 003a 0326     		movs	r6, #3
+ 195              	.LVL23:
+ 196              	.L8:
+  46:Drivers/SPI_Flash/Src/flash.c ****         }
+  47:Drivers/SPI_Flash/Src/flash.c ****     }
+  48:Drivers/SPI_Flash/Src/flash.c ****     return HAL_OK;
+  49:Drivers/SPI_Flash/Src/flash.c **** }
+ 197              		.loc 1 49 1 view .LVU42
+ 198 003c 3000     		movs	r0, r6
+ 199              		@ sp needed
+ 200              	.LVL24:
+ 201              	.LVL25:
+ 202              	.LVL26:
+ 203              		.loc 1 49 1 view .LVU43
+ 204 003e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 205              	.L12:
+ 206              		.align	2
+ 207              	.L11:
+ 208 0040 00000000 		.word	spi_dma_done_flag
+ 209 0044 00000000 		.word	hspi1
+ 210              		.cfi_endproc
+ 211              	.LFE346:
+ 213              		.section	.text.HAL_SPI_TxCpltCallback,"ax",%progbits
+ 214              		.align	1
+ 215              		.global	HAL_SPI_TxCpltCallback
+ 216              		.syntax unified
+ 217              		.code	16
+ 218              		.thumb_func
+ 220              	HAL_SPI_TxCpltCallback:
+ 221              	.LVL27:
+ 222              	.LFB348:
+  50:Drivers/SPI_Flash/Src/flash.c **** 
+  51:Drivers/SPI_Flash/Src/flash.c **** // 内部 DMA 阻塞封装：Receive（只读时可用）
+  52:Drivers/SPI_Flash/Src/flash.c **** static HAL_StatusTypeDef SPI_Rx_DMA_Block(uint8_t *rxBuf, uint16_t len, uint32_t timeout_ms)
+  53:Drivers/SPI_Flash/Src/flash.c **** {
+  54:Drivers/SPI_Flash/Src/flash.c ****     uint32_t start = HAL_GetTick();
+  55:Drivers/SPI_Flash/Src/flash.c ****     spi_dma_done_flag = 0;
+  56:Drivers/SPI_Flash/Src/flash.c ****     HAL_StatusTypeDef st = HAL_SPI_Receive_DMA(&W25QXX_SPI_PORT, rxBuf, len);
+  57:Drivers/SPI_Flash/Src/flash.c ****     if (st != HAL_OK) return st;
+  58:Drivers/SPI_Flash/Src/flash.c **** 
+  59:Drivers/SPI_Flash/Src/flash.c ****     while (!spi_dma_done_flag) {
+  60:Drivers/SPI_Flash/Src/flash.c ****         if ((HAL_GetTick() - start) > timeout_ms) {
+  61:Drivers/SPI_Flash/Src/flash.c ****             HAL_SPI_Abort(&W25QXX_SPI_PORT);
+  62:Drivers/SPI_Flash/Src/flash.c ****             return HAL_TIMEOUT;
+  63:Drivers/SPI_Flash/Src/flash.c ****         }
+  64:Drivers/SPI_Flash/Src/flash.c ****     }
+  65:Drivers/SPI_Flash/Src/flash.c ****     return HAL_OK;
+  66:Drivers/SPI_Flash/Src/flash.c **** }
+  67:Drivers/SPI_Flash/Src/flash.c **** 
+  68:Drivers/SPI_Flash/Src/flash.c **** // --- DMA 回调：覆盖 weak 实现（只在本文件内处理本设备的 SPI） ---
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 6
+
+
+  69:Drivers/SPI_Flash/Src/flash.c **** void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
+  70:Drivers/SPI_Flash/Src/flash.c **** {
+ 223              		.loc 1 70 1 is_stmt 1 view -0
+ 224              		.cfi_startproc
+ 225              		@ args = 0, pretend = 0, frame = 0
+ 226              		@ frame_needed = 0, uses_anonymous_args = 0
+ 227              		@ link register save eliminated.
+  71:Drivers/SPI_Flash/Src/flash.c ****     if (hspi == &W25QXX_SPI_PORT) {
+ 228              		.loc 1 71 5 view .LVU45
+ 229              		.loc 1 71 8 is_stmt 0 view .LVU46
+ 230 0000 034B     		ldr	r3, .L16
+ 231 0002 8342     		cmp	r3, r0
+ 232 0004 00D0     		beq	.L15
+ 233              	.L13:
+  72:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+  73:Drivers/SPI_Flash/Src/flash.c ****     }
+  74:Drivers/SPI_Flash/Src/flash.c **** }
+ 234              		.loc 1 74 1 view .LVU47
+ 235              		@ sp needed
+ 236 0006 7047     		bx	lr
+ 237              	.L15:
+  72:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 238              		.loc 1 72 9 is_stmt 1 view .LVU48
+  72:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 239              		.loc 1 72 27 is_stmt 0 view .LVU49
+ 240 0008 024B     		ldr	r3, .L16+4
+ 241 000a 0122     		movs	r2, #1
+ 242 000c 1A70     		strb	r2, [r3]
+ 243              		.loc 1 74 1 view .LVU50
+ 244 000e FAE7     		b	.L13
+ 245              	.L17:
+ 246              		.align	2
+ 247              	.L16:
+ 248 0010 00000000 		.word	hspi1
+ 249 0014 00000000 		.word	spi_dma_done_flag
+ 250              		.cfi_endproc
+ 251              	.LFE348:
+ 253              		.section	.text.HAL_SPI_RxCpltCallback,"ax",%progbits
+ 254              		.align	1
+ 255              		.global	HAL_SPI_RxCpltCallback
+ 256              		.syntax unified
+ 257              		.code	16
+ 258              		.thumb_func
+ 260              	HAL_SPI_RxCpltCallback:
+ 261              	.LVL28:
+ 262              	.LFB349:
+  75:Drivers/SPI_Flash/Src/flash.c **** 
+  76:Drivers/SPI_Flash/Src/flash.c **** void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef *hspi)
+  77:Drivers/SPI_Flash/Src/flash.c **** {
+ 263              		.loc 1 77 1 is_stmt 1 view -0
+ 264              		.cfi_startproc
+ 265              		@ args = 0, pretend = 0, frame = 0
+ 266              		@ frame_needed = 0, uses_anonymous_args = 0
+ 267              		@ link register save eliminated.
+  78:Drivers/SPI_Flash/Src/flash.c ****     if (hspi == &W25QXX_SPI_PORT) {
+ 268              		.loc 1 78 5 view .LVU52
+ 269              		.loc 1 78 8 is_stmt 0 view .LVU53
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 7
+
+
+ 270 0000 034B     		ldr	r3, .L21
+ 271 0002 8342     		cmp	r3, r0
+ 272 0004 00D0     		beq	.L20
+ 273              	.L18:
+  79:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+  80:Drivers/SPI_Flash/Src/flash.c ****     }
+  81:Drivers/SPI_Flash/Src/flash.c **** }
+ 274              		.loc 1 81 1 view .LVU54
+ 275              		@ sp needed
+ 276 0006 7047     		bx	lr
+ 277              	.L20:
+  79:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 278              		.loc 1 79 9 is_stmt 1 view .LVU55
+  79:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 279              		.loc 1 79 27 is_stmt 0 view .LVU56
+ 280 0008 024B     		ldr	r3, .L21+4
+ 281 000a 0122     		movs	r2, #1
+ 282 000c 1A70     		strb	r2, [r3]
+ 283              		.loc 1 81 1 view .LVU57
+ 284 000e FAE7     		b	.L18
+ 285              	.L22:
+ 286              		.align	2
+ 287              	.L21:
+ 288 0010 00000000 		.word	hspi1
+ 289 0014 00000000 		.word	spi_dma_done_flag
+ 290              		.cfi_endproc
+ 291              	.LFE349:
+ 293              		.section	.text.HAL_SPI_TxRxCpltCallback,"ax",%progbits
+ 294              		.align	1
+ 295              		.global	HAL_SPI_TxRxCpltCallback
+ 296              		.syntax unified
+ 297              		.code	16
+ 298              		.thumb_func
+ 300              	HAL_SPI_TxRxCpltCallback:
+ 301              	.LVL29:
+ 302              	.LFB350:
+  82:Drivers/SPI_Flash/Src/flash.c **** 
+  83:Drivers/SPI_Flash/Src/flash.c **** void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
+  84:Drivers/SPI_Flash/Src/flash.c **** {
+ 303              		.loc 1 84 1 is_stmt 1 view -0
+ 304              		.cfi_startproc
+ 305              		@ args = 0, pretend = 0, frame = 0
+ 306              		@ frame_needed = 0, uses_anonymous_args = 0
+ 307              		@ link register save eliminated.
+  85:Drivers/SPI_Flash/Src/flash.c ****     if (hspi == &W25QXX_SPI_PORT) {
+ 308              		.loc 1 85 5 view .LVU59
+ 309              		.loc 1 85 8 is_stmt 0 view .LVU60
+ 310 0000 034B     		ldr	r3, .L26
+ 311 0002 8342     		cmp	r3, r0
+ 312 0004 00D0     		beq	.L25
+ 313              	.L23:
+  86:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+  87:Drivers/SPI_Flash/Src/flash.c ****     }
+  88:Drivers/SPI_Flash/Src/flash.c **** }
+ 314              		.loc 1 88 1 view .LVU61
+ 315              		@ sp needed
+ 316 0006 7047     		bx	lr
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 8
+
+
+ 317              	.L25:
+  86:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 318              		.loc 1 86 9 is_stmt 1 view .LVU62
+  86:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 319              		.loc 1 86 27 is_stmt 0 view .LVU63
+ 320 0008 024B     		ldr	r3, .L26+4
+ 321 000a 0122     		movs	r2, #1
+ 322 000c 1A70     		strb	r2, [r3]
+ 323              		.loc 1 88 1 view .LVU64
+ 324 000e FAE7     		b	.L23
+ 325              	.L27:
+ 326              		.align	2
+ 327              	.L26:
+ 328 0010 00000000 		.word	hspi1
+ 329 0014 00000000 		.word	spi_dma_done_flag
+ 330              		.cfi_endproc
+ 331              	.LFE350:
+ 333              		.section	.text.HAL_SPI_ErrorCallback,"ax",%progbits
+ 334              		.align	1
+ 335              		.global	HAL_SPI_ErrorCallback
+ 336              		.syntax unified
+ 337              		.code	16
+ 338              		.thumb_func
+ 340              	HAL_SPI_ErrorCallback:
+ 341              	.LVL30:
+ 342              	.LFB351:
+  89:Drivers/SPI_Flash/Src/flash.c **** 
+  90:Drivers/SPI_Flash/Src/flash.c **** // 如果 HAL 报错也清标志，避免死等（可选，但推荐）
+  91:Drivers/SPI_Flash/Src/flash.c **** void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
+  92:Drivers/SPI_Flash/Src/flash.c **** {
+ 343              		.loc 1 92 1 is_stmt 1 view -0
+ 344              		.cfi_startproc
+ 345              		@ args = 0, pretend = 0, frame = 0
+ 346              		@ frame_needed = 0, uses_anonymous_args = 0
+ 347              		@ link register save eliminated.
+  93:Drivers/SPI_Flash/Src/flash.c ****     if (hspi == &W25QXX_SPI_PORT) {
+ 348              		.loc 1 93 5 view .LVU66
+ 349              		.loc 1 93 8 is_stmt 0 view .LVU67
+ 350 0000 034B     		ldr	r3, .L31
+ 351 0002 8342     		cmp	r3, r0
+ 352 0004 00D0     		beq	.L30
+ 353              	.L28:
+  94:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+  95:Drivers/SPI_Flash/Src/flash.c ****     }
+  96:Drivers/SPI_Flash/Src/flash.c **** }
+ 354              		.loc 1 96 1 view .LVU68
+ 355              		@ sp needed
+ 356 0006 7047     		bx	lr
+ 357              	.L30:
+  94:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 358              		.loc 1 94 9 is_stmt 1 view .LVU69
+  94:Drivers/SPI_Flash/Src/flash.c ****         spi_dma_done_flag = 1;
+ 359              		.loc 1 94 27 is_stmt 0 view .LVU70
+ 360 0008 024B     		ldr	r3, .L31+4
+ 361 000a 0122     		movs	r2, #1
+ 362 000c 1A70     		strb	r2, [r3]
+ 363              		.loc 1 96 1 view .LVU71
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 9
+
+
+ 364 000e FAE7     		b	.L28
+ 365              	.L32:
+ 366              		.align	2
+ 367              	.L31:
+ 368 0010 00000000 		.word	hspi1
+ 369 0014 00000000 		.word	spi_dma_done_flag
+ 370              		.cfi_endproc
+ 371              	.LFE351:
+ 373              		.section	.text.W25QXX_InitConfig,"ax",%progbits
+ 374              		.align	1
+ 375              		.global	W25QXX_InitConfig
+ 376              		.syntax unified
+ 377              		.code	16
+ 378              		.thumb_func
+ 380              	W25QXX_InitConfig:
+ 381              	.LFB352:
+  97:Drivers/SPI_Flash/Src/flash.c **** 
+  98:Drivers/SPI_Flash/Src/flash.c **** // -------------------- 对外函数（保留函数名与接口，仅替换内部实现为 DMA） -
+  99:Drivers/SPI_Flash/Src/flash.c **** 
+ 100:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_InitConfig(void)
+ 101:Drivers/SPI_Flash/Src/flash.c **** {
+ 382              		.loc 1 101 1 is_stmt 1 view -0
+ 383              		.cfi_startproc
+ 384              		@ args = 0, pretend = 0, frame = 0
+ 385              		@ frame_needed = 0, uses_anonymous_args = 0
+ 386 0000 10B5     		push	{r4, lr}
+ 387              	.LCFI3:
+ 388              		.cfi_def_cfa_offset 8
+ 389              		.cfi_offset 4, -8
+ 390              		.cfi_offset 14, -4
+ 102:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();//取消选择状态
+ 391              		.loc 1 102 5 view .LVU73
+ 392 0002 A020     		movs	r0, #160
+ 393 0004 0122     		movs	r2, #1
+ 394 0006 2021     		movs	r1, #32
+ 395 0008 C005     		lsls	r0, r0, #23
+ 396 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 397              	.LVL31:
+ 103:Drivers/SPI_Flash/Src/flash.c **** }
+ 398              		.loc 1 103 1 is_stmt 0 view .LVU74
+ 399              		@ sp needed
+ 400 000e 10BD     		pop	{r4, pc}
+ 401              		.cfi_endproc
+ 402              	.LFE352:
+ 404              		.section	.text.W25QXX_ReadWriteByte,"ax",%progbits
+ 405              		.align	1
+ 406              		.global	W25QXX_ReadWriteByte
+ 407              		.syntax unified
+ 408              		.code	16
+ 409              		.thumb_func
+ 411              	W25QXX_ReadWriteByte:
+ 412              	.LVL32:
+ 413              	.LFB353:
+ 104:Drivers/SPI_Flash/Src/flash.c **** 
+ 105:Drivers/SPI_Flash/Src/flash.c **** // 单字节全双工（用 DMA 实现）
+ 106:Drivers/SPI_Flash/Src/flash.c **** uint8_t W25QXX_ReadWriteByte(uint8_t bety)
+ 107:Drivers/SPI_Flash/Src/flash.c **** {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 10
+
+
+ 414              		.loc 1 107 1 is_stmt 1 view -0
+ 415              		.cfi_startproc
+ 416              		@ args = 0, pretend = 0, frame = 8
+ 417              		@ frame_needed = 0, uses_anonymous_args = 0
+ 418              		.loc 1 107 1 is_stmt 0 view .LVU76
+ 419 0000 00B5     		push	{lr}
+ 420              	.LCFI4:
+ 421              		.cfi_def_cfa_offset 4
+ 422              		.cfi_offset 14, -4
+ 423 0002 83B0     		sub	sp, sp, #12
+ 424              	.LCFI5:
+ 425              		.cfi_def_cfa_offset 16
+ 426 0004 0300     		movs	r3, r0
+ 108:Drivers/SPI_Flash/Src/flash.c ****     uint8_t rxTemp = 0;
+ 427              		.loc 1 108 5 is_stmt 1 view .LVU77
+ 428              		.loc 1 108 13 is_stmt 0 view .LVU78
+ 429 0006 6A46     		mov	r2, sp
+ 430 0008 D11D     		adds	r1, r2, #7
+ 431 000a 0022     		movs	r2, #0
+ 432 000c 0A70     		strb	r2, [r1]
+ 109:Drivers/SPI_Flash/Src/flash.c ****     uint8_t tx = bety;
+ 433              		.loc 1 109 5 is_stmt 1 view .LVU79
+ 434              		.loc 1 109 13 is_stmt 0 view .LVU80
+ 435 000e 6A46     		mov	r2, sp
+ 436 0010 901D     		adds	r0, r2, #6
+ 437              	.LVL33:
+ 438              		.loc 1 109 13 view .LVU81
+ 439 0012 0370     		strb	r3, [r0]
+ 110:Drivers/SPI_Flash/Src/flash.c ****     // 使用短超时（你可以根据需要调整）
+ 111:Drivers/SPI_Flash/Src/flash.c ****     if (SPI_TxRx_DMA_Block(&tx, &rxTemp, 1, W25QXX_DMA_TIMEOUT_MS) != HAL_OK) {
+ 440              		.loc 1 111 5 is_stmt 1 view .LVU82
+ 441              		.loc 1 111 9 is_stmt 0 view .LVU83
+ 442 0014 054B     		ldr	r3, .L37
+ 443              	.LVL34:
+ 444              		.loc 1 111 9 view .LVU84
+ 445 0016 0122     		movs	r2, #1
+ 446 0018 FFF7FEFF 		bl	SPI_TxRx_DMA_Block
+ 447              	.LVL35:
+ 448              		.loc 1 111 8 discriminator 1 view .LVU85
+ 449 001c 0028     		cmp	r0, #0
+ 450 001e 03D1     		bne	.L36
+ 112:Drivers/SPI_Flash/Src/flash.c ****         // 出错则退回到阻塞 API（作为容错）或者返回 0xFF
+ 113:Drivers/SPI_Flash/Src/flash.c ****         // 在此处选择返回 0xFF，或你可以调用 HAL_SPI_TransmitReceive 作为 fallback
+ 114:Drivers/SPI_Flash/Src/flash.c ****         return 0xFF;
+ 115:Drivers/SPI_Flash/Src/flash.c ****     }
+ 116:Drivers/SPI_Flash/Src/flash.c ****     return rxTemp;
+ 451              		.loc 1 116 5 is_stmt 1 view .LVU86
+ 452              		.loc 1 116 12 is_stmt 0 view .LVU87
+ 453 0020 6B46     		mov	r3, sp
+ 454 0022 D879     		ldrb	r0, [r3, #7]
+ 455              	.L35:
+ 117:Drivers/SPI_Flash/Src/flash.c **** }
+ 456              		.loc 1 117 1 view .LVU88
+ 457 0024 03B0     		add	sp, sp, #12
+ 458              		@ sp needed
+ 459 0026 00BD     		pop	{pc}
+ 460              	.L36:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 11
+
+
+ 114:Drivers/SPI_Flash/Src/flash.c ****     }
+ 461              		.loc 1 114 16 view .LVU89
+ 462 0028 FF20     		movs	r0, #255
+ 463 002a FBE7     		b	.L35
+ 464              	.L38:
+ 465              		.align	2
+ 466              	.L37:
+ 467 002c 88130000 		.word	5000
+ 468              		.cfi_endproc
+ 469              	.LFE353:
+ 471              		.section	.text.W25QXX_ReadWriteHalfWord,"ax",%progbits
+ 472              		.align	1
+ 473              		.global	W25QXX_ReadWriteHalfWord
+ 474              		.syntax unified
+ 475              		.code	16
+ 476              		.thumb_func
+ 478              	W25QXX_ReadWriteHalfWord:
+ 479              	.LVL36:
+ 480              	.LFB354:
+ 118:Drivers/SPI_Flash/Src/flash.c **** 
+ 119:Drivers/SPI_Flash/Src/flash.c **** uint16_t W25QXX_ReadWriteHalfWord(uint16_t halfWord)
+ 120:Drivers/SPI_Flash/Src/flash.c **** {
+ 481              		.loc 1 120 1 is_stmt 1 view -0
+ 482              		.cfi_startproc
+ 483              		@ args = 0, pretend = 0, frame = 8
+ 484              		@ frame_needed = 0, uses_anonymous_args = 0
+ 485              		.loc 1 120 1 is_stmt 0 view .LVU91
+ 486 0000 00B5     		push	{lr}
+ 487              	.LCFI6:
+ 488              		.cfi_def_cfa_offset 4
+ 489              		.cfi_offset 14, -4
+ 490 0002 83B0     		sub	sp, sp, #12
+ 491              	.LCFI7:
+ 492              		.cfi_def_cfa_offset 16
+ 493 0004 0300     		movs	r3, r0
+ 121:Drivers/SPI_Flash/Src/flash.c ****     uint16_t rxTemp = 0;
+ 494              		.loc 1 121 5 is_stmt 1 view .LVU92
+ 495              	.LVL37:
+ 122:Drivers/SPI_Flash/Src/flash.c ****     uint8_t txBuf[2] = {(uint8_t)(halfWord >> 8), (uint8_t)(halfWord & 0xFF)};
+ 496              		.loc 1 122 5 view .LVU93
+ 497              		.loc 1 122 25 is_stmt 0 view .LVU94
+ 498 0006 020A     		lsrs	r2, r0, #8
+ 499              		.loc 1 122 13 view .LVU95
+ 500 0008 01A8     		add	r0, sp, #4
+ 501              	.LVL38:
+ 502              		.loc 1 122 13 view .LVU96
+ 503 000a 0270     		strb	r2, [r0]
+ 504 000c 4370     		strb	r3, [r0, #1]
+ 123:Drivers/SPI_Flash/Src/flash.c ****     uint8_t rxBuf[2] = {0};
+ 505              		.loc 1 123 5 is_stmt 1 view .LVU97
+ 506              		.loc 1 123 13 is_stmt 0 view .LVU98
+ 507 000e 6946     		mov	r1, sp
+ 508 0010 0023     		movs	r3, #0
+ 509              	.LVL39:
+ 510              		.loc 1 123 13 view .LVU99
+ 511 0012 0B80     		strh	r3, [r1]
+ 124:Drivers/SPI_Flash/Src/flash.c ****     if (SPI_TxRx_DMA_Block(txBuf, rxBuf, 2, W25QXX_DMA_TIMEOUT_MS) != HAL_OK) {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 12
+
+
+ 512              		.loc 1 124 5 is_stmt 1 view .LVU100
+ 513              		.loc 1 124 9 is_stmt 0 view .LVU101
+ 514 0014 074B     		ldr	r3, .L42
+ 515 0016 0222     		movs	r2, #2
+ 516 0018 FFF7FEFF 		bl	SPI_TxRx_DMA_Block
+ 517              	.LVL40:
+ 518              		.loc 1 124 8 discriminator 1 view .LVU102
+ 519 001c 0028     		cmp	r0, #0
+ 520 001e 06D1     		bne	.L41
+ 125:Drivers/SPI_Flash/Src/flash.c ****         return 0xFFFF;
+ 126:Drivers/SPI_Flash/Src/flash.c ****     }
+ 127:Drivers/SPI_Flash/Src/flash.c ****     rxTemp = (rxBuf[0] << 8) | rxBuf[1];
+ 521              		.loc 1 127 5 is_stmt 1 view .LVU103
+ 522              		.loc 1 127 20 is_stmt 0 view .LVU104
+ 523 0020 6A46     		mov	r2, sp
+ 524 0022 1378     		ldrb	r3, [r2]
+ 525              		.loc 1 127 37 view .LVU105
+ 526 0024 5078     		ldrb	r0, [r2, #1]
+ 527              		.loc 1 127 30 view .LVU106
+ 528 0026 1B02     		lsls	r3, r3, #8
+ 529              		.loc 1 127 12 view .LVU107
+ 530 0028 1843     		orrs	r0, r3
+ 531              	.LVL41:
+ 128:Drivers/SPI_Flash/Src/flash.c ****     return rxTemp;
+ 532              		.loc 1 128 5 is_stmt 1 view .LVU108
+ 533              	.L40:
+ 129:Drivers/SPI_Flash/Src/flash.c **** }
+ 534              		.loc 1 129 1 is_stmt 0 view .LVU109
+ 535 002a 03B0     		add	sp, sp, #12
+ 536              		@ sp needed
+ 537 002c 00BD     		pop	{pc}
+ 538              	.LVL42:
+ 539              	.L41:
+ 125:Drivers/SPI_Flash/Src/flash.c ****         return 0xFFFF;
+ 540              		.loc 1 125 16 view .LVU110
+ 541 002e 0248     		ldr	r0, .L42+4
+ 542 0030 FBE7     		b	.L40
+ 543              	.L43:
+ 544 0032 C046     		.align	2
+ 545              	.L42:
+ 546 0034 88130000 		.word	5000
+ 547 0038 FFFF0000 		.word	65535
+ 548              		.cfi_endproc
+ 549              	.LFE354:
+ 551              		.section	.text.W25QXX_GetID,"ax",%progbits
+ 552              		.align	1
+ 553              		.global	W25QXX_GetID
+ 554              		.syntax unified
+ 555              		.code	16
+ 556              		.thumb_func
+ 558              	W25QXX_GetID:
+ 559              	.LFB355:
+ 130:Drivers/SPI_Flash/Src/flash.c **** 
+ 131:Drivers/SPI_Flash/Src/flash.c **** /*
+ 132:Drivers/SPI_Flash/Src/flash.c **** 获取W25QXX设备ID
+ 133:Drivers/SPI_Flash/Src/flash.c **** 返回值：高8位生产ID
+ 134:Drivers/SPI_Flash/Src/flash.c ****         低8位器件ID
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 13
+
+
+ 135:Drivers/SPI_Flash/Src/flash.c **** */
+ 136:Drivers/SPI_Flash/Src/flash.c **** uint16_t W25QXX_GetID(void)
+ 137:Drivers/SPI_Flash/Src/flash.c **** {
+ 560              		.loc 1 137 1 is_stmt 1 view -0
+ 561              		.cfi_startproc
+ 562              		@ args = 0, pretend = 0, frame = 0
+ 563              		@ frame_needed = 0, uses_anonymous_args = 0
+ 564 0000 70B5     		push	{r4, r5, r6, lr}
+ 565              	.LCFI8:
+ 566              		.cfi_def_cfa_offset 16
+ 567              		.cfi_offset 4, -16
+ 568              		.cfi_offset 5, -12
+ 569              		.cfi_offset 6, -8
+ 570              		.cfi_offset 14, -4
+ 138:Drivers/SPI_Flash/Src/flash.c ****     uint16_t id=0;
+ 571              		.loc 1 138 5 view .LVU112
+ 572              	.LVL43:
+ 139:Drivers/SPI_Flash/Src/flash.c ****     //发送读制造/器件号指令 0x90
+ 140:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 573              		.loc 1 140 5 view .LVU113
+ 574 0002 A025     		movs	r5, #160
+ 575 0004 ED05     		lsls	r5, r5, #23
+ 576 0006 0022     		movs	r2, #0
+ 577 0008 2021     		movs	r1, #32
+ 578 000a 2800     		movs	r0, r5
+ 579 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 580              	.LVL44:
+ 141:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x90);
+ 581              		.loc 1 141 5 view .LVU114
+ 582 0010 9020     		movs	r0, #144
+ 583 0012 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 584              	.LVL45:
+ 142:Drivers/SPI_Flash/Src/flash.c ****     //发送24位地址，双字节对齐
+ 143:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteHalfWord(0x0000);    // 发送前两个字节：0x00 0x00
+ 585              		.loc 1 143 5 view .LVU115
+ 586 0016 0020     		movs	r0, #0
+ 587 0018 FFF7FEFF 		bl	W25QXX_ReadWriteHalfWord
+ 588              	.LVL46:
+ 144:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x00);        // 发送第三个字节
+ 589              		.loc 1 144 5 view .LVU116
+ 590 001c 0020     		movs	r0, #0
+ 591 001e FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 592              	.LVL47:
+ 145:Drivers/SPI_Flash/Src/flash.c ****     id = W25QXX_ReadWriteByte(0xFF)<<8;    //生产ID
+ 593              		.loc 1 145 5 view .LVU117
+ 594              		.loc 1 145 10 is_stmt 0 view .LVU118
+ 595 0022 FF20     		movs	r0, #255
+ 596 0024 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 597              	.LVL48:
+ 598              		.loc 1 145 8 discriminator 1 view .LVU119
+ 599 0028 0402     		lsls	r4, r0, #8
+ 600 002a A4B2     		uxth	r4, r4
+ 601              	.LVL49:
+ 146:Drivers/SPI_Flash/Src/flash.c ****     id |= W25QXX_ReadWriteByte(0xFF);        //器件ID
+ 602              		.loc 1 146 5 is_stmt 1 view .LVU120
+ 603              		.loc 1 146 11 is_stmt 0 view .LVU121
+ 604 002c FF20     		movs	r0, #255
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 14
+
+
+ 605 002e FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 606              	.LVL50:
+ 607              		.loc 1 146 8 discriminator 1 view .LVU122
+ 608 0032 0443     		orrs	r4, r0
+ 609              	.LVL51:
+ 610              		.loc 1 146 8 discriminator 1 view .LVU123
+ 611 0034 A4B2     		uxth	r4, r4
+ 612              	.LVL52:
+ 147:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 613              		.loc 1 147 5 is_stmt 1 view .LVU124
+ 614 0036 0122     		movs	r2, #1
+ 615 0038 2021     		movs	r1, #32
+ 616 003a 2800     		movs	r0, r5
+ 617 003c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 618              	.LVL53:
+ 148:Drivers/SPI_Flash/Src/flash.c ****     return id;
+ 619              		.loc 1 148 5 view .LVU125
+ 149:Drivers/SPI_Flash/Src/flash.c **** }
+ 620              		.loc 1 149 1 is_stmt 0 view .LVU126
+ 621 0040 2000     		movs	r0, r4
+ 622              		@ sp needed
+ 623              	.LVL54:
+ 624              		.loc 1 149 1 view .LVU127
+ 625 0042 70BD     		pop	{r4, r5, r6, pc}
+ 626              		.cfi_endproc
+ 627              	.LFE355:
+ 629              		.section	.text.W25QXX_ReadState,"ax",%progbits
+ 630              		.align	1
+ 631              		.global	W25QXX_ReadState
+ 632              		.syntax unified
+ 633              		.code	16
+ 634              		.thumb_func
+ 636              	W25QXX_ReadState:
+ 637              	.LFB356:
+ 150:Drivers/SPI_Flash/Src/flash.c **** 
+ 151:Drivers/SPI_Flash/Src/flash.c **** //读取状态寄存器
+ 152:Drivers/SPI_Flash/Src/flash.c **** uint8_t W25QXX_ReadState(void)
+ 153:Drivers/SPI_Flash/Src/flash.c **** {
+ 638              		.loc 1 153 1 is_stmt 1 view -0
+ 639              		.cfi_startproc
+ 640              		@ args = 0, pretend = 0, frame = 0
+ 641              		@ frame_needed = 0, uses_anonymous_args = 0
+ 642 0000 70B5     		push	{r4, r5, r6, lr}
+ 643              	.LCFI9:
+ 644              		.cfi_def_cfa_offset 16
+ 645              		.cfi_offset 4, -16
+ 646              		.cfi_offset 5, -12
+ 647              		.cfi_offset 6, -8
+ 648              		.cfi_offset 14, -4
+ 154:Drivers/SPI_Flash/Src/flash.c ****     uint8_t state=0;
+ 649              		.loc 1 154 5 view .LVU129
+ 650              	.LVL55:
+ 155:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 651              		.loc 1 155 5 view .LVU130
+ 652 0002 A025     		movs	r5, #160
+ 653 0004 ED05     		lsls	r5, r5, #23
+ 654 0006 0022     		movs	r2, #0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 15
+
+
+ 655 0008 2021     		movs	r1, #32
+ 656 000a 2800     		movs	r0, r5
+ 657 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 658              	.LVL56:
+ 156:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x05);
+ 659              		.loc 1 156 5 view .LVU131
+ 660 0010 0520     		movs	r0, #5
+ 661 0012 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 662              	.LVL57:
+ 157:Drivers/SPI_Flash/Src/flash.c ****     state = W25QXX_ReadWriteByte(0xFF);//读取状态值
+ 663              		.loc 1 157 5 view .LVU132
+ 664              		.loc 1 157 13 is_stmt 0 view .LVU133
+ 665 0016 FF20     		movs	r0, #255
+ 666 0018 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 667              	.LVL58:
+ 668 001c 0400     		movs	r4, r0
+ 669              	.LVL59:
+ 158:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 670              		.loc 1 158 5 is_stmt 1 view .LVU134
+ 671 001e 0122     		movs	r2, #1
+ 672 0020 2021     		movs	r1, #32
+ 673 0022 2800     		movs	r0, r5
+ 674 0024 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 675              	.LVL60:
+ 159:Drivers/SPI_Flash/Src/flash.c ****     return state;
+ 676              		.loc 1 159 5 view .LVU135
+ 160:Drivers/SPI_Flash/Src/flash.c **** }
+ 677              		.loc 1 160 1 is_stmt 0 view .LVU136
+ 678 0028 2000     		movs	r0, r4
+ 679              		@ sp needed
+ 680              	.LVL61:
+ 681              		.loc 1 160 1 view .LVU137
+ 682 002a 70BD     		pop	{r4, r5, r6, pc}
+ 683              		.cfi_endproc
+ 684              	.LFE356:
+ 686              		.section	.text.W25QXX_WriteENABLE,"ax",%progbits
+ 687              		.align	1
+ 688              		.global	W25QXX_WriteENABLE
+ 689              		.syntax unified
+ 690              		.code	16
+ 691              		.thumb_func
+ 693              	W25QXX_WriteENABLE:
+ 694              	.LFB357:
+ 161:Drivers/SPI_Flash/Src/flash.c **** //写使能
+ 162:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_WriteENABLE(void)
+ 163:Drivers/SPI_Flash/Src/flash.c **** {
+ 695              		.loc 1 163 1 is_stmt 1 view -0
+ 696              		.cfi_startproc
+ 697              		@ args = 0, pretend = 0, frame = 0
+ 698              		@ frame_needed = 0, uses_anonymous_args = 0
+ 699 0000 10B5     		push	{r4, lr}
+ 700              	.LCFI10:
+ 701              		.cfi_def_cfa_offset 8
+ 702              		.cfi_offset 4, -8
+ 703              		.cfi_offset 14, -4
+ 164:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 704              		.loc 1 164 5 view .LVU139
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 16
+
+
+ 705 0002 A024     		movs	r4, #160
+ 706 0004 E405     		lsls	r4, r4, #23
+ 707 0006 0022     		movs	r2, #0
+ 708 0008 2021     		movs	r1, #32
+ 709 000a 2000     		movs	r0, r4
+ 710 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 711              	.LVL62:
+ 165:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x06);//写使能
+ 712              		.loc 1 165 5 view .LVU140
+ 713 0010 0620     		movs	r0, #6
+ 714 0012 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 715              	.LVL63:
+ 166:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 716              		.loc 1 166 5 view .LVU141
+ 717 0016 0122     		movs	r2, #1
+ 718 0018 2021     		movs	r1, #32
+ 719 001a 2000     		movs	r0, r4
+ 720 001c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 721              	.LVL64:
+ 167:Drivers/SPI_Flash/Src/flash.c **** }
+ 722              		.loc 1 167 1 is_stmt 0 view .LVU142
+ 723              		@ sp needed
+ 724 0020 10BD     		pop	{r4, pc}
+ 725              		.cfi_endproc
+ 726              	.LFE357:
+ 728              		.section	.text.W25QXX_SectorErase,"ax",%progbits
+ 729              		.align	1
+ 730              		.global	W25QXX_SectorErase
+ 731              		.syntax unified
+ 732              		.code	16
+ 733              		.thumb_func
+ 735              	W25QXX_SectorErase:
+ 736              	.LVL65:
+ 737              	.LFB360:
+ 168:Drivers/SPI_Flash/Src/flash.c **** 
+ 169:Drivers/SPI_Flash/Src/flash.c **** // ====================== 非 DMA 擦除实现 ======================
+ 170:Drivers/SPI_Flash/Src/flash.c **** 
+ 171:Drivers/SPI_Flash/Src/flash.c **** // 发送单字节（不用 DMA）
+ 172:Drivers/SPI_Flash/Src/flash.c **** static inline void SPI_Tx_Blocking(uint8_t data)
+ 173:Drivers/SPI_Flash/Src/flash.c **** {
+ 174:Drivers/SPI_Flash/Src/flash.c ****     HAL_SPI_Transmit(&W25QXX_SPI_PORT, &data, 1, 100);
+ 175:Drivers/SPI_Flash/Src/flash.c **** }
+ 176:Drivers/SPI_Flash/Src/flash.c **** 
+ 177:Drivers/SPI_Flash/Src/flash.c **** // 发送 2 字节
+ 178:Drivers/SPI_Flash/Src/flash.c **** static inline void SPI_Tx2_Blocking(uint16_t data)
+ 179:Drivers/SPI_Flash/Src/flash.c **** {
+ 180:Drivers/SPI_Flash/Src/flash.c ****     uint8_t tx[2];
+ 181:Drivers/SPI_Flash/Src/flash.c ****     tx[0] = (uint8_t)(data >> 8);
+ 182:Drivers/SPI_Flash/Src/flash.c ****     tx[1] = (uint8_t)(data & 0xFF);
+ 183:Drivers/SPI_Flash/Src/flash.c ****     HAL_SPI_Transmit(&W25QXX_SPI_PORT, tx, 2, 100);
+ 184:Drivers/SPI_Flash/Src/flash.c **** }
+ 185:Drivers/SPI_Flash/Src/flash.c **** 
+ 186:Drivers/SPI_Flash/Src/flash.c **** /*
+ 187:Drivers/SPI_Flash/Src/flash.c ****     \brief：    扇区擦除（非 DMA）
+ 188:Drivers/SPI_Flash/Src/flash.c **** */
+ 189:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_SectorErase(uint32_t addr)
+ 190:Drivers/SPI_Flash/Src/flash.c **** {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 17
+
+
+ 738              		.loc 1 190 1 is_stmt 1 view -0
+ 739              		.cfi_startproc
+ 740              		@ args = 0, pretend = 0, frame = 8
+ 741              		@ frame_needed = 0, uses_anonymous_args = 0
+ 742              		.loc 1 190 1 is_stmt 0 view .LVU144
+ 743 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 744              	.LCFI11:
+ 745              		.cfi_def_cfa_offset 20
+ 746              		.cfi_offset 4, -20
+ 747              		.cfi_offset 5, -16
+ 748              		.cfi_offset 6, -12
+ 749              		.cfi_offset 7, -8
+ 750              		.cfi_offset 14, -4
+ 751 0002 83B0     		sub	sp, sp, #12
+ 752              	.LCFI12:
+ 753              		.cfi_def_cfa_offset 32
+ 754 0004 0600     		movs	r6, r0
+ 191:Drivers/SPI_Flash/Src/flash.c ****     while (W25QXX_ReadState() & W25QXX_BUSY); // 等待忙结束
+ 755              		.loc 1 191 5 is_stmt 1 view .LVU145
+ 756              	.LVL66:
+ 757              	.L48:
+ 758              		.loc 1 191 12 discriminator 1 view .LVU146
+ 759 0006 FFF7FEFF 		bl	W25QXX_ReadState
+ 760              	.LVL67:
+ 761 000a C007     		lsls	r0, r0, #31
+ 762 000c FBD4     		bmi	.L48
+ 192:Drivers/SPI_Flash/Src/flash.c **** 
+ 193:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_WriteENABLE();
+ 763              		.loc 1 193 5 view .LVU147
+ 764 000e FFF7FEFF 		bl	W25QXX_WriteENABLE
+ 765              	.LVL68:
+ 194:Drivers/SPI_Flash/Src/flash.c **** 
+ 195:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 766              		.loc 1 195 5 view .LVU148
+ 767 0012 A027     		movs	r7, #160
+ 768 0014 FF05     		lsls	r7, r7, #23
+ 769 0016 0022     		movs	r2, #0
+ 770 0018 2021     		movs	r1, #32
+ 771 001a 3800     		movs	r0, r7
+ 772 001c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 773              	.LVL69:
+ 196:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking(0x20);  // 扇区擦除命令
+ 774              		.loc 1 196 5 view .LVU149
+ 775 0020 6B46     		mov	r3, sp
+ 776 0022 DC1D     		adds	r4, r3, #7
+ 777 0024 2023     		movs	r3, #32
+ 778 0026 2370     		strb	r3, [r4]
+ 779              	.LVL70:
+ 780              	.LBB20:
+ 781              	.LBI20:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 782              		.loc 1 172 20 view .LVU150
+ 783              	.LBB21:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 784              		.loc 1 174 5 view .LVU151
+ 785 0028 124D     		ldr	r5, .L50
+ 786 002a 4433     		adds	r3, r3, #68
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 18
+
+
+ 787 002c 0122     		movs	r2, #1
+ 788 002e 2100     		movs	r1, r4
+ 789 0030 2800     		movs	r0, r5
+ 790 0032 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 791              	.LVL71:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 792              		.loc 1 174 5 is_stmt 0 view .LVU152
+ 793              	.LBE21:
+ 794              	.LBE20:
+ 197:Drivers/SPI_Flash/Src/flash.c **** 
+ 198:Drivers/SPI_Flash/Src/flash.c ****     // 发送地址 24bit
+ 199:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking((addr >> 16) & 0xFF);
+ 795              		.loc 1 199 5 is_stmt 1 view .LVU153
+ 796              		.loc 1 199 27 is_stmt 0 view .LVU154
+ 797 0036 330C     		lsrs	r3, r6, #16
+ 798 0038 2370     		strb	r3, [r4]
+ 799              	.LVL72:
+ 800              	.LBB22:
+ 801              	.LBI22:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 802              		.loc 1 172 20 is_stmt 1 view .LVU155
+ 803              	.LBB23:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 804              		.loc 1 174 5 view .LVU156
+ 805 003a 6423     		movs	r3, #100
+ 806 003c 0122     		movs	r2, #1
+ 807 003e 2100     		movs	r1, r4
+ 808 0040 2800     		movs	r0, r5
+ 809 0042 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 810              	.LVL73:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 811              		.loc 1 174 5 is_stmt 0 view .LVU157
+ 812              	.LBE23:
+ 813              	.LBE22:
+ 200:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking((addr >> 8) & 0xFF);
+ 814              		.loc 1 200 5 is_stmt 1 view .LVU158
+ 815              		.loc 1 200 27 is_stmt 0 view .LVU159
+ 816 0046 330A     		lsrs	r3, r6, #8
+ 817 0048 2370     		strb	r3, [r4]
+ 818              	.LVL74:
+ 819              	.LBB24:
+ 820              	.LBI24:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 821              		.loc 1 172 20 is_stmt 1 view .LVU160
+ 822              	.LBB25:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 823              		.loc 1 174 5 view .LVU161
+ 824 004a 6423     		movs	r3, #100
+ 825 004c 0122     		movs	r2, #1
+ 826 004e 2100     		movs	r1, r4
+ 827 0050 2800     		movs	r0, r5
+ 828 0052 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 829              	.LVL75:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 830              		.loc 1 174 5 is_stmt 0 view .LVU162
+ 831              	.LBE25:
+ 832              	.LBE24:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 19
+
+
+ 201:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking(addr & 0xFF);
+ 833              		.loc 1 201 5 is_stmt 1 view .LVU163
+ 834 0056 2670     		strb	r6, [r4]
+ 835              	.LVL76:
+ 836              	.LBB26:
+ 837              	.LBI26:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 838              		.loc 1 172 20 view .LVU164
+ 839              	.LBB27:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 840              		.loc 1 174 5 view .LVU165
+ 841 0058 6423     		movs	r3, #100
+ 842 005a 0122     		movs	r2, #1
+ 843 005c 2100     		movs	r1, r4
+ 844 005e 2800     		movs	r0, r5
+ 845 0060 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 846              	.LVL77:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 847              		.loc 1 174 5 is_stmt 0 view .LVU166
+ 848              	.LBE27:
+ 849              	.LBE26:
+ 202:Drivers/SPI_Flash/Src/flash.c **** 
+ 203:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 850              		.loc 1 203 5 is_stmt 1 view .LVU167
+ 851 0064 0122     		movs	r2, #1
+ 852 0066 2021     		movs	r1, #32
+ 853 0068 3800     		movs	r0, r7
+ 854 006a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 855              	.LVL78:
+ 204:Drivers/SPI_Flash/Src/flash.c **** }
+ 856              		.loc 1 204 1 is_stmt 0 view .LVU168
+ 857 006e 03B0     		add	sp, sp, #12
+ 858              		@ sp needed
+ 859              	.LVL79:
+ 860              		.loc 1 204 1 view .LVU169
+ 861 0070 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 862              	.L51:
+ 863 0072 C046     		.align	2
+ 864              	.L50:
+ 865 0074 00000000 		.word	hspi1
+ 866              		.cfi_endproc
+ 867              	.LFE360:
+ 869              		.section	.text.W25QXX_BlockErase,"ax",%progbits
+ 870              		.align	1
+ 871              		.global	W25QXX_BlockErase
+ 872              		.syntax unified
+ 873              		.code	16
+ 874              		.thumb_func
+ 876              	W25QXX_BlockErase:
+ 877              	.LVL80:
+ 878              	.LFB361:
+ 205:Drivers/SPI_Flash/Src/flash.c **** 
+ 206:Drivers/SPI_Flash/Src/flash.c **** /*
+ 207:Drivers/SPI_Flash/Src/flash.c ****     \brief：    块擦除（非 DMA）
+ 208:Drivers/SPI_Flash/Src/flash.c **** */
+ 209:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_BlockErase(uint32_t addr)
+ 210:Drivers/SPI_Flash/Src/flash.c **** {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 20
+
+
+ 879              		.loc 1 210 1 is_stmt 1 view -0
+ 880              		.cfi_startproc
+ 881              		@ args = 0, pretend = 0, frame = 8
+ 882              		@ frame_needed = 0, uses_anonymous_args = 0
+ 883              		.loc 1 210 1 is_stmt 0 view .LVU171
+ 884 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 885              	.LCFI13:
+ 886              		.cfi_def_cfa_offset 20
+ 887              		.cfi_offset 4, -20
+ 888              		.cfi_offset 5, -16
+ 889              		.cfi_offset 6, -12
+ 890              		.cfi_offset 7, -8
+ 891              		.cfi_offset 14, -4
+ 892 0002 83B0     		sub	sp, sp, #12
+ 893              	.LCFI14:
+ 894              		.cfi_def_cfa_offset 32
+ 895 0004 0600     		movs	r6, r0
+ 211:Drivers/SPI_Flash/Src/flash.c ****     while (W25QXX_ReadState() & W25QXX_BUSY);
+ 896              		.loc 1 211 5 is_stmt 1 view .LVU172
+ 897              	.LVL81:
+ 898              	.L53:
+ 899              		.loc 1 211 12 discriminator 1 view .LVU173
+ 900 0006 FFF7FEFF 		bl	W25QXX_ReadState
+ 901              	.LVL82:
+ 902 000a C007     		lsls	r0, r0, #31
+ 903 000c FBD4     		bmi	.L53
+ 212:Drivers/SPI_Flash/Src/flash.c **** 
+ 213:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_WriteENABLE();
+ 904              		.loc 1 213 5 view .LVU174
+ 905 000e FFF7FEFF 		bl	W25QXX_WriteENABLE
+ 906              	.LVL83:
+ 214:Drivers/SPI_Flash/Src/flash.c **** 
+ 215:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 907              		.loc 1 215 5 view .LVU175
+ 908 0012 A027     		movs	r7, #160
+ 909 0014 FF05     		lsls	r7, r7, #23
+ 910 0016 0022     		movs	r2, #0
+ 911 0018 2021     		movs	r1, #32
+ 912 001a 3800     		movs	r0, r7
+ 913 001c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 914              	.LVL84:
+ 216:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking(0xD8);  // 64KB 块擦除（0xD8 比 0xDB 更常用）
+ 915              		.loc 1 216 5 view .LVU176
+ 916 0020 6B46     		mov	r3, sp
+ 917 0022 DC1D     		adds	r4, r3, #7
+ 918 0024 D823     		movs	r3, #216
+ 919 0026 2370     		strb	r3, [r4]
+ 920              	.LVL85:
+ 921              	.LBB28:
+ 922              	.LBI28:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 923              		.loc 1 172 20 view .LVU177
+ 924              	.LBB29:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 925              		.loc 1 174 5 view .LVU178
+ 926 0028 124D     		ldr	r5, .L55
+ 927 002a 743B     		subs	r3, r3, #116
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 21
+
+
+ 928 002c 0122     		movs	r2, #1
+ 929 002e 2100     		movs	r1, r4
+ 930 0030 2800     		movs	r0, r5
+ 931 0032 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 932              	.LVL86:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 933              		.loc 1 174 5 is_stmt 0 view .LVU179
+ 934              	.LBE29:
+ 935              	.LBE28:
+ 217:Drivers/SPI_Flash/Src/flash.c **** 
+ 218:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking((addr >> 16) & 0xFF);
+ 936              		.loc 1 218 5 is_stmt 1 view .LVU180
+ 937              		.loc 1 218 27 is_stmt 0 view .LVU181
+ 938 0036 330C     		lsrs	r3, r6, #16
+ 939 0038 2370     		strb	r3, [r4]
+ 940              	.LVL87:
+ 941              	.LBB30:
+ 942              	.LBI30:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 943              		.loc 1 172 20 is_stmt 1 view .LVU182
+ 944              	.LBB31:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 945              		.loc 1 174 5 view .LVU183
+ 946 003a 6423     		movs	r3, #100
+ 947 003c 0122     		movs	r2, #1
+ 948 003e 2100     		movs	r1, r4
+ 949 0040 2800     		movs	r0, r5
+ 950 0042 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 951              	.LVL88:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 952              		.loc 1 174 5 is_stmt 0 view .LVU184
+ 953              	.LBE31:
+ 954              	.LBE30:
+ 219:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking((addr >> 8) & 0xFF);
+ 955              		.loc 1 219 5 is_stmt 1 view .LVU185
+ 956              		.loc 1 219 27 is_stmt 0 view .LVU186
+ 957 0046 330A     		lsrs	r3, r6, #8
+ 958 0048 2370     		strb	r3, [r4]
+ 959              	.LVL89:
+ 960              	.LBB32:
+ 961              	.LBI32:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 962              		.loc 1 172 20 is_stmt 1 view .LVU187
+ 963              	.LBB33:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 964              		.loc 1 174 5 view .LVU188
+ 965 004a 6423     		movs	r3, #100
+ 966 004c 0122     		movs	r2, #1
+ 967 004e 2100     		movs	r1, r4
+ 968 0050 2800     		movs	r0, r5
+ 969 0052 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 970              	.LVL90:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 971              		.loc 1 174 5 is_stmt 0 view .LVU189
+ 972              	.LBE33:
+ 973              	.LBE32:
+ 220:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking(addr & 0xFF);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 22
+
+
+ 974              		.loc 1 220 5 is_stmt 1 view .LVU190
+ 975 0056 2670     		strb	r6, [r4]
+ 976              	.LVL91:
+ 977              	.LBB34:
+ 978              	.LBI34:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 979              		.loc 1 172 20 view .LVU191
+ 980              	.LBB35:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 981              		.loc 1 174 5 view .LVU192
+ 982 0058 6423     		movs	r3, #100
+ 983 005a 0122     		movs	r2, #1
+ 984 005c 2100     		movs	r1, r4
+ 985 005e 2800     		movs	r0, r5
+ 986 0060 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 987              	.LVL92:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 988              		.loc 1 174 5 is_stmt 0 view .LVU193
+ 989              	.LBE35:
+ 990              	.LBE34:
+ 221:Drivers/SPI_Flash/Src/flash.c **** 
+ 222:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 991              		.loc 1 222 5 is_stmt 1 view .LVU194
+ 992 0064 0122     		movs	r2, #1
+ 993 0066 2021     		movs	r1, #32
+ 994 0068 3800     		movs	r0, r7
+ 995 006a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 996              	.LVL93:
+ 223:Drivers/SPI_Flash/Src/flash.c **** }
+ 997              		.loc 1 223 1 is_stmt 0 view .LVU195
+ 998 006e 03B0     		add	sp, sp, #12
+ 999              		@ sp needed
+ 1000              	.LVL94:
+ 1001              		.loc 1 223 1 view .LVU196
+ 1002 0070 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1003              	.L56:
+ 1004 0072 C046     		.align	2
+ 1005              	.L55:
+ 1006 0074 00000000 		.word	hspi1
+ 1007              		.cfi_endproc
+ 1008              	.LFE361:
+ 1010              		.section	.text.W25QXX_CustomErase,"ax",%progbits
+ 1011              		.align	1
+ 1012              		.global	W25QXX_CustomErase
+ 1013              		.syntax unified
+ 1014              		.code	16
+ 1015              		.thumb_func
+ 1017              	W25QXX_CustomErase:
+ 1018              	.LVL95:
+ 1019              	.LFB362:
+ 224:Drivers/SPI_Flash/Src/flash.c **** 
+ 225:Drivers/SPI_Flash/Src/flash.c **** /*
+ 226:Drivers/SPI_Flash/Src/flash.c ****     \brief：    自定义区域擦除（按扇区）
+ 227:Drivers/SPI_Flash/Src/flash.c **** */
+ 228:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_CustomErase(uint32_t addr, uint32_t len)
+ 229:Drivers/SPI_Flash/Src/flash.c **** {
+ 1020              		.loc 1 229 1 is_stmt 1 view -0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 23
+
+
+ 1021              		.cfi_startproc
+ 1022              		@ args = 0, pretend = 0, frame = 0
+ 1023              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1024              		.loc 1 229 1 is_stmt 0 view .LVU198
+ 1025 0000 70B5     		push	{r4, r5, r6, lr}
+ 1026              	.LCFI15:
+ 1027              		.cfi_def_cfa_offset 16
+ 1028              		.cfi_offset 4, -16
+ 1029              		.cfi_offset 5, -12
+ 1030              		.cfi_offset 6, -8
+ 1031              		.cfi_offset 14, -4
+ 1032 0002 0600     		movs	r6, r0
+ 230:Drivers/SPI_Flash/Src/flash.c ****     uint32_t sectors = (len + W25QXX_SECTOR_SIZE - 1) / W25QXX_SECTOR_SIZE;
+ 1033              		.loc 1 230 5 is_stmt 1 view .LVU199
+ 1034              		.loc 1 230 50 is_stmt 0 view .LVU200
+ 1035 0004 064B     		ldr	r3, .L60
+ 1036 0006 CD18     		adds	r5, r1, r3
+ 1037              		.loc 1 230 14 view .LVU201
+ 1038 0008 2D0B     		lsrs	r5, r5, #12
+ 1039              	.LVL96:
+ 231:Drivers/SPI_Flash/Src/flash.c ****     for (uint32_t i = 0; i < sectors; i++)
+ 1040              		.loc 1 231 5 is_stmt 1 view .LVU202
+ 1041              	.LBB36:
+ 1042              		.loc 1 231 10 view .LVU203
+ 1043              		.loc 1 231 19 is_stmt 0 view .LVU204
+ 1044 000a 0024     		movs	r4, #0
+ 1045              		.loc 1 231 5 view .LVU205
+ 1046 000c 04E0     		b	.L58
+ 1047              	.LVL97:
+ 1048              	.L59:
+ 232:Drivers/SPI_Flash/Src/flash.c ****     {
+ 233:Drivers/SPI_Flash/Src/flash.c ****         W25QXX_SectorErase(addr + i * W25QXX_SECTOR_SIZE);
+ 1049              		.loc 1 233 9 is_stmt 1 view .LVU206
+ 1050              		.loc 1 233 37 is_stmt 0 view .LVU207
+ 1051 000e 2003     		lsls	r0, r4, #12
+ 1052              		.loc 1 233 9 view .LVU208
+ 1053 0010 8019     		adds	r0, r0, r6
+ 1054 0012 FFF7FEFF 		bl	W25QXX_SectorErase
+ 1055              	.LVL98:
+ 231:Drivers/SPI_Flash/Src/flash.c ****     for (uint32_t i = 0; i < sectors; i++)
+ 1056              		.loc 1 231 40 is_stmt 1 discriminator 3 view .LVU209
+ 1057 0016 0134     		adds	r4, r4, #1
+ 1058              	.LVL99:
+ 1059              	.L58:
+ 231:Drivers/SPI_Flash/Src/flash.c ****     for (uint32_t i = 0; i < sectors; i++)
+ 1060              		.loc 1 231 28 discriminator 1 view .LVU210
+ 1061 0018 AC42     		cmp	r4, r5
+ 1062 001a F8D3     		bcc	.L59
+ 1063              	.LBE36:
+ 234:Drivers/SPI_Flash/Src/flash.c ****     }
+ 235:Drivers/SPI_Flash/Src/flash.c **** }
+ 1064              		.loc 1 235 1 is_stmt 0 view .LVU211
+ 1065              		@ sp needed
+ 1066              	.LVL100:
+ 1067              	.LVL101:
+ 1068              	.LVL102:
+ 1069              		.loc 1 235 1 view .LVU212
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 24
+
+
+ 1070 001c 70BD     		pop	{r4, r5, r6, pc}
+ 1071              	.L61:
+ 1072 001e C046     		.align	2
+ 1073              	.L60:
+ 1074 0020 FF0F0000 		.word	4095
+ 1075              		.cfi_endproc
+ 1076              	.LFE362:
+ 1078              		.section	.text.W25QXX_ChipErase,"ax",%progbits
+ 1079              		.align	1
+ 1080              		.global	W25QXX_ChipErase
+ 1081              		.syntax unified
+ 1082              		.code	16
+ 1083              		.thumb_func
+ 1085              	W25QXX_ChipErase:
+ 1086              	.LFB363:
+ 236:Drivers/SPI_Flash/Src/flash.c **** 
+ 237:Drivers/SPI_Flash/Src/flash.c **** /*
+ 238:Drivers/SPI_Flash/Src/flash.c ****     \brief：    整片擦除（非 DMA）
+ 239:Drivers/SPI_Flash/Src/flash.c **** */
+ 240:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_ChipErase(void)
+ 241:Drivers/SPI_Flash/Src/flash.c **** {
+ 1087              		.loc 1 241 1 is_stmt 1 view -0
+ 1088              		.cfi_startproc
+ 1089              		@ args = 0, pretend = 0, frame = 8
+ 1090              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1091 0000 10B5     		push	{r4, lr}
+ 1092              	.LCFI16:
+ 1093              		.cfi_def_cfa_offset 8
+ 1094              		.cfi_offset 4, -8
+ 1095              		.cfi_offset 14, -4
+ 1096 0002 82B0     		sub	sp, sp, #8
+ 1097              	.LCFI17:
+ 1098              		.cfi_def_cfa_offset 16
+ 1099              	.L63:
+ 242:Drivers/SPI_Flash/Src/flash.c ****     while (W25QXX_ReadState() & W25QXX_BUSY);
+ 1100              		.loc 1 242 12 discriminator 1 view .LVU214
+ 1101 0004 FFF7FEFF 		bl	W25QXX_ReadState
+ 1102              	.LVL103:
+ 1103 0008 C007     		lsls	r0, r0, #31
+ 1104 000a FBD4     		bmi	.L63
+ 243:Drivers/SPI_Flash/Src/flash.c **** 
+ 244:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_WriteENABLE();
+ 1105              		.loc 1 244 5 view .LVU215
+ 1106 000c FFF7FEFF 		bl	W25QXX_WriteENABLE
+ 1107              	.LVL104:
+ 245:Drivers/SPI_Flash/Src/flash.c **** 
+ 246:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 1108              		.loc 1 246 5 view .LVU216
+ 1109 0010 A024     		movs	r4, #160
+ 1110 0012 E405     		lsls	r4, r4, #23
+ 1111 0014 0022     		movs	r2, #0
+ 1112 0016 2021     		movs	r1, #32
+ 1113 0018 2000     		movs	r0, r4
+ 1114 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1115              	.LVL105:
+ 247:Drivers/SPI_Flash/Src/flash.c ****     SPI_Tx_Blocking(0xC7);   // 全片擦除指令
+ 1116              		.loc 1 247 5 view .LVU217
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 25
+
+
+ 1117 001e 6B46     		mov	r3, sp
+ 1118 0020 D91D     		adds	r1, r3, #7
+ 1119 0022 C723     		movs	r3, #199
+ 1120 0024 0B70     		strb	r3, [r1]
+ 1121              	.LVL106:
+ 1122              	.LBB37:
+ 1123              	.LBI37:
+ 172:Drivers/SPI_Flash/Src/flash.c **** {
+ 1124              		.loc 1 172 20 view .LVU218
+ 1125              	.LBB38:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 1126              		.loc 1 174 5 view .LVU219
+ 1127 0026 0848     		ldr	r0, .L67
+ 1128 0028 633B     		subs	r3, r3, #99
+ 1129 002a 0122     		movs	r2, #1
+ 1130 002c FFF7FEFF 		bl	HAL_SPI_Transmit
+ 1131              	.LVL107:
+ 174:Drivers/SPI_Flash/Src/flash.c **** }
+ 1132              		.loc 1 174 5 is_stmt 0 view .LVU220
+ 1133              	.LBE38:
+ 1134              	.LBE37:
+ 248:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 1135              		.loc 1 248 5 is_stmt 1 view .LVU221
+ 1136 0030 0122     		movs	r2, #1
+ 1137 0032 2021     		movs	r1, #32
+ 1138 0034 2000     		movs	r0, r4
+ 1139 0036 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1140              	.LVL108:
+ 249:Drivers/SPI_Flash/Src/flash.c **** 
+ 250:Drivers/SPI_Flash/Src/flash.c ****     while (W25QXX_ReadState() & W25QXX_BUSY);
+ 1141              		.loc 1 250 5 view .LVU222
+ 1142              	.L64:
+ 1143              		.loc 1 250 12 discriminator 1 view .LVU223
+ 1144 003a FFF7FEFF 		bl	W25QXX_ReadState
+ 1145              	.LVL109:
+ 1146 003e C007     		lsls	r0, r0, #31
+ 1147 0040 FBD4     		bmi	.L64
+ 251:Drivers/SPI_Flash/Src/flash.c **** }
+ 1148              		.loc 1 251 1 is_stmt 0 view .LVU224
+ 1149 0042 02B0     		add	sp, sp, #8
+ 1150              		@ sp needed
+ 1151 0044 10BD     		pop	{r4, pc}
+ 1152              	.L68:
+ 1153 0046 C046     		.align	2
+ 1154              	.L67:
+ 1155 0048 00000000 		.word	hspi1
+ 1156              		.cfi_endproc
+ 1157              	.LFE363:
+ 1159              		.section	.text.W25QXX_ReadData,"ax",%progbits
+ 1160              		.align	1
+ 1161              		.global	W25QXX_ReadData
+ 1162              		.syntax unified
+ 1163              		.code	16
+ 1164              		.thumb_func
+ 1166              	W25QXX_ReadData:
+ 1167              	.LVL110:
+ 1168              	.LFB364:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 26
+
+
+ 252:Drivers/SPI_Flash/Src/flash.c **** 
+ 253:Drivers/SPI_Flash/Src/flash.c **** 
+ 254:Drivers/SPI_Flash/Src/flash.c **** /*
+ 255:Drivers/SPI_Flash/Src/flash.c ****     \brief：    读数据
+ 256:Drivers/SPI_Flash/Src/flash.c ****     \param：    addr：要读取的地址
+ 257:Drivers/SPI_Flash/Src/flash.c ****                 data：保存读取的数据
+ 258:Drivers/SPI_Flash/Src/flash.c ****                 size：读取的字节数（数据长度）
+ 259:Drivers/SPI_Flash/Src/flash.c ****     \retval：    none
+ 260:Drivers/SPI_Flash/Src/flash.c **** */
+ 261:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_ReadData(uint32_t addr,uint8_t *data,uint16_t size)
+ 262:Drivers/SPI_Flash/Src/flash.c **** {
+ 1169              		.loc 1 262 1 is_stmt 1 view -0
+ 1170              		.cfi_startproc
+ 1171              		@ args = 0, pretend = 0, frame = 16
+ 1172              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1173              		.loc 1 262 1 is_stmt 0 view .LVU226
+ 1174 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 1175              	.LCFI18:
+ 1176              		.cfi_def_cfa_offset 20
+ 1177              		.cfi_offset 4, -20
+ 1178              		.cfi_offset 5, -16
+ 1179              		.cfi_offset 6, -12
+ 1180              		.cfi_offset 7, -8
+ 1181              		.cfi_offset 14, -4
+ 1182 0002 C646     		mov	lr, r8
+ 1183 0004 00B5     		push	{lr}
+ 1184              	.LCFI19:
+ 1185              		.cfi_def_cfa_offset 24
+ 1186              		.cfi_offset 8, -24
+ 1187 0006 84B0     		sub	sp, sp, #16
+ 1188              	.LCFI20:
+ 1189              		.cfi_def_cfa_offset 40
+ 1190 0008 0400     		movs	r4, r0
+ 1191 000a 0F00     		movs	r7, r1
+ 1192 000c 9046     		mov	r8, r2
+ 263:Drivers/SPI_Flash/Src/flash.c ****     if(addr+size > W25QXX_END_ADDR)
+ 1193              		.loc 1 263 5 is_stmt 1 view .LVU227
+ 1194              		.loc 1 263 12 is_stmt 0 view .LVU228
+ 1195 000e 1218     		adds	r2, r2, r0
+ 1196              	.LVL111:
+ 1197              		.loc 1 263 7 view .LVU229
+ 1198 0010 8023     		movs	r3, #128
+ 1199 0012 1B04     		lsls	r3, r3, #16
+ 1200 0014 9A42     		cmp	r2, r3
+ 1201 0016 46D2     		bcs	.L69
+ 1202              	.LVL112:
+ 1203              	.L71:
+ 264:Drivers/SPI_Flash/Src/flash.c ****     {
+ 265:Drivers/SPI_Flash/Src/flash.c ****         return ;
+ 266:Drivers/SPI_Flash/Src/flash.c ****     }
+ 267:Drivers/SPI_Flash/Src/flash.c ****     uint8_t *pData=data;
+ 268:Drivers/SPI_Flash/Src/flash.c ****     while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+ 1204              		.loc 1 268 11 is_stmt 1 discriminator 1 view .LVU230
+ 1205 0018 FFF7FEFF 		bl	W25QXX_ReadState
+ 1206              	.LVL113:
+ 1207 001c C007     		lsls	r0, r0, #31
+ 1208 001e FBD4     		bmi	.L71
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 27
+
+
+ 269:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 1209              		.loc 1 269 5 view .LVU231
+ 1210 0020 A020     		movs	r0, #160
+ 1211 0022 0022     		movs	r2, #0
+ 1212 0024 2021     		movs	r1, #32
+ 1213 0026 C005     		lsls	r0, r0, #23
+ 1214 0028 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1215              	.LVL114:
+ 270:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x03);//读数据指令
+ 1216              		.loc 1 270 5 view .LVU232
+ 1217 002c 0320     		movs	r0, #3
+ 1218 002e FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 1219              	.LVL115:
+ 271:Drivers/SPI_Flash/Src/flash.c **** 
+ 272:Drivers/SPI_Flash/Src/flash.c ****     // 发送24位地址（保留你原来的双字节对齐方式）
+ 273:Drivers/SPI_Flash/Src/flash.c ****     uint16_t addr_high = (addr & 0xFF0000) >> 16;        // 高8位地址
+ 1220              		.loc 1 273 5 view .LVU233
+ 1221              		.loc 1 273 44 is_stmt 0 view .LVU234
+ 1222 0032 230C     		lsrs	r3, r4, #16
+ 1223              	.LVL116:
+ 274:Drivers/SPI_Flash/Src/flash.c ****     uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);    // 中8位和低8位组
+ 1224              		.loc 1 274 5 is_stmt 1 view .LVU235
+ 1225              		.loc 1 274 14 is_stmt 0 view .LVU236
+ 1226 0034 A0B2     		uxth	r0, r4
+ 1227              	.LVL117:
+ 275:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));    // 发送高8位和中8位
+ 1228              		.loc 1 275 5 is_stmt 1 view .LVU237
+ 1229              		.loc 1 275 47 is_stmt 0 view .LVU238
+ 1230 0036 000A     		lsrs	r0, r0, #8
+ 1231              	.LVL118:
+ 1232              		.loc 1 275 5 view .LVU239
+ 1233 0038 1B02     		lsls	r3, r3, #8
+ 1234              	.LVL119:
+ 1235              		.loc 1 275 5 view .LVU240
+ 1236 003a 1843     		orrs	r0, r3
+ 1237 003c 80B2     		uxth	r0, r0
+ 1238 003e FFF7FEFF 		bl	W25QXX_ReadWriteHalfWord
+ 1239              	.LVL120:
+ 276:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(addr & 0xFF);    // 发送低8位
+ 1240              		.loc 1 276 5 is_stmt 1 view .LVU241
+ 1241 0042 E0B2     		uxtb	r0, r4
+ 1242 0044 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 1243              	.LVL121:
+ 277:Drivers/SPI_Flash/Src/flash.c **** 
+ 278:Drivers/SPI_Flash/Src/flash.c ****     // 批量读取：使用一次 DMA 接收（tx 全为 0xFF）
+ 279:Drivers/SPI_Flash/Src/flash.c ****     if (size > 0) {
+ 1244              		.loc 1 279 5 view .LVU242
+ 1245              		.loc 1 279 8 is_stmt 0 view .LVU243
+ 1246 0048 4346     		mov	r3, r8
+ 1247 004a 002B     		cmp	r3, #0
+ 1248 004c 35D0     		beq	.L73
+ 1249              	.LVL122:
+ 1250              	.L72:
+ 1251              	.LBB39:
+ 280:Drivers/SPI_Flash/Src/flash.c ****         // 为了安全，动态分段读取，以避免一次性请求过大（可根据 MCU RAM/�
+ 281:Drivers/SPI_Flash/Src/flash.c ****         const uint16_t MAX_DMA_CHUNK = 2048; // 每次最多读 2KB
+ 282:Drivers/SPI_Flash/Src/flash.c ****         uint16_t remaining = size;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 28
+
+
+ 283:Drivers/SPI_Flash/Src/flash.c ****         while (remaining) {
+ 1252              		.loc 1 283 16 is_stmt 1 view .LVU244
+ 1253 004e 4346     		mov	r3, r8
+ 1254 0050 002B     		cmp	r3, #0
+ 1255 0052 32D0     		beq	.L73
+ 1256              	.LBB40:
+ 284:Drivers/SPI_Flash/Src/flash.c ****             uint16_t this_len = (remaining > MAX_DMA_CHUNK) ? MAX_DMA_CHUNK : remaining;
+ 1257              		.loc 1 284 13 view .LVU245
+ 1258              		.loc 1 284 22 is_stmt 0 view .LVU246
+ 1259 0054 4646     		mov	r6, r8
+ 1260 0056 8023     		movs	r3, #128
+ 1261 0058 1B01     		lsls	r3, r3, #4
+ 1262 005a 9845     		cmp	r8, r3
+ 1263 005c 00D9     		bls	.L74
+ 1264 005e 1E1C     		adds	r6, r3, #0
+ 1265              	.L74:
+ 1266 0060 B6B2     		uxth	r6, r6
+ 1267              	.LVL123:
+ 285:Drivers/SPI_Flash/Src/flash.c ****             // 准备 txbuf 全 0xFF
+ 286:Drivers/SPI_Flash/Src/flash.c ****             // 为避免在堆栈上分配很大的数组，逐次传输并使用同一小缓冲区
+ 287:Drivers/SPI_Flash/Src/flash.c ****             // 这里我们用动态栈分配限制，若支持 VLAs 可以用 uint8_t txbuf[this_l
+ 288:Drivers/SPI_Flash/Src/flash.c ****             // 简化：当长度不是很大时直接申请临时缓冲（this_len <= MAX_DMA_CHUN
+ 289:Drivers/SPI_Flash/Src/flash.c ****             uint8_t tx_dummy_buf[16]; // we will transmit in sub-chunks if this_len > 16
+ 1268              		.loc 1 289 13 is_stmt 1 view .LVU247
+ 290:Drivers/SPI_Flash/Src/flash.c ****             uint16_t offset = 0;
+ 1269              		.loc 1 290 13 view .LVU248
+ 291:Drivers/SPI_Flash/Src/flash.c ****             while (offset < this_len) {
+ 1270              		.loc 1 291 13 view .LVU249
+ 290:Drivers/SPI_Flash/Src/flash.c ****             uint16_t offset = 0;
+ 1271              		.loc 1 290 22 is_stmt 0 view .LVU250
+ 1272 0062 0025     		movs	r5, #0
+ 1273              		.loc 1 291 19 view .LVU251
+ 1274 0064 10E0     		b	.L75
+ 1275              	.LVL124:
+ 1276              	.L78:
+ 1277              	.LBB41:
+ 1278              	.LBB42:
+ 292:Drivers/SPI_Flash/Src/flash.c ****                 uint16_t sub = (this_len - offset > sizeof(tx_dummy_buf)) ? sizeof(tx_dummy_buf) : 
+ 293:Drivers/SPI_Flash/Src/flash.c ****                 // 填充 tx_dummy_buf
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 for (uint16_t i = 0; i < sub; ++i) tx_dummy_buf[i] = 0xFF;
+ 1279              		.loc 1 294 52 is_stmt 1 discriminator 3 view .LVU252
+ 1280              		.loc 1 294 68 is_stmt 0 discriminator 3 view .LVU253
+ 1281 0066 6846     		mov	r0, sp
+ 1282 0068 FF22     		movs	r2, #255
+ 1283 006a C254     		strb	r2, [r0, r3]
+ 1284              		.loc 1 294 47 is_stmt 1 discriminator 3 view .LVU254
+ 1285 006c 0133     		adds	r3, r3, #1
+ 1286              	.LVL125:
+ 1287              		.loc 1 294 47 is_stmt 0 discriminator 3 view .LVU255
+ 1288 006e 9BB2     		uxth	r3, r3
+ 1289              	.LVL126:
+ 1290              	.L77:
+ 1291              		.loc 1 294 40 is_stmt 1 discriminator 1 view .LVU256
+ 1292 0070 A342     		cmp	r3, r4
+ 1293 0072 F8D3     		bcc	.L78
+ 1294              	.LBE42:
+ 295:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 29
+
+
+ 296:Drivers/SPI_Flash/Src/flash.c ****                 if (SPI_TxRx_DMA_Block(tx_dummy_buf, pData + offset, sub, W25QXX_DMA_TIMEOUT_MS) !=
+ 1295              		.loc 1 296 17 view .LVU257
+ 1296              		.loc 1 296 21 is_stmt 0 view .LVU258
+ 1297 0074 7919     		adds	r1, r7, r5
+ 1298 0076 144B     		ldr	r3, .L85
+ 1299              	.LVL127:
+ 1300              		.loc 1 296 21 view .LVU259
+ 1301 0078 2200     		movs	r2, r4
+ 1302 007a 6846     		mov	r0, sp
+ 1303 007c FFF7FEFF 		bl	SPI_TxRx_DMA_Block
+ 1304              	.LVL128:
+ 1305              		.loc 1 296 20 discriminator 1 view .LVU260
+ 1306 0080 0028     		cmp	r0, #0
+ 1307 0082 0AD1     		bne	.L83
+ 297:Drivers/SPI_Flash/Src/flash.c ****                     // 出错：中止并退出
+ 298:Drivers/SPI_Flash/Src/flash.c ****                     W25QXX_CS_H();
+ 299:Drivers/SPI_Flash/Src/flash.c ****                     return;
+ 300:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 301:Drivers/SPI_Flash/Src/flash.c ****                 offset += sub;
+ 1308              		.loc 1 301 17 is_stmt 1 view .LVU261
+ 1309              		.loc 1 301 24 is_stmt 0 view .LVU262
+ 1310 0084 2D19     		adds	r5, r5, r4
+ 1311              	.LVL129:
+ 1312              		.loc 1 301 24 view .LVU263
+ 1313 0086 ADB2     		uxth	r5, r5
+ 1314              	.LVL130:
+ 1315              	.L75:
+ 1316              		.loc 1 301 24 view .LVU264
+ 1317              	.LBE41:
+ 291:Drivers/SPI_Flash/Src/flash.c ****                 uint16_t sub = (this_len - offset > sizeof(tx_dummy_buf)) ? sizeof(tx_dummy_buf) : 
+ 1318              		.loc 1 291 27 is_stmt 1 view .LVU265
+ 1319 0088 B542     		cmp	r5, r6
+ 1320 008a 10D2     		bcs	.L84
+ 1321              	.LBB44:
+ 292:Drivers/SPI_Flash/Src/flash.c ****                 // 填充 tx_dummy_buf
+ 1322              		.loc 1 292 17 view .LVU266
+ 292:Drivers/SPI_Flash/Src/flash.c ****                 // 填充 tx_dummy_buf
+ 1323              		.loc 1 292 42 is_stmt 0 view .LVU267
+ 1324 008c 741B     		subs	r4, r6, r5
+ 292:Drivers/SPI_Flash/Src/flash.c ****                 // 填充 tx_dummy_buf
+ 1325              		.loc 1 292 98 view .LVU268
+ 1326 008e 102C     		cmp	r4, #16
+ 1327 0090 00D9     		bls	.L76
+ 1328 0092 1024     		movs	r4, #16
+ 1329              	.L76:
+ 292:Drivers/SPI_Flash/Src/flash.c ****                 // 填充 tx_dummy_buf
+ 1330              		.loc 1 292 26 view .LVU269
+ 1331 0094 A4B2     		uxth	r4, r4
+ 1332              	.LVL131:
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ 1333              		.loc 1 294 17 is_stmt 1 view .LVU270
+ 1334              	.LBB43:
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ 1335              		.loc 1 294 22 view .LVU271
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ 1336              		.loc 1 294 31 is_stmt 0 view .LVU272
+ 1337 0096 0023     		movs	r3, #0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 30
+
+
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ 1338              		.loc 1 294 17 view .LVU273
+ 1339 0098 EAE7     		b	.L77
+ 1340              	.LVL132:
+ 1341              	.L83:
+ 294:Drivers/SPI_Flash/Src/flash.c ****                 // 启动 DMA TxRx（注意 rx 指向 pData + offset_of_chunk）
+ 1342              		.loc 1 294 17 view .LVU274
+ 1343              	.LBE43:
+ 298:Drivers/SPI_Flash/Src/flash.c ****                     return;
+ 1344              		.loc 1 298 21 is_stmt 1 view .LVU275
+ 1345 009a A020     		movs	r0, #160
+ 1346 009c 0122     		movs	r2, #1
+ 1347 009e 2021     		movs	r1, #32
+ 1348 00a0 C005     		lsls	r0, r0, #23
+ 1349 00a2 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1350              	.LVL133:
+ 299:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 1351              		.loc 1 299 21 view .LVU276
+ 1352              	.L69:
+ 299:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 1353              		.loc 1 299 21 is_stmt 0 view .LVU277
+ 1354              	.LBE44:
+ 1355              	.LBE40:
+ 1356              	.LBE39:
+ 302:Drivers/SPI_Flash/Src/flash.c ****             }
+ 303:Drivers/SPI_Flash/Src/flash.c **** 
+ 304:Drivers/SPI_Flash/Src/flash.c ****             remaining -= this_len;
+ 305:Drivers/SPI_Flash/Src/flash.c ****             pData += this_len;
+ 306:Drivers/SPI_Flash/Src/flash.c ****         }
+ 307:Drivers/SPI_Flash/Src/flash.c ****     }
+ 308:Drivers/SPI_Flash/Src/flash.c **** 
+ 309:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 310:Drivers/SPI_Flash/Src/flash.c **** }
+ 1357              		.loc 1 310 1 view .LVU278
+ 1358 00a6 04B0     		add	sp, sp, #16
+ 1359              		@ sp needed
+ 1360 00a8 80BC     		pop	{r7}
+ 1361 00aa B846     		mov	r8, r7
+ 1362 00ac F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1363              	.LVL134:
+ 1364              	.L84:
+ 1365              	.LBB46:
+ 1366              	.LBB45:
+ 304:Drivers/SPI_Flash/Src/flash.c ****             pData += this_len;
+ 1367              		.loc 1 304 13 is_stmt 1 view .LVU279
+ 304:Drivers/SPI_Flash/Src/flash.c ****             pData += this_len;
+ 1368              		.loc 1 304 23 is_stmt 0 view .LVU280
+ 1369 00ae 4346     		mov	r3, r8
+ 1370 00b0 9B1B     		subs	r3, r3, r6
+ 1371 00b2 9BB2     		uxth	r3, r3
+ 1372 00b4 9846     		mov	r8, r3
+ 1373              	.LVL135:
+ 305:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1374              		.loc 1 305 13 is_stmt 1 view .LVU281
+ 305:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1375              		.loc 1 305 19 is_stmt 0 view .LVU282
+ 1376 00b6 BF19     		adds	r7, r7, r6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 31
+
+
+ 1377              	.LVL136:
+ 305:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1378              		.loc 1 305 19 view .LVU283
+ 1379 00b8 C9E7     		b	.L72
+ 1380              	.LVL137:
+ 1381              	.L73:
+ 305:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1382              		.loc 1 305 19 view .LVU284
+ 1383              	.LBE45:
+ 1384              	.LBE46:
+ 309:Drivers/SPI_Flash/Src/flash.c **** }
+ 1385              		.loc 1 309 5 is_stmt 1 view .LVU285
+ 1386 00ba A020     		movs	r0, #160
+ 1387 00bc 0122     		movs	r2, #1
+ 1388 00be 2021     		movs	r1, #32
+ 1389 00c0 C005     		lsls	r0, r0, #23
+ 1390 00c2 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1391              	.LVL138:
+ 1392 00c6 EEE7     		b	.L69
+ 1393              	.L86:
+ 1394              		.align	2
+ 1395              	.L85:
+ 1396 00c8 88130000 		.word	5000
+ 1397              		.cfi_endproc
+ 1398              	.LFE364:
+ 1400              		.section	.text.W25QXX_PageWrite,"ax",%progbits
+ 1401              		.align	1
+ 1402              		.global	W25QXX_PageWrite
+ 1403              		.syntax unified
+ 1404              		.code	16
+ 1405              		.thumb_func
+ 1407              	W25QXX_PageWrite:
+ 1408              	.LVL139:
+ 1409              	.LFB365:
+ 311:Drivers/SPI_Flash/Src/flash.c **** 
+ 312:Drivers/SPI_Flash/Src/flash.c **** //页编程
+ 313:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_PageWrite(uint32_t addr,uint8_t *data,uint16_t size)
+ 314:Drivers/SPI_Flash/Src/flash.c **** {
+ 1410              		.loc 1 314 1 view -0
+ 1411              		.cfi_startproc
+ 1412              		@ args = 0, pretend = 0, frame = 0
+ 1413              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1414              		.loc 1 314 1 is_stmt 0 view .LVU287
+ 1415 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1416              	.LCFI21:
+ 1417              		.cfi_def_cfa_offset 24
+ 1418              		.cfi_offset 3, -24
+ 1419              		.cfi_offset 4, -20
+ 1420              		.cfi_offset 5, -16
+ 1421              		.cfi_offset 6, -12
+ 1422              		.cfi_offset 7, -8
+ 1423              		.cfi_offset 14, -4
+ 1424 0002 0400     		movs	r4, r0
+ 1425 0004 0F00     		movs	r7, r1
+ 1426 0006 1500     		movs	r5, r2
+ 315:Drivers/SPI_Flash/Src/flash.c ****     if(addr+size > W25QXX_END_ADDR)
+ 1427              		.loc 1 315 5 is_stmt 1 view .LVU288
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 32
+
+
+ 1428              		.loc 1 315 12 is_stmt 0 view .LVU289
+ 1429 0008 1218     		adds	r2, r2, r0
+ 1430              	.LVL140:
+ 1431              		.loc 1 315 7 view .LVU290
+ 1432 000a 8023     		movs	r3, #128
+ 1433 000c 1B04     		lsls	r3, r3, #16
+ 1434 000e 9A42     		cmp	r2, r3
+ 1435 0010 3DD2     		bcs	.L87
+ 1436              	.LVL141:
+ 1437              	.L89:
+ 316:Drivers/SPI_Flash/Src/flash.c ****         return ;
+ 317:Drivers/SPI_Flash/Src/flash.c ****     uint8_t *pData = data;
+ 318:Drivers/SPI_Flash/Src/flash.c ****     while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+ 1438              		.loc 1 318 11 is_stmt 1 discriminator 1 view .LVU291
+ 1439 0012 FFF7FEFF 		bl	W25QXX_ReadState
+ 1440              	.LVL142:
+ 1441 0016 C007     		lsls	r0, r0, #31
+ 1442 0018 FBD4     		bmi	.L89
+ 319:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_WriteENABLE();//写使能
+ 1443              		.loc 1 319 5 view .LVU292
+ 1444 001a FFF7FEFF 		bl	W25QXX_WriteENABLE
+ 1445              	.LVL143:
+ 320:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_L();
+ 1446              		.loc 1 320 5 view .LVU293
+ 1447 001e A020     		movs	r0, #160
+ 1448 0020 0022     		movs	r2, #0
+ 1449 0022 2021     		movs	r1, #32
+ 1450 0024 C005     		lsls	r0, r0, #23
+ 1451 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1452              	.LVL144:
+ 321:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(0x02);//页写指令
+ 1453              		.loc 1 321 5 view .LVU294
+ 1454 002a 0220     		movs	r0, #2
+ 1455 002c FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 1456              	.LVL145:
+ 322:Drivers/SPI_Flash/Src/flash.c **** 
+ 323:Drivers/SPI_Flash/Src/flash.c ****     // 使用双字节对齐发送地址
+ 324:Drivers/SPI_Flash/Src/flash.c ****     uint16_t addr_high = (addr & 0xFF0000) >> 16;        // 高8位地址
+ 1457              		.loc 1 324 5 view .LVU295
+ 1458              		.loc 1 324 44 is_stmt 0 view .LVU296
+ 1459 0030 230C     		lsrs	r3, r4, #16
+ 1460              	.LVL146:
+ 325:Drivers/SPI_Flash/Src/flash.c ****     uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);    // 中8位和低8位组
+ 1461              		.loc 1 325 5 is_stmt 1 view .LVU297
+ 1462              		.loc 1 325 14 is_stmt 0 view .LVU298
+ 1463 0032 A0B2     		uxth	r0, r4
+ 1464              	.LVL147:
+ 326:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));    // 发送高8位和中8位
+ 1465              		.loc 1 326 5 is_stmt 1 view .LVU299
+ 1466              		.loc 1 326 47 is_stmt 0 view .LVU300
+ 1467 0034 000A     		lsrs	r0, r0, #8
+ 1468              	.LVL148:
+ 1469              		.loc 1 326 5 view .LVU301
+ 1470 0036 1B02     		lsls	r3, r3, #8
+ 1471              	.LVL149:
+ 1472              		.loc 1 326 5 view .LVU302
+ 1473 0038 1843     		orrs	r0, r3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 33
+
+
+ 1474 003a 80B2     		uxth	r0, r0
+ 1475 003c FFF7FEFF 		bl	W25QXX_ReadWriteHalfWord
+ 1476              	.LVL150:
+ 327:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_ReadWriteByte(addr & 0xFF);    // 发送低8位
+ 1477              		.loc 1 327 5 is_stmt 1 view .LVU303
+ 1478 0040 E0B2     		uxtb	r0, r4
+ 1479 0042 FFF7FEFF 		bl	W25QXX_ReadWriteByte
+ 1480              	.LVL151:
+ 328:Drivers/SPI_Flash/Src/flash.c **** 
+ 329:Drivers/SPI_Flash/Src/flash.c ****     // 批量写入数据：使用 DMA 发送（可以用 HAL_SPI_Transmit_DMA）
+ 330:Drivers/SPI_Flash/Src/flash.c ****     // 为简化兼容性，分小块发送（page 内通常 size <= 256）
+ 331:Drivers/SPI_Flash/Src/flash.c ****     uint16_t remaining = size;
+ 1481              		.loc 1 331 5 view .LVU304
+ 332:Drivers/SPI_Flash/Src/flash.c ****     uint16_t offset = 0;
+ 1482              		.loc 1 332 5 view .LVU305
+ 333:Drivers/SPI_Flash/Src/flash.c ****     const uint16_t TX_CHUNK = 512; // chunk size upper bound (通常不需要这么大)
+ 1483              		.loc 1 333 5 view .LVU306
+ 334:Drivers/SPI_Flash/Src/flash.c ****     while (remaining) {
+ 1484              		.loc 1 334 5 view .LVU307
+ 332:Drivers/SPI_Flash/Src/flash.c ****     uint16_t offset = 0;
+ 1485              		.loc 1 332 14 is_stmt 0 view .LVU308
+ 1486 0046 0026     		movs	r6, #0
+ 1487              		.loc 1 334 11 view .LVU309
+ 1488 0048 0BE0     		b	.L90
+ 1489              	.LVL152:
+ 1490              	.L91:
+ 1491              	.LBB47:
+ 335:Drivers/SPI_Flash/Src/flash.c ****         uint16_t this_len = (remaining > TX_CHUNK) ? TX_CHUNK : remaining;
+ 1492              		.loc 1 335 18 view .LVU310
+ 1493 004a A4B2     		uxth	r4, r4
+ 1494              	.LVL153:
+ 336:Drivers/SPI_Flash/Src/flash.c ****         // 由于 HAL_SPI_Transmit_DMA 只支持一次全部 tx，这里我们循环小段发送（
+ 337:Drivers/SPI_Flash/Src/flash.c ****         if (SPI_Tx_DMA_Block(pData + offset, this_len, W25QXX_DMA_TIMEOUT_MS) != HAL_OK) {
+ 1495              		.loc 1 337 9 is_stmt 1 view .LVU311
+ 1496              		.loc 1 337 13 is_stmt 0 view .LVU312
+ 1497 004c B819     		adds	r0, r7, r6
+ 1498 004e 104A     		ldr	r2, .L97
+ 1499 0050 2100     		movs	r1, r4
+ 1500 0052 FFF7FEFF 		bl	SPI_Tx_DMA_Block
+ 1501              	.LVL154:
+ 1502              		.loc 1 337 12 discriminator 1 view .LVU313
+ 1503 0056 0028     		cmp	r0, #0
+ 1504 0058 0CD1     		bne	.L95
+ 338:Drivers/SPI_Flash/Src/flash.c ****             // 失败处理：退出并拉高 CS
+ 339:Drivers/SPI_Flash/Src/flash.c ****             W25QXX_CS_H();
+ 340:Drivers/SPI_Flash/Src/flash.c ****             return;
+ 341:Drivers/SPI_Flash/Src/flash.c ****         }
+ 342:Drivers/SPI_Flash/Src/flash.c ****         offset += this_len;
+ 1505              		.loc 1 342 9 is_stmt 1 view .LVU314
+ 1506              		.loc 1 342 16 is_stmt 0 view .LVU315
+ 1507 005a 3619     		adds	r6, r6, r4
+ 1508              	.LVL155:
+ 1509              		.loc 1 342 16 view .LVU316
+ 1510 005c B6B2     		uxth	r6, r6
+ 1511              	.LVL156:
+ 343:Drivers/SPI_Flash/Src/flash.c ****         remaining -= this_len;
+ 1512              		.loc 1 343 9 is_stmt 1 view .LVU317
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 34
+
+
+ 1513              		.loc 1 343 19 is_stmt 0 view .LVU318
+ 1514 005e 2D1B     		subs	r5, r5, r4
+ 1515              	.LVL157:
+ 1516              		.loc 1 343 19 view .LVU319
+ 1517 0060 ADB2     		uxth	r5, r5
+ 1518              	.LVL158:
+ 1519              	.L90:
+ 1520              		.loc 1 343 19 view .LVU320
+ 1521              	.LBE47:
+ 334:Drivers/SPI_Flash/Src/flash.c ****         uint16_t this_len = (remaining > TX_CHUNK) ? TX_CHUNK : remaining;
+ 1522              		.loc 1 334 12 is_stmt 1 view .LVU321
+ 1523 0062 002D     		cmp	r5, #0
+ 1524 0064 0DD0     		beq	.L96
+ 1525              	.LBB48:
+ 335:Drivers/SPI_Flash/Src/flash.c ****         // 由于 HAL_SPI_Transmit_DMA 只支持一次全部 tx，这里我们循环小段发送（
+ 1526              		.loc 1 335 9 view .LVU322
+ 335:Drivers/SPI_Flash/Src/flash.c ****         // 由于 HAL_SPI_Transmit_DMA 只支持一次全部 tx，这里我们循环小段发送（
+ 1527              		.loc 1 335 18 is_stmt 0 view .LVU323
+ 1528 0066 2C1C     		adds	r4, r5, #0
+ 1529 0068 8023     		movs	r3, #128
+ 1530 006a 9B00     		lsls	r3, r3, #2
+ 1531 006c 9D42     		cmp	r5, r3
+ 1532 006e ECD9     		bls	.L91
+ 1533 0070 1C1C     		adds	r4, r3, #0
+ 1534 0072 EAE7     		b	.L91
+ 1535              	.LVL159:
+ 1536              	.L95:
+ 339:Drivers/SPI_Flash/Src/flash.c ****             return;
+ 1537              		.loc 1 339 13 is_stmt 1 view .LVU324
+ 1538 0074 A020     		movs	r0, #160
+ 1539 0076 0122     		movs	r2, #1
+ 1540 0078 2021     		movs	r1, #32
+ 1541 007a C005     		lsls	r0, r0, #23
+ 1542 007c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1543              	.LVL160:
+ 340:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1544              		.loc 1 340 13 view .LVU325
+ 1545 0080 05E0     		b	.L87
+ 1546              	.LVL161:
+ 1547              	.L96:
+ 340:Drivers/SPI_Flash/Src/flash.c ****         }
+ 1548              		.loc 1 340 13 is_stmt 0 view .LVU326
+ 1549              	.LBE48:
+ 344:Drivers/SPI_Flash/Src/flash.c ****     }
+ 345:Drivers/SPI_Flash/Src/flash.c **** 
+ 346:Drivers/SPI_Flash/Src/flash.c ****     W25QXX_CS_H();
+ 1550              		.loc 1 346 5 is_stmt 1 view .LVU327
+ 1551 0082 A020     		movs	r0, #160
+ 1552 0084 0122     		movs	r2, #1
+ 1553 0086 2021     		movs	r1, #32
+ 1554 0088 C005     		lsls	r0, r0, #23
+ 1555 008a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1556              	.LVL162:
+ 1557              	.L87:
+ 347:Drivers/SPI_Flash/Src/flash.c **** }
+ 1558              		.loc 1 347 1 is_stmt 0 view .LVU328
+ 1559              		@ sp needed
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 35
+
+
+ 1560              	.LVL163:
+ 1561              		.loc 1 347 1 view .LVU329
+ 1562 008e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1563              	.L98:
+ 1564              		.align	2
+ 1565              	.L97:
+ 1566 0090 88130000 		.word	5000
+ 1567              		.cfi_endproc
+ 1568              	.LFE365:
+ 1570              		.section	.text.W25QXX_StepOverPageWrite,"ax",%progbits
+ 1571              		.align	1
+ 1572              		.global	W25QXX_StepOverPageWrite
+ 1573              		.syntax unified
+ 1574              		.code	16
+ 1575              		.thumb_func
+ 1577              	W25QXX_StepOverPageWrite:
+ 1578              	.LVL164:
+ 1579              	.LFB366:
+ 348:Drivers/SPI_Flash/Src/flash.c **** 
+ 349:Drivers/SPI_Flash/Src/flash.c **** /*
+ 350:Drivers/SPI_Flash/Src/flash.c ****     \brief：    可跨页写数据（不考虑擦除，认为写入的地址都为0xFF）
+ 351:Drivers/SPI_Flash/Src/flash.c ****     \param：    addr：要写入的地址
+ 352:Drivers/SPI_Flash/Src/flash.c ****                 data：写入的数据
+ 353:Drivers/SPI_Flash/Src/flash.c ****                 size：数据的数量（字节数）
+ 354:Drivers/SPI_Flash/Src/flash.c ****     \retval：    none
+ 355:Drivers/SPI_Flash/Src/flash.c **** */
+ 356:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_StepOverPageWrite(uint32_t addr,uint8_t *data,uint32_t size)
+ 357:Drivers/SPI_Flash/Src/flash.c **** {
+ 1580              		.loc 1 357 1 is_stmt 1 view -0
+ 1581              		.cfi_startproc
+ 1582              		@ args = 0, pretend = 0, frame = 0
+ 1583              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1584              		.loc 1 357 1 is_stmt 0 view .LVU331
+ 1585 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1586              	.LCFI22:
+ 1587              		.cfi_def_cfa_offset 24
+ 1588              		.cfi_offset 3, -24
+ 1589              		.cfi_offset 4, -20
+ 1590              		.cfi_offset 5, -16
+ 1591              		.cfi_offset 6, -12
+ 1592              		.cfi_offset 7, -8
+ 1593              		.cfi_offset 14, -4
+ 1594 0002 0600     		movs	r6, r0
+ 1595 0004 0F00     		movs	r7, r1
+ 1596 0006 1500     		movs	r5, r2
+ 358:Drivers/SPI_Flash/Src/flash.c ****     uint32_t addr_remain= 256 - addr%256;//当前页地址剩余
+ 1597              		.loc 1 358 5 is_stmt 1 view .LVU332
+ 1598              		.loc 1 358 37 is_stmt 0 view .LVU333
+ 1599 0008 FF23     		movs	r3, #255
+ 1600 000a 0340     		ands	r3, r0
+ 1601              		.loc 1 358 14 view .LVU334
+ 1602 000c 8024     		movs	r4, #128
+ 1603 000e 6400     		lsls	r4, r4, #1
+ 1604 0010 E41A     		subs	r4, r4, r3
+ 1605              	.LVL165:
+ 359:Drivers/SPI_Flash/Src/flash.c ****     uint8_t *pData=data;
+ 1606              		.loc 1 359 5 is_stmt 1 view .LVU335
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 36
+
+
+ 360:Drivers/SPI_Flash/Src/flash.c ****     if(size <= addr_remain)
+ 1607              		.loc 1 360 5 view .LVU336
+ 1608              		.loc 1 360 7 is_stmt 0 view .LVU337
+ 1609 0012 9442     		cmp	r4, r2
+ 1610 0014 03D3     		bcc	.L101
+ 361:Drivers/SPI_Flash/Src/flash.c ****     {
+ 362:Drivers/SPI_Flash/Src/flash.c ****         addr_remain = size;
+ 1611              		.loc 1 362 21 view .LVU338
+ 1612 0016 1400     		movs	r4, r2
+ 1613              	.LVL166:
+ 1614              		.loc 1 362 21 view .LVU339
+ 1615 0018 01E0     		b	.L101
+ 1616              	.LVL167:
+ 1617              	.L108:
+ 363:Drivers/SPI_Flash/Src/flash.c ****     }
+ 364:Drivers/SPI_Flash/Src/flash.c ****     while(1)
+ 365:Drivers/SPI_Flash/Src/flash.c ****     {
+ 366:Drivers/SPI_Flash/Src/flash.c ****         W25QXX_PageWrite(addr,pData,addr_remain);
+ 367:Drivers/SPI_Flash/Src/flash.c ****         if(addr_remain == size) break;        //数据全部写入
+ 368:Drivers/SPI_Flash/Src/flash.c ****         pData += addr_remain;    //数据地址偏移
+ 369:Drivers/SPI_Flash/Src/flash.c ****         addr += addr_remain;    //地址偏移
+ 370:Drivers/SPI_Flash/Src/flash.c ****         size -= addr_remain;    //计算剩余数据
+ 371:Drivers/SPI_Flash/Src/flash.c ****         addr_remain = 256;//写入一页数据
+ 1618              		.loc 1 371 21 view .LVU340
+ 1619 001a 8024     		movs	r4, #128
+ 1620 001c 6400     		lsls	r4, r4, #1
+ 1621              	.LVL168:
+ 1622              	.L101:
+ 364:Drivers/SPI_Flash/Src/flash.c ****     {
+ 1623              		.loc 1 364 5 is_stmt 1 view .LVU341
+ 366:Drivers/SPI_Flash/Src/flash.c ****         if(addr_remain == size) break;        //数据全部写入
+ 1624              		.loc 1 366 9 view .LVU342
+ 1625 001e A2B2     		uxth	r2, r4
+ 1626 0020 3900     		movs	r1, r7
+ 1627 0022 3000     		movs	r0, r6
+ 1628 0024 FFF7FEFF 		bl	W25QXX_PageWrite
+ 1629              	.LVL169:
+ 367:Drivers/SPI_Flash/Src/flash.c ****         pData += addr_remain;    //数据地址偏移
+ 1630              		.loc 1 367 9 view .LVU343
+ 367:Drivers/SPI_Flash/Src/flash.c ****         pData += addr_remain;    //数据地址偏移
+ 1631              		.loc 1 367 11 is_stmt 0 view .LVU344
+ 1632 0028 A542     		cmp	r5, r4
+ 1633 002a 08D0     		beq	.L99
+ 368:Drivers/SPI_Flash/Src/flash.c ****         addr += addr_remain;    //地址偏移
+ 1634              		.loc 1 368 9 is_stmt 1 view .LVU345
+ 368:Drivers/SPI_Flash/Src/flash.c ****         addr += addr_remain;    //地址偏移
+ 1635              		.loc 1 368 15 is_stmt 0 view .LVU346
+ 1636 002c 3F19     		adds	r7, r7, r4
+ 1637              	.LVL170:
+ 369:Drivers/SPI_Flash/Src/flash.c ****         size -= addr_remain;    //计算剩余数据
+ 1638              		.loc 1 369 9 is_stmt 1 view .LVU347
+ 369:Drivers/SPI_Flash/Src/flash.c ****         size -= addr_remain;    //计算剩余数据
+ 1639              		.loc 1 369 14 is_stmt 0 view .LVU348
+ 1640 002e 3619     		adds	r6, r6, r4
+ 1641              	.LVL171:
+ 370:Drivers/SPI_Flash/Src/flash.c ****         addr_remain = 256;//写入一页数据
+ 1642              		.loc 1 370 9 is_stmt 1 view .LVU349
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 37
+
+
+ 370:Drivers/SPI_Flash/Src/flash.c ****         addr_remain = 256;//写入一页数据
+ 1643              		.loc 1 370 14 is_stmt 0 view .LVU350
+ 1644 0030 2D1B     		subs	r5, r5, r4
+ 1645              	.LVL172:
+ 1646              		.loc 1 371 9 is_stmt 1 view .LVU351
+ 372:Drivers/SPI_Flash/Src/flash.c ****         if(size <= addr_remain)    //计算当前页是否够写入剩余数据
+ 1647              		.loc 1 372 9 view .LVU352
+ 1648              		.loc 1 372 11 is_stmt 0 view .LVU353
+ 1649 0032 8023     		movs	r3, #128
+ 1650 0034 5B00     		lsls	r3, r3, #1
+ 1651 0036 9D42     		cmp	r5, r3
+ 1652 0038 EFD8     		bhi	.L108
+ 373:Drivers/SPI_Flash/Src/flash.c ****         {
+ 374:Drivers/SPI_Flash/Src/flash.c ****             addr_remain = size;
+ 1653              		.loc 1 374 25 view .LVU354
+ 1654 003a 2C00     		movs	r4, r5
+ 1655 003c EFE7     		b	.L101
+ 1656              	.LVL173:
+ 1657              	.L99:
+ 375:Drivers/SPI_Flash/Src/flash.c ****         }
+ 376:Drivers/SPI_Flash/Src/flash.c ****     }
+ 377:Drivers/SPI_Flash/Src/flash.c **** }
+ 1658              		.loc 1 377 1 view .LVU355
+ 1659              		@ sp needed
+ 1660              	.LVL174:
+ 1661              	.LVL175:
+ 1662              	.LVL176:
+ 1663              	.LVL177:
+ 1664              		.loc 1 377 1 view .LVU356
+ 1665 003e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1666              		.cfi_endproc
+ 1667              	.LFE366:
+ 1669              		.section	.text.W25QXX_WriteData,"ax",%progbits
+ 1670              		.align	1
+ 1671              		.global	W25QXX_WriteData
+ 1672              		.syntax unified
+ 1673              		.code	16
+ 1674              		.thumb_func
+ 1676              	W25QXX_WriteData:
+ 1677              	.LVL178:
+ 1678              	.LFB367:
+ 378:Drivers/SPI_Flash/Src/flash.c **** 
+ 379:Drivers/SPI_Flash/Src/flash.c **** /*
+ 380:Drivers/SPI_Flash/Src/flash.c ****     \brief：    可跨页写数据（考虑擦除和原有数据）
+ 381:Drivers/SPI_Flash/Src/flash.c ****     \param：    addr：要写入的地址
+ 382:Drivers/SPI_Flash/Src/flash.c ****                 data：写入的数据
+ 383:Drivers/SPI_Flash/Src/flash.c ****                 size：数据的数量（字节数）
+ 384:Drivers/SPI_Flash/Src/flash.c ****     \retval：    none
+ 385:Drivers/SPI_Flash/Src/flash.c **** */
+ 386:Drivers/SPI_Flash/Src/flash.c **** void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
+ 387:Drivers/SPI_Flash/Src/flash.c **** {
+ 1679              		.loc 1 387 1 is_stmt 1 view -0
+ 1680              		.cfi_startproc
+ 1681              		@ args = 0, pretend = 0, frame = 16
+ 1682              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1683              		.loc 1 387 1 is_stmt 0 view .LVU358
+ 1684 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 38
+
+
+ 1685              	.LCFI23:
+ 1686              		.cfi_def_cfa_offset 20
+ 1687              		.cfi_offset 4, -20
+ 1688              		.cfi_offset 5, -16
+ 1689              		.cfi_offset 6, -12
+ 1690              		.cfi_offset 7, -8
+ 1691              		.cfi_offset 14, -4
+ 1692 0002 DE46     		mov	lr, fp
+ 1693 0004 5746     		mov	r7, r10
+ 1694 0006 4E46     		mov	r6, r9
+ 1695 0008 4546     		mov	r5, r8
+ 1696 000a E0B5     		push	{r5, r6, r7, lr}
+ 1697              	.LCFI24:
+ 1698              		.cfi_def_cfa_offset 36
+ 1699              		.cfi_offset 8, -36
+ 1700              		.cfi_offset 9, -32
+ 1701              		.cfi_offset 10, -28
+ 1702              		.cfi_offset 11, -24
+ 1703 000c 85B0     		sub	sp, sp, #20
+ 1704              	.LCFI25:
+ 1705              		.cfi_def_cfa_offset 56
+ 1706 000e 8846     		mov	r8, r1
+ 1707 0010 9346     		mov	fp, r2
+ 388:Drivers/SPI_Flash/Src/flash.c ****     #define BUFFER_SIZE 256  // 使用256字节缓冲区
+ 389:Drivers/SPI_Flash/Src/flash.c ****     static uint8_t buffer[BUFFER_SIZE];  // 只用一个缓冲区
+ 1708              		.loc 1 389 5 is_stmt 1 view .LVU359
+ 390:Drivers/SPI_Flash/Src/flash.c **** 
+ 391:Drivers/SPI_Flash/Src/flash.c ****     uint32_t bytes_processed = 0;
+ 1709              		.loc 1 391 5 view .LVU360
+ 1710              	.LVL179:
+ 392:Drivers/SPI_Flash/Src/flash.c ****     uint32_t current_addr = addr;
+ 1711              		.loc 1 392 5 view .LVU361
+ 393:Drivers/SPI_Flash/Src/flash.c ****     uint8_t *current_data = data;
+ 1712              		.loc 1 393 5 view .LVU362
+ 394:Drivers/SPI_Flash/Src/flash.c **** 
+ 395:Drivers/SPI_Flash/Src/flash.c ****     while(bytes_processed < size) {
+ 1713              		.loc 1 395 5 view .LVU363
+ 391:Drivers/SPI_Flash/Src/flash.c ****     uint32_t current_addr = addr;
+ 1714              		.loc 1 391 14 is_stmt 0 view .LVU364
+ 1715 0012 0026     		movs	r6, #0
+ 1716 0014 0096     		str	r6, [sp]
+ 1717 0016 0600     		movs	r6, r0
+ 1718              		.loc 1 395 10 view .LVU365
+ 1719 0018 21E0     		b	.L110
+ 1720              	.LVL180:
+ 1721              	.L113:
+ 1722              	.LBB49:
+ 1723              	.LBB50:
+ 396:Drivers/SPI_Flash/Src/flash.c ****         uint32_t sector_addr = current_addr - (current_addr % W25QXX_SECTOR_SIZE);
+ 397:Drivers/SPI_Flash/Src/flash.c ****         uint32_t sector_offset = current_addr % W25QXX_SECTOR_SIZE;
+ 398:Drivers/SPI_Flash/Src/flash.c ****         uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+ 399:Drivers/SPI_Flash/Src/flash.c ****         uint32_t chunk_size = (size - bytes_processed < remaining_in_sector) ?
+ 400:Drivers/SPI_Flash/Src/flash.c ****                              (size - bytes_processed) : remaining_in_sector;
+ 401:Drivers/SPI_Flash/Src/flash.c **** 
+ 402:Drivers/SPI_Flash/Src/flash.c ****         // 检查是否需要擦除（逐字节检查）
+ 403:Drivers/SPI_Flash/Src/flash.c ****         uint8_t need_erase = 0;
+ 404:Drivers/SPI_Flash/Src/flash.c ****         for(uint32_t i = 0; i < chunk_size; i++) {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 39
+
+
+ 1724              		.loc 1 404 46 is_stmt 1 discriminator 2 view .LVU366
+ 1725 001a 0134     		adds	r4, r4, #1
+ 1726              	.LVL181:
+ 1727              	.L112:
+ 1728              		.loc 1 404 31 discriminator 1 view .LVU367
+ 1729 001c AC42     		cmp	r4, r5
+ 1730 001e 0FD2     		bcs	.L131
+ 1731              	.LBB51:
+ 405:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1732              		.loc 1 405 13 view .LVU368
+ 406:Drivers/SPI_Flash/Src/flash.c ****             W25QXX_ReadData(current_addr + i, &current_byte, 1);
+ 1733              		.loc 1 406 13 view .LVU369
+ 1734 0020 02AB     		add	r3, sp, #8
+ 1735 0022 DF1D     		adds	r7, r3, #7
+ 1736 0024 3019     		adds	r0, r6, r4
+ 1737 0026 0122     		movs	r2, #1
+ 1738 0028 3900     		movs	r1, r7
+ 1739 002a FFF7FEFF 		bl	W25QXX_ReadData
+ 1740              	.LVL182:
+ 407:Drivers/SPI_Flash/Src/flash.c ****             if(current_byte != 0xFF && current_data[i] != current_byte) {
+ 1741              		.loc 1 407 13 view .LVU370
+ 1742              		.loc 1 407 29 is_stmt 0 view .LVU371
+ 1743 002e 3B78     		ldrb	r3, [r7]
+ 1744              		.loc 1 407 15 view .LVU372
+ 1745 0030 FF2B     		cmp	r3, #255
+ 1746 0032 F2D0     		beq	.L113
+ 1747              		.loc 1 407 52 discriminator 1 view .LVU373
+ 1748 0034 4246     		mov	r2, r8
+ 1749 0036 125D     		ldrb	r2, [r2, r4]
+ 1750              		.loc 1 407 37 discriminator 1 view .LVU374
+ 1751 0038 9342     		cmp	r3, r2
+ 1752 003a EED0     		beq	.L113
+ 408:Drivers/SPI_Flash/Src/flash.c ****                 need_erase = 1;
+ 1753              		.loc 1 408 17 is_stmt 1 view .LVU375
+ 1754              	.LVL183:
+ 409:Drivers/SPI_Flash/Src/flash.c ****                 break;
+ 1755              		.loc 1 409 17 view .LVU376
+ 408:Drivers/SPI_Flash/Src/flash.c ****                 need_erase = 1;
+ 1756              		.loc 1 408 28 is_stmt 0 view .LVU377
+ 1757 003c 0123     		movs	r3, #1
+ 1758 003e 00E0     		b	.L114
+ 1759              	.LVL184:
+ 1760              	.L131:
+ 408:Drivers/SPI_Flash/Src/flash.c ****                 need_erase = 1;
+ 1761              		.loc 1 408 28 view .LVU378
+ 1762              	.LBE51:
+ 1763              	.LBE50:
+ 403:Drivers/SPI_Flash/Src/flash.c ****         for(uint32_t i = 0; i < chunk_size; i++) {
+ 1764              		.loc 1 403 17 view .LVU379
+ 1765 0040 0023     		movs	r3, #0
+ 1766              	.LVL185:
+ 1767              	.L114:
+ 410:Drivers/SPI_Flash/Src/flash.c ****             }
+ 411:Drivers/SPI_Flash/Src/flash.c ****         }
+ 412:Drivers/SPI_Flash/Src/flash.c **** 
+ 413:Drivers/SPI_Flash/Src/flash.c ****         if(need_erase) {
+ 1768              		.loc 1 413 9 is_stmt 1 view .LVU380
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 40
+
+
+ 1769              		.loc 1 413 11 is_stmt 0 view .LVU381
+ 1770 0042 002B     		cmp	r3, #0
+ 1771 0044 64D1     		bne	.L132
+ 414:Drivers/SPI_Flash/Src/flash.c ****             // 需要擦除整个扇区
+ 415:Drivers/SPI_Flash/Src/flash.c ****             // 分块读取-修改-写入整个扇区
+ 416:Drivers/SPI_Flash/Src/flash.c ****             for(uint32_t sector_pos = 0; sector_pos < W25QXX_SECTOR_SIZE; sector_pos += BUFFER_SIZE
+ 417:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 418:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 419:Drivers/SPI_Flash/Src/flash.c **** 
+ 420:Drivers/SPI_Flash/Src/flash.c ****                 // 读取当前块（使用 DMA 读取）
+ 421:Drivers/SPI_Flash/Src/flash.c ****                 W25QXX_ReadData(sector_addr + sector_pos, buffer, read_size);
+ 422:Drivers/SPI_Flash/Src/flash.c **** 
+ 423:Drivers/SPI_Flash/Src/flash.c ****                 // 如果是包含要写入数据的块，进行修改
+ 424:Drivers/SPI_Flash/Src/flash.c ****                 if(sector_pos <= sector_offset && sector_pos + read_size > sector_offset) {
+ 425:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_po
+ 426:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ?
+ 427:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 428:Drivers/SPI_Flash/Src/flash.c ****                     for(uint32_t j = data_start; j < data_end; j++) {
+ 429:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 430:Drivers/SPI_Flash/Src/flash.c ****                     }
+ 431:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 432:Drivers/SPI_Flash/Src/flash.c **** 
+ 433:Drivers/SPI_Flash/Src/flash.c ****                 // 如果是擦除后的第一次写入，直接写入；否则需要先擦除
+ 434:Drivers/SPI_Flash/Src/flash.c ****                 if(sector_pos == 0) {
+ 435:Drivers/SPI_Flash/Src/flash.c ****                     W25QXX_SectorErase(sector_addr);
+ 436:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 437:Drivers/SPI_Flash/Src/flash.c **** 
+ 438:Drivers/SPI_Flash/Src/flash.c ****                 W25QXX_StepOverPageWrite(sector_addr + sector_pos, buffer, read_size);
+ 439:Drivers/SPI_Flash/Src/flash.c ****             }
+ 440:Drivers/SPI_Flash/Src/flash.c ****         } else {
+ 441:Drivers/SPI_Flash/Src/flash.c ****             // 不需要擦除，直接写入
+ 442:Drivers/SPI_Flash/Src/flash.c ****             W25QXX_StepOverPageWrite(current_addr, current_data, chunk_size);
+ 1772              		.loc 1 442 13 is_stmt 1 view .LVU382
+ 1773 0046 2A00     		movs	r2, r5
+ 1774 0048 4146     		mov	r1, r8
+ 1775 004a 3000     		movs	r0, r6
+ 1776 004c FFF7FEFF 		bl	W25QXX_StepOverPageWrite
+ 1777              	.LVL186:
+ 1778              	.L126:
+ 443:Drivers/SPI_Flash/Src/flash.c ****         }
+ 444:Drivers/SPI_Flash/Src/flash.c **** 
+ 445:Drivers/SPI_Flash/Src/flash.c ****         current_addr += chunk_size;
+ 1779              		.loc 1 445 9 view .LVU383
+ 1780              		.loc 1 445 22 is_stmt 0 view .LVU384
+ 1781 0050 7619     		adds	r6, r6, r5
+ 1782              	.LVL187:
+ 446:Drivers/SPI_Flash/Src/flash.c ****         current_data += chunk_size;
+ 1783              		.loc 1 446 9 is_stmt 1 view .LVU385
+ 1784              		.loc 1 446 22 is_stmt 0 view .LVU386
+ 1785 0052 A844     		add	r8, r8, r5
+ 1786              	.LVL188:
+ 447:Drivers/SPI_Flash/Src/flash.c ****         bytes_processed += chunk_size;
+ 1787              		.loc 1 447 9 is_stmt 1 view .LVU387
+ 1788              		.loc 1 447 25 is_stmt 0 view .LVU388
+ 1789 0054 009B     		ldr	r3, [sp]
+ 1790 0056 9C46     		mov	ip, r3
+ 1791 0058 AC44     		add	ip, ip, r5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 41
+
+
+ 1792 005a 6346     		mov	r3, ip
+ 1793 005c 0093     		str	r3, [sp]
+ 1794              	.LVL189:
+ 1795              	.L110:
+ 1796              		.loc 1 447 25 view .LVU389
+ 1797              	.LBE49:
+ 395:Drivers/SPI_Flash/Src/flash.c ****         uint32_t sector_addr = current_addr - (current_addr % W25QXX_SECTOR_SIZE);
+ 1798              		.loc 1 395 27 is_stmt 1 view .LVU390
+ 1799 005e 009B     		ldr	r3, [sp]
+ 1800 0060 5B45     		cmp	r3, fp
+ 1801 0062 5ED2     		bcs	.L133
+ 1802              	.LBB60:
+ 396:Drivers/SPI_Flash/Src/flash.c ****         uint32_t sector_offset = current_addr % W25QXX_SECTOR_SIZE;
+ 1803              		.loc 1 396 9 view .LVU391
+ 396:Drivers/SPI_Flash/Src/flash.c ****         uint32_t sector_offset = current_addr % W25QXX_SECTOR_SIZE;
+ 1804              		.loc 1 396 18 is_stmt 0 view .LVU392
+ 1805 0064 330B     		lsrs	r3, r6, #12
+ 1806 0066 1B03     		lsls	r3, r3, #12
+ 1807 0068 9A46     		mov	r10, r3
+ 1808              	.LVL190:
+ 397:Drivers/SPI_Flash/Src/flash.c ****         uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+ 1809              		.loc 1 397 9 is_stmt 1 view .LVU393
+ 397:Drivers/SPI_Flash/Src/flash.c ****         uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+ 1810              		.loc 1 397 18 is_stmt 0 view .LVU394
+ 1811 006a 3305     		lsls	r3, r6, #20
+ 1812              	.LVL191:
+ 397:Drivers/SPI_Flash/Src/flash.c ****         uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+ 1813              		.loc 1 397 18 view .LVU395
+ 1814 006c 1B0D     		lsrs	r3, r3, #20
+ 1815 006e 9946     		mov	r9, r3
+ 1816              	.LVL192:
+ 398:Drivers/SPI_Flash/Src/flash.c ****         uint32_t chunk_size = (size - bytes_processed < remaining_in_sector) ?
+ 1817              		.loc 1 398 9 is_stmt 1 view .LVU396
+ 398:Drivers/SPI_Flash/Src/flash.c ****         uint32_t chunk_size = (size - bytes_processed < remaining_in_sector) ?
+ 1818              		.loc 1 398 18 is_stmt 0 view .LVU397
+ 1819 0070 8023     		movs	r3, #128
+ 1820              	.LVL193:
+ 398:Drivers/SPI_Flash/Src/flash.c ****         uint32_t chunk_size = (size - bytes_processed < remaining_in_sector) ?
+ 1821              		.loc 1 398 18 view .LVU398
+ 1822 0072 5B01     		lsls	r3, r3, #5
+ 1823 0074 4A46     		mov	r2, r9
+ 1824 0076 9B1A     		subs	r3, r3, r2
+ 1825              	.LVL194:
+ 399:Drivers/SPI_Flash/Src/flash.c ****                              (size - bytes_processed) : remaining_in_sector;
+ 1826              		.loc 1 399 9 is_stmt 1 view .LVU399
+ 399:Drivers/SPI_Flash/Src/flash.c ****                              (size - bytes_processed) : remaining_in_sector;
+ 1827              		.loc 1 399 37 is_stmt 0 view .LVU400
+ 1828 0078 5A46     		mov	r2, fp
+ 1829 007a 0099     		ldr	r1, [sp]
+ 1830 007c 551A     		subs	r5, r2, r1
+ 399:Drivers/SPI_Flash/Src/flash.c ****                              (size - bytes_processed) : remaining_in_sector;
+ 1831              		.loc 1 399 18 view .LVU401
+ 1832 007e 9D42     		cmp	r5, r3
+ 1833 0080 00D9     		bls	.L111
+ 1834              	.LVL195:
+ 399:Drivers/SPI_Flash/Src/flash.c ****                              (size - bytes_processed) : remaining_in_sector;
+ 1835              		.loc 1 399 18 view .LVU402
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 42
+
+
+ 1836 0082 1D00     		movs	r5, r3
+ 1837              	.L111:
+ 1838              	.LVL196:
+ 403:Drivers/SPI_Flash/Src/flash.c ****         for(uint32_t i = 0; i < chunk_size; i++) {
+ 1839              		.loc 1 403 9 is_stmt 1 view .LVU403
+ 404:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1840              		.loc 1 404 9 view .LVU404
+ 1841              	.LBB52:
+ 404:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1842              		.loc 1 404 13 view .LVU405
+ 404:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1843              		.loc 1 404 22 is_stmt 0 view .LVU406
+ 1844 0084 0024     		movs	r4, #0
+ 404:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1845              		.loc 1 404 9 view .LVU407
+ 1846 0086 C9E7     		b	.L112
+ 1847              	.LVL197:
+ 1848              	.L129:
+ 404:Drivers/SPI_Flash/Src/flash.c ****             uint8_t current_byte;
+ 1849              		.loc 1 404 9 view .LVU408
+ 1850              	.LBE52:
+ 1851              	.LBB53:
+ 1852              	.LBB54:
+ 1853              	.LBB55:
+ 425:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ?
+ 1854              		.loc 1 425 103 discriminator 2 view .LVU409
+ 1855 0088 0023     		movs	r3, #0
+ 1856 008a 9C46     		mov	ip, r3
+ 1857 008c 2FE0     		b	.L121
+ 1858              	.LVL198:
+ 1859              	.L124:
+ 1860              	.LBB56:
+ 429:Drivers/SPI_Flash/Src/flash.c ****                     }
+ 1861              		.loc 1 429 25 is_stmt 1 view .LVU410
+ 429:Drivers/SPI_Flash/Src/flash.c ****                     }
+ 1862              		.loc 1 429 52 is_stmt 0 view .LVU411
+ 1863 008e 1A1B     		subs	r2, r3, r4
+ 429:Drivers/SPI_Flash/Src/flash.c ****                     }
+ 1864              		.loc 1 429 49 view .LVU412
+ 1865 0090 A95C     		ldrb	r1, [r5, r2]
+ 429:Drivers/SPI_Flash/Src/flash.c ****                     }
+ 1866              		.loc 1 429 35 view .LVU413
+ 1867 0092 274A     		ldr	r2, .L136
+ 1868 0094 D154     		strb	r1, [r2, r3]
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1869              		.loc 1 428 65 is_stmt 1 discriminator 3 view .LVU414
+ 1870 0096 0133     		adds	r3, r3, #1
+ 1871              	.LVL199:
+ 1872              	.L123:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1873              		.loc 1 428 52 discriminator 1 view .LVU415
+ 1874 0098 8342     		cmp	r3, r0
+ 1875 009a F8D3     		bcc	.L124
+ 1876 009c 6446     		mov	r4, ip
+ 1877              	.LVL200:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1878              		.loc 1 428 52 is_stmt 0 discriminator 1 view .LVU416
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 43
+
+
+ 1879 009e 2B00     		movs	r3, r5
+ 1880              	.LVL201:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1881              		.loc 1 428 52 discriminator 1 view .LVU417
+ 1882 00a0 4546     		mov	r5, r8
+ 1883              	.LVL202:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1884              		.loc 1 428 52 discriminator 1 view .LVU418
+ 1885 00a2 9846     		mov	r8, r3
+ 1886              	.LVL203:
+ 1887              	.L120:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1888              		.loc 1 428 52 discriminator 1 view .LVU419
+ 1889              	.LBE56:
+ 1890              	.LBE55:
+ 434:Drivers/SPI_Flash/Src/flash.c ****                     W25QXX_SectorErase(sector_addr);
+ 1891              		.loc 1 434 17 is_stmt 1 view .LVU420
+ 434:Drivers/SPI_Flash/Src/flash.c ****                     W25QXX_SectorErase(sector_addr);
+ 1892              		.loc 1 434 19 is_stmt 0 view .LVU421
+ 1893 00a4 002C     		cmp	r4, #0
+ 1894 00a6 2FD0     		beq	.L134
+ 1895              	.L119:
+ 438:Drivers/SPI_Flash/Src/flash.c ****             }
+ 1896              		.loc 1 438 17 is_stmt 1 view .LVU422
+ 1897 00a8 2149     		ldr	r1, .L136
+ 1898 00aa 3200     		movs	r2, r6
+ 1899 00ac 3800     		movs	r0, r7
+ 1900 00ae FFF7FEFF 		bl	W25QXX_StepOverPageWrite
+ 1901              	.LVL204:
+ 1902              	.LBE54:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 1903              		.loc 1 416 86 discriminator 2 view .LVU423
+ 1904 00b2 0134     		adds	r4, r4, #1
+ 1905              	.LVL205:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 1906              		.loc 1 416 86 is_stmt 0 discriminator 2 view .LVU424
+ 1907 00b4 FF34     		adds	r4, r4, #255
+ 1908              	.LVL206:
+ 1909              	.L116:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 1910              		.loc 1 416 53 is_stmt 1 discriminator 1 view .LVU425
+ 1911 00b6 8023     		movs	r3, #128
+ 1912              	.LVL207:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 1913              		.loc 1 416 53 is_stmt 0 discriminator 1 view .LVU426
+ 1914 00b8 5B01     		lsls	r3, r3, #5
+ 1915              	.LVL208:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 1916              		.loc 1 416 53 discriminator 1 view .LVU427
+ 1917 00ba 9C42     		cmp	r4, r3
+ 1918 00bc 2ED2     		bcs	.L135
+ 1919              	.LBB59:
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1920              		.loc 1 417 17 is_stmt 1 view .LVU428
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1921              		.loc 1 417 58 is_stmt 0 view .LVU429
+ 1922 00be 8026     		movs	r6, #128
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 44
+
+
+ 1923              	.LVL209:
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1924              		.loc 1 417 58 view .LVU430
+ 1925 00c0 7601     		lsls	r6, r6, #5
+ 1926              	.LVL210:
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1927              		.loc 1 417 58 view .LVU431
+ 1928 00c2 361B     		subs	r6, r6, r4
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1929              		.loc 1 417 26 view .LVU432
+ 1930 00c4 8023     		movs	r3, #128
+ 1931              	.LVL211:
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1932              		.loc 1 417 26 view .LVU433
+ 1933 00c6 5B00     		lsls	r3, r3, #1
+ 1934              	.LVL212:
+ 417:Drivers/SPI_Flash/Src/flash.c ****                                    BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+ 1935              		.loc 1 417 26 view .LVU434
+ 1936 00c8 9E42     		cmp	r6, r3
+ 1937 00ca 00D9     		bls	.L118
+ 1938 00cc 1E00     		movs	r6, r3
+ 1939              	.L118:
+ 1940              	.LVL213:
+ 421:Drivers/SPI_Flash/Src/flash.c **** 
+ 1941              		.loc 1 421 17 is_stmt 1 view .LVU435
+ 1942 00ce 5346     		mov	r3, r10
+ 1943 00d0 E718     		adds	r7, r4, r3
+ 1944 00d2 B2B2     		uxth	r2, r6
+ 1945 00d4 1649     		ldr	r1, .L136
+ 1946 00d6 3800     		movs	r0, r7
+ 1947 00d8 FFF7FEFF 		bl	W25QXX_ReadData
+ 1948              	.LVL214:
+ 424:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_po
+ 1949              		.loc 1 424 17 view .LVU436
+ 424:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_po
+ 1950              		.loc 1 424 19 is_stmt 0 view .LVU437
+ 1951 00dc AC42     		cmp	r4, r5
+ 1952 00de E3D8     		bhi	.L119
+ 424:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_po
+ 1953              		.loc 1 424 62 discriminator 1 view .LVU438
+ 1954 00e0 A319     		adds	r3, r4, r6
+ 424:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_po
+ 1955              		.loc 1 424 48 discriminator 1 view .LVU439
+ 1956 00e2 AB42     		cmp	r3, r5
+ 1957 00e4 DED9     		bls	.L120
+ 1958              	.LBB58:
+ 425:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ?
+ 1959              		.loc 1 425 21 is_stmt 1 view .LVU440
+ 425:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ?
+ 1960              		.loc 1 425 103 is_stmt 0 view .LVU441
+ 1961 00e6 AC42     		cmp	r4, r5
+ 1962 00e8 CED2     		bcs	.L129
+ 425:Drivers/SPI_Flash/Src/flash.c ****                     uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ?
+ 1963              		.loc 1 425 103 discriminator 1 view .LVU442
+ 1964 00ea 2B1B     		subs	r3, r5, r4
+ 1965 00ec 9C46     		mov	ip, r3
+ 1966              	.L121:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 45
+
+
+ 1967              	.LVL215:
+ 426:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 1968              		.loc 1 426 21 is_stmt 1 view .LVU443
+ 426:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 1969              		.loc 1 426 56 is_stmt 0 view .LVU444
+ 1970 00ee 4B46     		mov	r3, r9
+ 1971 00f0 E818     		adds	r0, r5, r3
+ 426:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 1972              		.loc 1 426 69 view .LVU445
+ 1973 00f2 001B     		subs	r0, r0, r4
+ 426:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 1974              		.loc 1 426 30 view .LVU446
+ 1975 00f4 B042     		cmp	r0, r6
+ 1976 00f6 00D9     		bls	.L122
+ 1977              	.LVL216:
+ 426:Drivers/SPI_Flash/Src/flash.c ****                                       (sector_offset + chunk_size - sector_pos) : read_size;
+ 1978              		.loc 1 426 30 view .LVU447
+ 1979 00f8 3000     		movs	r0, r6
+ 1980              	.L122:
+ 1981              	.LVL217:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1982              		.loc 1 428 21 is_stmt 1 view .LVU448
+ 1983              	.LBB57:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1984              		.loc 1 428 25 view .LVU449
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1985              		.loc 1 428 34 is_stmt 0 view .LVU450
+ 1986 00fa 6346     		mov	r3, ip
+ 1987              	.LVL218:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1988              		.loc 1 428 34 view .LVU451
+ 1989 00fc A446     		mov	ip, r4
+ 1990              	.LVL219:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1991              		.loc 1 428 34 view .LVU452
+ 1992 00fe 4146     		mov	r1, r8
+ 1993 0100 A846     		mov	r8, r5
+ 1994              	.LVL220:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1995              		.loc 1 428 34 view .LVU453
+ 1996 0102 0D00     		movs	r5, r1
+ 1997              	.LVL221:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 1998              		.loc 1 428 34 view .LVU454
+ 1999 0104 1C00     		movs	r4, r3
+ 2000              	.LVL222:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 2001              		.loc 1 428 21 view .LVU455
+ 2002 0106 C7E7     		b	.L123
+ 2003              	.LVL223:
+ 2004              	.L134:
+ 428:Drivers/SPI_Flash/Src/flash.c ****                         buffer[j] = current_data[j - data_start];
+ 2005              		.loc 1 428 21 view .LVU456
+ 2006              	.LBE57:
+ 2007              	.LBE58:
+ 435:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 2008              		.loc 1 435 21 is_stmt 1 view .LVU457
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 46
+
+
+ 2009 0108 5046     		mov	r0, r10
+ 2010 010a FFF7FEFF 		bl	W25QXX_SectorErase
+ 2011              	.LVL224:
+ 2012 010e CBE7     		b	.L119
+ 2013              	.LVL225:
+ 2014              	.L132:
+ 435:Drivers/SPI_Flash/Src/flash.c ****                 }
+ 2015              		.loc 1 435 21 is_stmt 0 view .LVU458
+ 2016              	.LBE59:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2017              		.loc 1 416 26 view .LVU459
+ 2018 0110 0024     		movs	r4, #0
+ 2019              	.LVL226:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2020              		.loc 1 416 26 view .LVU460
+ 2021 0112 2B00     		movs	r3, r5
+ 2022              	.LVL227:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2023              		.loc 1 416 26 view .LVU461
+ 2024 0114 4D46     		mov	r5, r9
+ 2025              	.LVL228:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2026              		.loc 1 416 26 view .LVU462
+ 2027 0116 0196     		str	r6, [sp, #4]
+ 2028 0118 9946     		mov	r9, r3
+ 2029              	.LVL229:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2030              		.loc 1 416 26 view .LVU463
+ 2031 011a CCE7     		b	.L116
+ 2032              	.LVL230:
+ 2033              	.L135:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2034              		.loc 1 416 26 view .LVU464
+ 2035 011c 4D46     		mov	r5, r9
+ 2036              	.LVL231:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2037              		.loc 1 416 26 view .LVU465
+ 2038 011e 019E     		ldr	r6, [sp, #4]
+ 2039 0120 96E7     		b	.L126
+ 2040              	.LVL232:
+ 2041              	.L133:
+ 416:Drivers/SPI_Flash/Src/flash.c ****                 uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ?
+ 2042              		.loc 1 416 26 view .LVU466
+ 2043              	.LBE53:
+ 2044              	.LBE60:
+ 448:Drivers/SPI_Flash/Src/flash.c ****     }
+ 449:Drivers/SPI_Flash/Src/flash.c **** }
+ 2045              		.loc 1 449 1 view .LVU467
+ 2046 0122 05B0     		add	sp, sp, #20
+ 2047              		@ sp needed
+ 2048              	.LVL233:
+ 2049              	.LVL234:
+ 2050              	.LVL235:
+ 2051              		.loc 1 449 1 view .LVU468
+ 2052 0124 F0BC     		pop	{r4, r5, r6, r7}
+ 2053 0126 BB46     		mov	fp, r7
+ 2054 0128 B246     		mov	r10, r6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 47
+
+
+ 2055 012a A946     		mov	r9, r5
+ 2056 012c A046     		mov	r8, r4
+ 2057 012e F0BD     		pop	{r4, r5, r6, r7, pc}
+ 2058              	.L137:
+ 2059              		.align	2
+ 2060              	.L136:
+ 2061 0130 00000000 		.word	buffer.0
+ 2062              		.cfi_endproc
+ 2063              	.LFE367:
+ 2065              		.section	.bss.buffer.0,"aw",%nobits
+ 2066              		.align	2
+ 2069              	buffer.0:
+ 2070 0000 00000000 		.space	256
+ 2070      00000000 
+ 2070      00000000 
+ 2070      00000000 
+ 2070      00000000 
+ 2071              		.section	.bss.spi_dma_done_flag,"aw",%nobits
+ 2074              	spi_dma_done_flag:
+ 2075 0000 00       		.space	1
+ 2076              		.text
+ 2077              	.Letext0:
+ 2078              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 2079              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 2080              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 2081              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 2082              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
+ 2083              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
+ 2084              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h"
+ 2085              		.file 9 "Drivers/SPI_Flash/Inc/flash.h"
+ 2086              		.file 10 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 48
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 flash.c
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:19     .text.SPI_TxRx_DMA_Block:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:24     .text.SPI_TxRx_DMA_Block:00000000 SPI_TxRx_DMA_Block
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:115    .text.SPI_TxRx_DMA_Block:0000004c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:2074   .bss.spi_dma_done_flag:00000000 spi_dma_done_flag
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:121    .text.SPI_Tx_DMA_Block:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:126    .text.SPI_Tx_DMA_Block:00000000 SPI_Tx_DMA_Block
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:208    .text.SPI_Tx_DMA_Block:00000040 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:214    .text.HAL_SPI_TxCpltCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:220    .text.HAL_SPI_TxCpltCallback:00000000 HAL_SPI_TxCpltCallback
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:248    .text.HAL_SPI_TxCpltCallback:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:254    .text.HAL_SPI_RxCpltCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:260    .text.HAL_SPI_RxCpltCallback:00000000 HAL_SPI_RxCpltCallback
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:288    .text.HAL_SPI_RxCpltCallback:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:294    .text.HAL_SPI_TxRxCpltCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:300    .text.HAL_SPI_TxRxCpltCallback:00000000 HAL_SPI_TxRxCpltCallback
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:328    .text.HAL_SPI_TxRxCpltCallback:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:334    .text.HAL_SPI_ErrorCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:340    .text.HAL_SPI_ErrorCallback:00000000 HAL_SPI_ErrorCallback
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:368    .text.HAL_SPI_ErrorCallback:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:374    .text.W25QXX_InitConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:380    .text.W25QXX_InitConfig:00000000 W25QXX_InitConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:405    .text.W25QXX_ReadWriteByte:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:411    .text.W25QXX_ReadWriteByte:00000000 W25QXX_ReadWriteByte
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:467    .text.W25QXX_ReadWriteByte:0000002c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:472    .text.W25QXX_ReadWriteHalfWord:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:478    .text.W25QXX_ReadWriteHalfWord:00000000 W25QXX_ReadWriteHalfWord
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:546    .text.W25QXX_ReadWriteHalfWord:00000034 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:552    .text.W25QXX_GetID:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:558    .text.W25QXX_GetID:00000000 W25QXX_GetID
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:630    .text.W25QXX_ReadState:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:636    .text.W25QXX_ReadState:00000000 W25QXX_ReadState
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:687    .text.W25QXX_WriteENABLE:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:693    .text.W25QXX_WriteENABLE:00000000 W25QXX_WriteENABLE
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:729    .text.W25QXX_SectorErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:735    .text.W25QXX_SectorErase:00000000 W25QXX_SectorErase
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:865    .text.W25QXX_SectorErase:00000074 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:870    .text.W25QXX_BlockErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:876    .text.W25QXX_BlockErase:00000000 W25QXX_BlockErase
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1006   .text.W25QXX_BlockErase:00000074 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1011   .text.W25QXX_CustomErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1017   .text.W25QXX_CustomErase:00000000 W25QXX_CustomErase
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1074   .text.W25QXX_CustomErase:00000020 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1079   .text.W25QXX_ChipErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1085   .text.W25QXX_ChipErase:00000000 W25QXX_ChipErase
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1155   .text.W25QXX_ChipErase:00000048 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1160   .text.W25QXX_ReadData:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1166   .text.W25QXX_ReadData:00000000 W25QXX_ReadData
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1396   .text.W25QXX_ReadData:000000c8 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1401   .text.W25QXX_PageWrite:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1407   .text.W25QXX_PageWrite:00000000 W25QXX_PageWrite
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1566   .text.W25QXX_PageWrite:00000090 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1571   .text.W25QXX_StepOverPageWrite:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1577   .text.W25QXX_StepOverPageWrite:00000000 W25QXX_StepOverPageWrite
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1670   .text.W25QXX_WriteData:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:1676   .text.W25QXX_WriteData:00000000 W25QXX_WriteData
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s 			page 49
+
+
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:2061   .text.W25QXX_WriteData:00000130 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:2069   .bss.buffer.0:00000000 buffer.0
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:2066   .bss.buffer.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccP3ktuD.s:2075   .bss.spi_dma_done_flag:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GetTick
+HAL_SPI_TransmitReceive_DMA
+HAL_SPI_Abort
+hspi1
+HAL_SPI_Transmit_DMA
+HAL_GPIO_WritePin
+HAL_SPI_Transmit

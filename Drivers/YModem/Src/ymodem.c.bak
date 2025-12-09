@@ -1,0 +1,203 @@
+#include "ymodem.h"
+#include <string.h>
+
+/* 私有状态定义 */
+typedef enum {
+    STATE_WAIT_SOH = 0,
+    STATE_WAIT_PACKET_NUM,
+    STATE_WAIT_PACKET_NUM_COMP,
+    STATE_RECEIVE_DATA,
+    STATE_WAIT_CRC1,
+    STATE_WAIT_CRC2
+} ymodem_state_t;
+
+/* 私有变量 - 使用最小缓冲区 */
+static struct {
+    uint16_t data_index;
+    uint16_t expected_size;
+    uint16_t calculated_crc;
+    uint16_t received_crc;
+    uint8_t current_packet_num;
+} ymodem_priv;
+
+/* 先声明静态函数 */
+static uint16_t ymodem_calc_crc_byte(uint16_t crc, uint8_t data);
+static void ymodem_send_ack(ymodem_t *ymodem);
+static void ymodem_send_nak(ymodem_t *ymodem);
+
+/* 逐字节CRC计算 - 节省内存 */
+static uint16_t ymodem_calc_crc_byte(uint16_t crc, uint8_t data)
+{
+    crc = crc ^ ((uint16_t)data << 8);
+    for (int i = 0; i < 8; i++) {
+        if (crc & 0x8000) {
+            crc = (crc << 1) ^ 0x1021;
+        } else {
+            crc = crc << 1;
+        }
+    }
+    return crc;
+}
+
+/* 简化的发送函数 */
+static void ymodem_send_ack(ymodem_t *ymodem)
+{
+    uint8_t ack = YMODEM_ACK;
+    if (ymodem && ymodem->huart) {
+        HAL_UART_Transmit(ymodem->huart, &ack, 1, 100);
+    }
+}
+
+static void ymodem_send_nak(ymodem_t *ymodem)
+{
+    uint8_t nak = YMODEM_NAK;
+    if (ymodem && ymodem->huart) {
+        HAL_UART_Transmit(ymodem->huart, &nak, 1, 100);
+    }
+}
+
+/* YModem初始化 */
+ymodem_status_t ymodem_init(ymodem_t *ymodem, UART_HandleTypeDef *huart)
+{
+    if (ymodem == NULL || huart == NULL) {
+        return YMODEM_ERROR;
+    }
+    
+    memset(ymodem, 0, sizeof(ymodem_t));
+    ymodem->huart = huart;
+    ymodem->state = STATE_WAIT_SOH;
+    ymodem->receiving = false;
+    
+    /* 初始化私有变量 */
+    memset(&ymodem_priv, 0, sizeof(ymodem_priv));
+    ymodem_priv.expected_size = 128;
+    
+    return YMODEM_OK;
+}
+
+/* 设置Flash写回调 */
+void ymodem_set_flash_handler(ymodem_t *ymodem, ymodem_flash_write_t write_func)
+{
+    if (ymodem) {
+        ymodem->flash_write = write_func;
+    }
+}
+
+/* 流式处理单个字节 */
+ymodem_status_t ymodem_process_byte(ymodem_t *ymodem, uint8_t data)
+{
+    if (ymodem == NULL || !ymodem->receiving) {
+        return YMODEM_ERROR;
+    }
+    
+    switch (ymodem->state) {
+        case STATE_WAIT_SOH:
+            if (data == YMODEM_SOH) {
+                ymodem->state = STATE_WAIT_PACKET_NUM;
+                ymodem_priv.data_index = 0;
+                ymodem_priv.calculated_crc = 0;
+            } else if (data == YMODEM_EOT) {
+                /* 文件传输结束 */
+                ymodem_send_ack(ymodem);
+                return YMODEM_END;
+            } else if (data == YMODEM_CAN) {
+                return YMODEM_CANCEL;
+            } else if (data == YMODEM_STX) {
+                /* 1024字节包，但我们不支持大包 */
+                ymodem_send_nak(ymodem);
+                ymodem->state = STATE_WAIT_SOH;
+            }
+            break;
+            
+        case STATE_WAIT_PACKET_NUM:
+            ymodem_priv.current_packet_num = data;
+            ymodem->state = STATE_WAIT_PACKET_NUM_COMP;
+            break;
+            
+        case STATE_WAIT_PACKET_NUM_COMP:
+            if (data == (0xFF - ymodem_priv.current_packet_num)) {
+                ymodem->state = STATE_RECEIVE_DATA;
+            } else {
+                /* 包序号错误 */
+                ymodem_send_nak(ymodem);
+                ymodem->state = STATE_WAIT_SOH;
+            }
+            break;
+            
+        case STATE_RECEIVE_DATA:
+            /* 计算CRC */
+            ymodem_priv.calculated_crc = ymodem_calc_crc_byte(ymodem_priv.calculated_crc, data);
+            
+            /* 立即写入Flash，避免大缓冲区 */
+            if (ymodem->flash_write) {
+                uint8_t temp_byte = data;
+                ymodem->flash_write(ymodem->current_addr, &temp_byte, 1);
+                ymodem->current_addr++;
+            }
+            
+            ymodem_priv.data_index++;
+            if (ymodem_priv.data_index >= ymodem_priv.expected_size) {
+                ymodem->state = STATE_WAIT_CRC1;
+            }
+            break;
+            
+        case STATE_WAIT_CRC1:
+            ymodem_priv.received_crc = data << 8;
+            ymodem->state = STATE_WAIT_CRC2;
+            break;
+            
+        case STATE_WAIT_CRC2:
+            ymodem_priv.received_crc |= data;
+            
+            if (ymodem_priv.calculated_crc == ymodem_priv.received_crc) {
+                /* CRC校验成功 */
+                ymodem_send_ack(ymodem);
+                ymodem->packet_number++;
+            } else {
+                /* CRC错误 */
+                ymodem_send_nak(ymodem);
+            }
+            ymodem->state = STATE_WAIT_SOH;
+            break;
+            
+        default:
+            ymodem->state = STATE_WAIT_SOH;
+            break;
+    }
+    
+    return YMODEM_OK;
+}
+
+/* 取消传输 */
+void ymodem_cancel(ymodem_t *ymodem)
+{
+    if (ymodem && ymodem->receiving) {
+        uint8_t can = YMODEM_CAN;
+        if (ymodem->huart) {
+            HAL_UART_Transmit(ymodem->huart, &can, 1, 100);
+            HAL_UART_Transmit(ymodem->huart, &can, 1, 100);
+        }
+        ymodem->receiving = false;
+    }
+}
+
+/* 开始YModem接收 */
+ymodem_status_t ymodem_receive_stream(ymodem_t *ymodem, uint32_t flash_addr)
+{
+    if (ymodem == NULL) {
+        return YMODEM_ERROR;
+    }
+    
+    ymodem->receiving = true;
+    ymodem->current_addr = flash_addr;
+    ymodem->packet_number = 0;
+    ymodem->state = STATE_WAIT_SOH;
+    
+    /* 发送'C'启动传输 */
+    uint8_t c = YMODEM_C;
+    if (ymodem->huart) {
+        HAL_UART_Transmit(ymodem->huart, &c, 1, 1000);
+    }
+    
+    return YMODEM_OK;
+}

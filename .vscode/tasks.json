@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Build STM32 Firmware",
+			"command": "make -j32",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"type": "shell",
+			"label": "Build and Download",
+			"command": "openocd",
+			"args": [
+				"-f",
+				"E:/Softwares/OpenOCD/openocd/scripts/interface/stlink.cfg",
+				"-f",
+				"E:/Softwares/OpenOCD/openocd/scripts/target/stm32c0x.cfg",
+				"-c",
+				"program build/STM32C011F6P6_ElectronicBadge.elf verify reset exit"
+			],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build",
+			"dependsOn": "Build STM32 Firmware"
+		}
+	]
+}

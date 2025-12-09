@@ -1,0 +1,567 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"vidplayer.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/VideoPlayer/Src/vidplayer.c"
+  18              		.section	.text.vidFlashRead,"ax",%progbits
+  19              		.align	1
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	vidFlashRead:
+  25              	.LVL0:
+  26              	.LFB345:
+   1:Drivers/VideoPlayer/Src/vidplayer.c **** #include "vidplayer.h"
+   2:Drivers/VideoPlayer/Src/vidplayer.c **** 
+   3:Drivers/VideoPlayer/Src/vidplayer.c **** static void vidFlashRead(uint32_t addr, uint8_t *data, uint32_t size){
+  27              		.loc 1 3 70 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		.loc 1 3 70 is_stmt 0 view .LVU1
+  32 0000 10B5     		push	{r4, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+   4:Drivers/VideoPlayer/Src/vidplayer.c ****     W25QXX_ReadData(addr, data, size);
+  37              		.loc 1 4 5 is_stmt 1 view .LVU2
+  38 0002 92B2     		uxth	r2, r2
+  39              	.LVL1:
+  40              		.loc 1 4 5 is_stmt 0 view .LVU3
+  41 0004 FFF7FEFF 		bl	W25QXX_ReadData
+  42              	.LVL2:
+   5:Drivers/VideoPlayer/Src/vidplayer.c **** }
+  43              		.loc 1 5 1 view .LVU4
+  44              		@ sp needed
+  45 0008 10BD     		pop	{r4, pc}
+  46              		.cfi_endproc
+  47              	.LFE345:
+  49              		.section	.rodata.videoInit.str1.4,"aMS",%progbits,1
+  50              		.align	2
+  51              	.LC0:
+  52 0000 53544D33 		.ascii	"STM32VID\000"
+  52      32564944 
+  52      00
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 2
+
+
+  53              		.section	.text.videoInit,"ax",%progbits
+  54              		.align	1
+  55              		.global	videoInit
+  56              		.syntax unified
+  57              		.code	16
+  58              		.thumb_func
+  60              	videoInit:
+  61              	.LVL3:
+  62              	.LFB346:
+   6:Drivers/VideoPlayer/Src/vidplayer.c **** 
+   7:Drivers/VideoPlayer/Src/vidplayer.c **** uint8_t videoInit(vidplayer_t *vidInfo){
+  63              		.loc 1 7 40 is_stmt 1 view -0
+  64              		.cfi_startproc
+  65              		@ args = 0, pretend = 0, frame = 32
+  66              		@ frame_needed = 0, uses_anonymous_args = 0
+  67              		.loc 1 7 40 is_stmt 0 view .LVU6
+  68 0000 30B5     		push	{r4, r5, lr}
+  69              	.LCFI1:
+  70              		.cfi_def_cfa_offset 12
+  71              		.cfi_offset 4, -12
+  72              		.cfi_offset 5, -8
+  73              		.cfi_offset 14, -4
+  74 0002 89B0     		sub	sp, sp, #36
+  75              	.LCFI2:
+  76              		.cfi_def_cfa_offset 48
+  77 0004 0400     		movs	r4, r0
+   8:Drivers/VideoPlayer/Src/vidplayer.c ****     memset(vidInfo, 0, sizeof(vidInfo));
+  78              		.loc 1 8 5 is_stmt 1 view .LVU7
+  79 0006 0422     		movs	r2, #4
+  80 0008 0021     		movs	r1, #0
+  81 000a FFF7FEFF 		bl	memset
+  82              	.LVL4:
+   9:Drivers/VideoPlayer/Src/vidplayer.c ****     uint8_t fileHeaderBuf[32] = {0};
+  83              		.loc 1 9 5 view .LVU8
+  84              		.loc 1 9 13 is_stmt 0 view .LVU9
+  85 000e 6D46     		mov	r5, sp
+  86 0010 2022     		movs	r2, #32
+  87 0012 0021     		movs	r1, #0
+  88 0014 6846     		mov	r0, sp
+  89 0016 FFF7FEFF 		bl	memset
+  90              	.LVL5:
+  10:Drivers/VideoPlayer/Src/vidplayer.c ****     vidFlashRead(0x00000000, fileHeaderBuf, 32);
+  91              		.loc 1 10 5 is_stmt 1 view .LVU10
+  92 001a 2022     		movs	r2, #32
+  93 001c 6946     		mov	r1, sp
+  94 001e 0020     		movs	r0, #0
+  95 0020 FFF7FEFF 		bl	vidFlashRead
+  96              	.LVL6:
+  11:Drivers/VideoPlayer/Src/vidplayer.c ****     memcpy(vidInfo->fileHeader, fileHeaderBuf, 8);
+  97              		.loc 1 11 5 view .LVU11
+  98 0024 0822     		movs	r2, #8
+  99 0026 6946     		mov	r1, sp
+ 100 0028 2000     		movs	r0, r4
+ 101 002a FFF7FEFF 		bl	memcpy
+ 102              	.LVL7:
+  12:Drivers/VideoPlayer/Src/vidplayer.c ****     if(strcmp(vidInfo->fileHeader, "STM32VID") != 0){
+ 103              		.loc 1 12 5 view .LVU12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 3
+
+
+ 104              		.loc 1 12 8 is_stmt 0 view .LVU13
+ 105 002e 1549     		ldr	r1, .L6
+ 106 0030 2000     		movs	r0, r4
+ 107 0032 FFF7FEFF 		bl	strcmp
+ 108              	.LVL8:
+ 109              		.loc 1 12 7 discriminator 1 view .LVU14
+ 110 0036 0028     		cmp	r0, #0
+ 111 0038 02D0     		beq	.L5
+  13:Drivers/VideoPlayer/Src/vidplayer.c ****         return 1;
+ 112              		.loc 1 13 16 view .LVU15
+ 113 003a 0120     		movs	r0, #1
+ 114              	.L3:
+  14:Drivers/VideoPlayer/Src/vidplayer.c ****     }else{
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidWidth = (((uint16_t)fileHeaderBuf[9]<<8) | (uint16_t)fileHeaderBuf[8]);
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+  18:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+  19:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  20:Drivers/VideoPlayer/Src/vidplayer.c ****         ST7735_SetVideoWindow(0,0,(vidInfo->vidWidth)-1, (vidInfo->vidHeight)-1);
+  21:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  22:Drivers/VideoPlayer/Src/vidplayer.c ****         return 0;
+  23:Drivers/VideoPlayer/Src/vidplayer.c ****     }
+  24:Drivers/VideoPlayer/Src/vidplayer.c **** }
+ 115              		.loc 1 24 1 view .LVU16
+ 116 003c 09B0     		add	sp, sp, #36
+ 117              		@ sp needed
+ 118              	.LVL9:
+ 119              		.loc 1 24 1 view .LVU17
+ 120 003e 30BD     		pop	{r4, r5, pc}
+ 121              	.LVL10:
+ 122              	.L5:
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+ 123              		.loc 1 15 9 is_stmt 1 view .LVU18
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+ 124              		.loc 1 15 54 is_stmt 0 view .LVU19
+ 125 0040 6946     		mov	r1, sp
+ 126 0042 6A7A     		ldrb	r2, [r5, #9]
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+ 127              		.loc 1 15 87 view .LVU20
+ 128 0044 2B7A     		ldrb	r3, [r5, #8]
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+ 129              		.loc 1 15 62 view .LVU21
+ 130 0046 1202     		lsls	r2, r2, #8
+ 131 0048 1343     		orrs	r3, r2
+ 132 004a 1AB2     		sxth	r2, r3
+  15:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->vidHeight = (((uint16_t)fileHeaderBuf[11]<<8) | (uint16_t)fileHeaderBuf[10]);
+ 133              		.loc 1 15 27 view .LVU22
+ 134 004c 6381     		strh	r3, [r4, #10]
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+ 135              		.loc 1 16 9 is_stmt 1 view .LVU23
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+ 136              		.loc 1 16 55 is_stmt 0 view .LVU24
+ 137 004e EB7A     		ldrb	r3, [r5, #11]
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+ 138              		.loc 1 16 89 view .LVU25
+ 139 0050 A87A     		ldrb	r0, [r5, #10]
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 4
+
+
+ 140              		.loc 1 16 64 view .LVU26
+ 141 0052 1B02     		lsls	r3, r3, #8
+ 142 0054 1843     		orrs	r0, r3
+ 143 0056 03B2     		sxth	r3, r0
+  16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
+ 144              		.loc 1 16 28 view .LVU27
+ 145 0058 A081     		strh	r0, [r4, #12]
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+ 146              		.loc 1 17 9 is_stmt 1 view .LVU28
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+ 147              		.loc 1 17 55 is_stmt 0 view .LVU29
+ 148 005a 6D7B     		ldrb	r5, [r5, #13]
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+ 149              		.loc 1 17 89 view .LVU30
+ 150 005c 087B     		ldrb	r0, [r1, #12]
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+ 151              		.loc 1 17 64 view .LVU31
+ 152 005e 2D02     		lsls	r5, r5, #8
+ 153 0060 2843     		orrs	r0, r5
+  17:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->totalFrames = (((uint16_t)fileHeaderBuf[15]<<8) | (uint16_t)fileHeaderBuf[14]);
+ 154              		.loc 1 17 28 view .LVU32
+ 155 0062 E081     		strh	r0, [r4, #14]
+  18:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 156              		.loc 1 18 9 is_stmt 1 view .LVU33
+  18:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 157              		.loc 1 18 57 is_stmt 0 view .LVU34
+ 158 0064 C87B     		ldrb	r0, [r1, #15]
+  18:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 159              		.loc 1 18 91 view .LVU35
+ 160 0066 897B     		ldrb	r1, [r1, #14]
+  18:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 161              		.loc 1 18 66 view .LVU36
+ 162 0068 0002     		lsls	r0, r0, #8
+ 163 006a 0143     		orrs	r1, r0
+  18:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 164              		.loc 1 18 30 view .LVU37
+ 165 006c 2182     		strh	r1, [r4, #16]
+  20:Drivers/VideoPlayer/Src/vidplayer.c **** 
+ 166              		.loc 1 20 9 is_stmt 1 view .LVU38
+ 167 006e 013B     		subs	r3, r3, #1
+ 168 0070 DBB2     		uxtb	r3, r3
+ 169 0072 013A     		subs	r2, r2, #1
+ 170 0074 D2B2     		uxtb	r2, r2
+ 171 0076 0021     		movs	r1, #0
+ 172 0078 0020     		movs	r0, #0
+ 173 007a FFF7FEFF 		bl	ST7735_SetVideoWindow
+ 174              	.LVL11:
+  22:Drivers/VideoPlayer/Src/vidplayer.c ****     }
+ 175              		.loc 1 22 9 view .LVU39
+  22:Drivers/VideoPlayer/Src/vidplayer.c ****     }
+ 176              		.loc 1 22 16 is_stmt 0 view .LVU40
+ 177 007e 0020     		movs	r0, #0
+ 178 0080 DCE7     		b	.L3
+ 179              	.L7:
+ 180 0082 C046     		.align	2
+ 181              	.L6:
+ 182 0084 00000000 		.word	.LC0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 5
+
+
+ 183              		.cfi_endproc
+ 184              	.LFE346:
+ 186              		.section	.rodata.videoPlay.str1.4,"aMS",%progbits,1
+ 187              		.align	2
+ 188              	.LC6:
+ 189 0000 4650533A 		.ascii	"FPS:%d\015\012\000"
+ 189      25640D0A 
+ 189      00
+ 190              		.section	.text.videoPlay,"ax",%progbits
+ 191              		.align	1
+ 192              		.global	videoPlay
+ 193              		.syntax unified
+ 194              		.code	16
+ 195              		.thumb_func
+ 197              	videoPlay:
+ 198              	.LVL12:
+ 199              	.LFB347:
+  25:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  26:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  27:Drivers/VideoPlayer/Src/vidplayer.c **** void videoPlay(vidplayer_t *vidInfo){
+ 200              		.loc 1 27 37 is_stmt 1 view -0
+ 201              		.cfi_startproc
+ 202              		@ args = 0, pretend = 0, frame = 0
+ 203              		@ frame_needed = 0, uses_anonymous_args = 0
+ 204              		.loc 1 27 37 is_stmt 0 view .LVU42
+ 205 0000 70B5     		push	{r4, r5, r6, lr}
+ 206              	.LCFI3:
+ 207              		.cfi_def_cfa_offset 16
+ 208              		.cfi_offset 4, -16
+ 209              		.cfi_offset 5, -12
+ 210              		.cfi_offset 6, -8
+ 211              		.cfi_offset 14, -4
+ 212 0002 84B0     		sub	sp, sp, #16
+ 213              	.LCFI4:
+ 214              		.cfi_def_cfa_offset 32
+ 215 0004 0500     		movs	r5, r0
+  28:Drivers/VideoPlayer/Src/vidplayer.c ****     static uint16_t frameIntervalMs = 0;
+ 216              		.loc 1 28 5 is_stmt 1 view .LVU43
+  29:Drivers/VideoPlayer/Src/vidplayer.c ****     static uint32_t currentTick = 0;
+ 217              		.loc 1 29 5 view .LVU44
+  30:Drivers/VideoPlayer/Src/vidplayer.c ****     static uint8_t fpsCounter = 0;
+ 218              		.loc 1 30 5 view .LVU45
+  31:Drivers/VideoPlayer/Src/vidplayer.c ****     static uint32_t fpsTimerPrev = 0;
+ 219              		.loc 1 31 5 view .LVU46
+  32:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  33:Drivers/VideoPlayer/Src/vidplayer.c ****     frameIntervalMs = 1000/(vidInfo->targetFPS);
+ 220              		.loc 1 33 5 view .LVU47
+ 221              		.loc 1 33 36 is_stmt 0 view .LVU48
+ 222 0006 C189     		ldrh	r1, [r0, #14]
+ 223              		.loc 1 33 27 view .LVU49
+ 224 0008 FA20     		movs	r0, #250
+ 225              	.LVL13:
+ 226              		.loc 1 33 27 view .LVU50
+ 227 000a 8000     		lsls	r0, r0, #2
+ 228 000c FFF7FEFF 		bl	__aeabi_idiv
+ 229              	.LVL14:
+ 230              		.loc 1 33 21 view .LVU51
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 6
+
+
+ 231 0010 214B     		ldr	r3, .L14
+ 232 0012 1880     		strh	r0, [r3]
+  34:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  35:Drivers/VideoPlayer/Src/vidplayer.c ****     for(uint8_t frame = 0; frame < (vidInfo->totalFrames); frame++){
+ 233              		.loc 1 35 5 is_stmt 1 view .LVU52
+ 234              	.LBB2:
+ 235              		.loc 1 35 9 view .LVU53
+ 236              	.LVL15:
+ 237              		.loc 1 35 17 is_stmt 0 view .LVU54
+ 238 0014 0024     		movs	r4, #0
+ 239              		.loc 1 35 5 view .LVU55
+ 240 0016 01E0     		b	.L9
+ 241              	.LVL16:
+ 242              	.L11:
+ 243              		.loc 1 35 65 is_stmt 1 discriminator 2 view .LVU56
+ 244 0018 0134     		adds	r4, r4, #1
+ 245              	.LVL17:
+ 246              		.loc 1 35 65 is_stmt 0 discriminator 2 view .LVU57
+ 247 001a E4B2     		uxtb	r4, r4
+ 248              	.LVL18:
+ 249              	.L9:
+ 250              		.loc 1 35 34 is_stmt 1 discriminator 1 view .LVU58
+ 251              		.loc 1 35 44 is_stmt 0 discriminator 1 view .LVU59
+ 252 001c 2B8A     		ldrh	r3, [r5, #16]
+ 253              		.loc 1 35 34 discriminator 1 view .LVU60
+ 254 001e 9C42     		cmp	r4, r3
+ 255 0020 37D2     		bcs	.L13
+  36:Drivers/VideoPlayer/Src/vidplayer.c ****         //循环放映每一帧
+  37:Drivers/VideoPlayer/Src/vidplayer.c ****         currentTick = HAL_GetTick(); //获取本帧开始放映的时间
+ 256              		.loc 1 37 9 is_stmt 1 view .LVU61
+ 257              		.loc 1 37 23 is_stmt 0 view .LVU62
+ 258 0022 FFF7FEFF 		bl	HAL_GetTick
+ 259              	.LVL19:
+ 260              		.loc 1 37 21 discriminator 1 view .LVU63
+ 261 0026 1D4B     		ldr	r3, .L14+4
+ 262 0028 1860     		str	r0, [r3]
+  38:Drivers/VideoPlayer/Src/vidplayer.c ****         ST7735_DrawImage_FromFlash(0, 0, 160, 80, 32+(frame*25600/*每一帧大小=160*80*2=25600�
+ 263              		.loc 1 38 9 is_stmt 1 view .LVU64
+ 264              		.loc 1 38 60 is_stmt 0 view .LVU65
+ 265 002a A300     		lsls	r3, r4, #2
+ 266 002c 1B19     		adds	r3, r3, r4
+ 267 002e 9A00     		lsls	r2, r3, #2
+ 268 0030 9B18     		adds	r3, r3, r2
+ 269 0032 9B02     		lsls	r3, r3, #10
+ 270              		.loc 1 38 53 view .LVU66
+ 271 0034 2033     		adds	r3, r3, #32
+ 272              		.loc 1 38 9 view .LVU67
+ 273 0036 0522     		movs	r2, #5
+ 274 0038 0292     		str	r2, [sp, #8]
+ 275 003a 0022     		movs	r2, #0
+ 276 003c 0192     		str	r2, [sp, #4]
+ 277 003e 0093     		str	r3, [sp]
+ 278 0040 5023     		movs	r3, #80
+ 279 0042 A032     		adds	r2, r2, #160
+ 280 0044 0021     		movs	r1, #0
+ 281 0046 0020     		movs	r0, #0
+ 282 0048 FFF7FEFF 		bl	ST7735_DrawImage_FromFlash
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 7
+
+
+ 283              	.LVL20:
+  39:Drivers/VideoPlayer/Src/vidplayer.c ****         fpsCounter++;
+ 284              		.loc 1 39 9 is_stmt 1 view .LVU68
+ 285              		.loc 1 39 19 is_stmt 0 view .LVU69
+ 286 004c 144A     		ldr	r2, .L14+8
+ 287 004e 1378     		ldrb	r3, [r2]
+ 288 0050 0133     		adds	r3, r3, #1
+ 289 0052 1370     		strb	r3, [r2]
+  40:Drivers/VideoPlayer/Src/vidplayer.c ****         while((HAL_GetTick() - currentTick) < frameIntervalMs){
+ 290              		.loc 1 40 9 is_stmt 1 view .LVU70
+ 291              	.L10:
+  41:Drivers/VideoPlayer/Src/vidplayer.c ****             /*空转，等下一帧播放时机到来*/
+  42:Drivers/VideoPlayer/Src/vidplayer.c ****         }
+ 292              		.loc 1 42 9 view .LVU71
+  40:Drivers/VideoPlayer/Src/vidplayer.c ****         while((HAL_GetTick() - currentTick) < frameIntervalMs){
+ 293              		.loc 1 40 45 discriminator 1 view .LVU72
+  40:Drivers/VideoPlayer/Src/vidplayer.c ****         while((HAL_GetTick() - currentTick) < frameIntervalMs){
+ 294              		.loc 1 40 16 is_stmt 0 discriminator 1 view .LVU73
+ 295 0054 FFF7FEFF 		bl	HAL_GetTick
+ 296              	.LVL21:
+  40:Drivers/VideoPlayer/Src/vidplayer.c ****         while((HAL_GetTick() - currentTick) < frameIntervalMs){
+ 297              		.loc 1 40 30 discriminator 1 view .LVU74
+ 298 0058 104B     		ldr	r3, .L14+4
+ 299 005a 1B68     		ldr	r3, [r3]
+ 300 005c C01A     		subs	r0, r0, r3
+  40:Drivers/VideoPlayer/Src/vidplayer.c ****         while((HAL_GetTick() - currentTick) < frameIntervalMs){
+ 301              		.loc 1 40 45 discriminator 1 view .LVU75
+ 302 005e 0E4B     		ldr	r3, .L14
+ 303 0060 1B88     		ldrh	r3, [r3]
+ 304 0062 9842     		cmp	r0, r3
+ 305 0064 F6D3     		bcc	.L10
+  43:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  44:Drivers/VideoPlayer/Src/vidplayer.c ****         if((HAL_GetTick()-fpsTimerPrev)>=1000){
+ 306              		.loc 1 44 9 is_stmt 1 view .LVU76
+ 307              		.loc 1 44 13 is_stmt 0 view .LVU77
+ 308 0066 FFF7FEFF 		bl	HAL_GetTick
+ 309              	.LVL22:
+ 310              		.loc 1 44 26 discriminator 1 view .LVU78
+ 311 006a 0E4B     		ldr	r3, .L14+12
+ 312 006c 1B68     		ldr	r3, [r3]
+ 313 006e C01A     		subs	r0, r0, r3
+ 314              		.loc 1 44 11 discriminator 1 view .LVU79
+ 315 0070 FA23     		movs	r3, #250
+ 316 0072 9B00     		lsls	r3, r3, #2
+ 317 0074 9842     		cmp	r0, r3
+ 318 0076 CFD3     		bcc	.L11
+  45:Drivers/VideoPlayer/Src/vidplayer.c ****             printf("FPS:%d\r\n",fpsCounter+1);
+ 319              		.loc 1 45 13 is_stmt 1 view .LVU80
+ 320 0078 094E     		ldr	r6, .L14+8
+ 321 007a 3178     		ldrb	r1, [r6]
+ 322 007c 0131     		adds	r1, r1, #1
+ 323 007e 0A48     		ldr	r0, .L14+16
+ 324 0080 FFF7FEFF 		bl	printf
+ 325              	.LVL23:
+  46:Drivers/VideoPlayer/Src/vidplayer.c ****             fpsCounter = 0;
+ 326              		.loc 1 46 13 view .LVU81
+ 327              		.loc 1 46 24 is_stmt 0 view .LVU82
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 8
+
+
+ 328 0084 0023     		movs	r3, #0
+ 329 0086 3370     		strb	r3, [r6]
+  47:Drivers/VideoPlayer/Src/vidplayer.c ****             fpsTimerPrev = HAL_GetTick();
+ 330              		.loc 1 47 13 is_stmt 1 view .LVU83
+ 331              		.loc 1 47 28 is_stmt 0 view .LVU84
+ 332 0088 FFF7FEFF 		bl	HAL_GetTick
+ 333              	.LVL24:
+ 334              		.loc 1 47 26 discriminator 1 view .LVU85
+ 335 008c 054B     		ldr	r3, .L14+12
+ 336 008e 1860     		str	r0, [r3]
+ 337 0090 C2E7     		b	.L11
+ 338              	.L13:
+ 339              	.LBE2:
+  48:Drivers/VideoPlayer/Src/vidplayer.c ****         }
+  49:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  50:Drivers/VideoPlayer/Src/vidplayer.c ****     }
+  51:Drivers/VideoPlayer/Src/vidplayer.c **** }
+ 340              		.loc 1 51 1 view .LVU86
+ 341 0092 04B0     		add	sp, sp, #16
+ 342              		@ sp needed
+ 343              	.LVL25:
+ 344              	.LVL26:
+ 345              		.loc 1 51 1 view .LVU87
+ 346 0094 70BD     		pop	{r4, r5, r6, pc}
+ 347              	.L15:
+ 348 0096 C046     		.align	2
+ 349              	.L14:
+ 350 0098 00000000 		.word	frameIntervalMs.3
+ 351 009c 00000000 		.word	currentTick.2
+ 352 00a0 00000000 		.word	fpsCounter.1
+ 353 00a4 00000000 		.word	fpsTimerPrev.0
+ 354 00a8 00000000 		.word	.LC6
+ 355              		.cfi_endproc
+ 356              	.LFE347:
+ 358              		.section	.text.videoDelete,"ax",%progbits
+ 359              		.align	1
+ 360              		.global	videoDelete
+ 361              		.syntax unified
+ 362              		.code	16
+ 363              		.thumb_func
+ 365              	videoDelete:
+ 366              	.LVL27:
+ 367              	.LFB348:
+  52:Drivers/VideoPlayer/Src/vidplayer.c **** 
+  53:Drivers/VideoPlayer/Src/vidplayer.c **** void videoDelete(uint16_t vidWidth, uint16_t vidHeight, uint16_t FPS, uint16_t frames){
+ 368              		.loc 1 53 87 is_stmt 1 view -0
+ 369              		.cfi_startproc
+ 370              		@ args = 0, pretend = 0, frame = 0
+ 371              		@ frame_needed = 0, uses_anonymous_args = 0
+ 372              		.loc 1 53 87 is_stmt 0 view .LVU89
+ 373 0000 10B5     		push	{r4, lr}
+ 374              	.LCFI5:
+ 375              		.cfi_def_cfa_offset 8
+ 376              		.cfi_offset 4, -8
+ 377              		.cfi_offset 14, -4
+  54:Drivers/VideoPlayer/Src/vidplayer.c ****     W25QXX_ChipErase();
+ 378              		.loc 1 54 5 is_stmt 1 view .LVU90
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 9
+
+
+ 379 0002 FFF7FEFF 		bl	W25QXX_ChipErase
+ 380              	.LVL28:
+  55:Drivers/VideoPlayer/Src/vidplayer.c ****     /*
+  56:Drivers/VideoPlayer/Src/vidplayer.c ****     if(frames == 0){
+  57:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("Empty chip, Full chip erasing...\r\n");
+  58:Drivers/VideoPlayer/Src/vidplayer.c ****         W25QXX_ChipErase();
+  59:Drivers/VideoPlayer/Src/vidplayer.c ****     }else{
+  60:Drivers/VideoPlayer/Src/vidplayer.c ****         uint32_t amountToDelete = (vidHeight*vidWidth*frames*2)+32; 
+  61:Drivers/VideoPlayer/Src/vidplayer.c ****         //每像素2字节，一帧大小=长*宽*2，乘以总帧数+文件头大小=总大小
+  62:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("Existed video file metadata:\r\n");
+  63:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("Width:%d, Height:%d, FPS:%d, Total frames:%d\r\n",vidWidth,vidHeight,FPS,frames);
+  64:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("%d bytes data erasing...\r\n",amountToDelete);
+  65:Drivers/VideoPlayer/Src/vidplayer.c ****         W25QXX_CustomErase(0,amountToDelete);
+  66:Drivers/VideoPlayer/Src/vidplayer.c ****     }
+  67:Drivers/VideoPlayer/Src/vidplayer.c ****         */
+  68:Drivers/VideoPlayer/Src/vidplayer.c **** }...
+ 381              		.loc 1 68 1 is_stmt 0 view .LVU91
+ 382              		@ sp needed
+ 383 0006 10BD     		pop	{r4, pc}
+ 384              		.cfi_endproc
+ 385              	.LFE348:
+ 387              		.section	.bss.fpsTimerPrev.0,"aw",%nobits
+ 388              		.align	2
+ 391              	fpsTimerPrev.0:
+ 392 0000 00000000 		.space	4
+ 393              		.section	.bss.fpsCounter.1,"aw",%nobits
+ 396              	fpsCounter.1:
+ 397 0000 00       		.space	1
+ 398              		.section	.bss.currentTick.2,"aw",%nobits
+ 399              		.align	2
+ 402              	currentTick.2:
+ 403 0000 00000000 		.space	4
+ 404              		.section	.bss.frameIntervalMs.3,"aw",%nobits
+ 405              		.align	1
+ 408              	frameIntervalMs.3:
+ 409 0000 0000     		.space	2
+ 410              		.text
+ 411              	.Letext0:
+ 412              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 413              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 414              		.file 4 "Drivers/VideoPlayer/Inc/vidplayer.h"
+ 415              		.file 5 "Drivers/ST7735/Inc/st7735.h"
+ 416              		.file 6 "Drivers/SPI_Flash/Inc/flash.h"
+ 417              		.file 7 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/stdio.h"
+ 418              		.file 8 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
+ 419              		.file 9 "<built-in>"
+ 420              		.file 10 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 vidplayer.c
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:19     .text.vidFlashRead:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:24     .text.vidFlashRead:00000000 vidFlashRead
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:50     .rodata.videoInit.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:54     .text.videoInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:60     .text.videoInit:00000000 videoInit
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:182    .text.videoInit:00000084 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:187    .rodata.videoPlay.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:191    .text.videoPlay:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:197    .text.videoPlay:00000000 videoPlay
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:350    .text.videoPlay:00000098 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:408    .bss.frameIntervalMs.3:00000000 frameIntervalMs.3
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:402    .bss.currentTick.2:00000000 currentTick.2
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:396    .bss.fpsCounter.1:00000000 fpsCounter.1
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:391    .bss.fpsTimerPrev.0:00000000 fpsTimerPrev.0
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:359    .text.videoDelete:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:365    .text.videoDelete:00000000 videoDelete
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:388    .bss.fpsTimerPrev.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:397    .bss.fpsCounter.1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:399    .bss.currentTick.2:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccT7xxjy.s:405    .bss.frameIntervalMs.3:00000000 $d
+
+UNDEFINED SYMBOLS
+W25QXX_ReadData
+memset
+memcpy
+strcmp
+ST7735_SetVideoWindow
+__aeabi_idiv
+HAL_GetTick
+ST7735_DrawImage_FromFlash
+printf
+W25QXX_ChipErase

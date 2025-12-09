@@ -1,0 +1,295 @@
+#include "flash.h"
+
+void W25QXX_InitConfig(void)
+{
+	W25QXX_CS_H();//取消选择状态
+}
+
+uint8_t W25QXX_ReadWriteByte(uint8_t bety)
+{
+	volatile HAL_SPI_StateTypeDef spiStatus = 0;
+    uint8_t rxTemp = 0;
+    HAL_SPI_TransmitReceive(&W25QXX_SPI_PORT, &bety, &rxTemp, 1, HAL_MAX_DELAY);
+	//HAL_SPI_TransmitReceive_DMA(&W25QXX_SPI_PORT, &bety, &rxTemp, 1);
+	while(spiStatus != HAL_SPI_STATE_READY){
+		spiStatus = HAL_SPI_GetState(&W25QXX_SPI_PORT);
+		//等待SPI就绪
+	}
+	return rxTemp;
+}
+
+uint16_t W25QXX_ReadWriteHalfWord(uint16_t halfWord)
+{
+    uint16_t rxTemp = 0;
+    uint8_t txBuf[2] = {(uint8_t)(halfWord >> 8), (uint8_t)(halfWord & 0xFF)};
+    uint8_t rxBuf[2] = {0};
+    HAL_SPI_TransmitReceive(&W25QXX_SPI_PORT, txBuf, rxBuf, 2, HAL_MAX_DELAY);
+	//HAL_SPI_TransmitReceive_DMA(&W25QXX_SPI_PORT, txBuf, rxBuf, 2);
+	while(HAL_SPI_GetState(&W25QXX_SPI_PORT) != HAL_SPI_STATE_READY){
+		//等待SPI就绪
+	}
+    rxTemp = (rxBuf[0] << 8) | rxBuf[1];
+    return rxTemp;
+}
+
+/*
+获取W25QXX设备ID
+返回值：高8位生产ID
+		低8位器件ID
+*/
+
+uint16_t W25QXX_GetID(void)
+{
+	uint16_t id=0;
+	//发送读制造/器件号指令 0x90
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x90);
+	//发送24位地址，双字节对齐
+	W25QXX_ReadWriteHalfWord(0x0000);	// 发送前两个字节：0x00 0x00
+	W25QXX_ReadWriteByte(0x00);		// 发送第三个字节
+	id = W25QXX_ReadWriteByte(0xFF)<<8;	//生产ID
+	id |= W25QXX_ReadWriteByte(0xFF);		//器件ID
+	W25QXX_CS_H();
+	return id;
+}
+//读取状态寄存器
+uint8_t W25QXX_ReadState(void)
+{
+	uint8_t state=0;
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x05);
+	state = W25QXX_ReadWriteByte(0xFF);//读取状态值
+	W25QXX_CS_H();
+	return state;
+}
+//写使能
+void W25QXX_WriteENABLE(void)
+{
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x06);//写使能
+	W25QXX_CS_H();
+}
+/*
+	\brief：	扇区擦除
+	\param：	addr 24位扇区地址
+	\retval：	none
+*/
+void W25QXX_SectorErase(uint32_t addr)
+{
+	while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+	W25QXX_WriteENABLE();//写使能
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x20);//扇区擦除
+	// 使用双字节对齐发送地址
+	uint16_t addr_high = (addr & 0xFF0000) >> 16;		// 高8位地址
+	uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);	// 中8位和低8位组合
+	W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));	// 发送高8位和中8位
+	W25QXX_ReadWriteByte(addr & 0xFF);	// 发送低8位
+	W25QXX_CS_H();
+}
+/*
+	\brief：	块擦除
+	\param：	addr 24位块区地址
+	\retval：	none
+*/
+void W25QXX_BlockErase(uint32_t addr)
+{
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x06);//写使能
+	W25QXX_ReadWriteByte(0xDB);//块擦除
+	// 使用双字节对齐发送地址
+	uint16_t addr_high = (addr & 0xFF0000) >> 16;		// 高8位地址
+	uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);	// 中8位和低8位组合
+	W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));	// 发送高8位和中8位
+	W25QXX_ReadWriteByte(addr & 0xFF);	// 发送低8位
+	W25QXX_CS_H();
+}
+
+void W25QXX_CustomErase(uint32_t addr, uint32_t len){
+	uint32_t sectorsToErase = (len + W25QXX_SECTOR_SIZE -1) / W25QXX_SECTOR_SIZE;
+	for(uint32_t i = 0; i < sectorsToErase; i++){
+		W25QXX_SectorErase(addr + (i * W25QXX_SECTOR_SIZE));
+	}
+}
+
+void W25QXX_ChipErase(void){
+	while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+	W25QXX_WriteENABLE();//写使能
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x60);//全片擦除
+	W25QXX_CS_H();
+	while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+}
+/*
+	\brief：	读数据
+	\param：	addr：要读取的地址
+				data：保存读取的数据
+				size：读取的字节数（数据长度）
+	\retval：	none
+*/
+void W25QXX_ReadData(uint32_t addr,uint8_t *data,uint16_t size)
+{
+	if(addr+size > W25QXX_END_ADDR) 
+	{
+		return ;
+	}
+	uint8_t *pData=data;
+	while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x03);//读数据指令
+	// 使用双字节对齐发送地址
+	uint16_t addr_high = (addr & 0xFF0000) >> 16;		// 高8位地址
+	uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);	// 中8位和低8位组合
+	W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));	// 发送高8位和中8位
+	W25QXX_ReadWriteByte(addr & 0xFF);	// 发送低8位
+	
+	// 批量读取数据，提高效率
+	while(size >= 2)
+	{
+		uint16_t temp = W25QXX_ReadWriteHalfWord(0xFFFF);
+		*pData++ = (temp >> 8) & 0xFF;
+		*pData++ = temp & 0xFF;
+		size -= 2;
+	}
+	
+	// 处理剩余单字节
+	if(size > 0)
+	{
+		*pData = W25QXX_ReadWriteByte(0xFF);
+	}
+	W25QXX_CS_H();
+}
+//页编程
+void W25QXX_PageWrite(uint32_t addr,uint8_t *data,uint16_t size)
+{
+	if(addr+size > W25QXX_END_ADDR) 
+		return ;
+	uint8_t *pData = data;
+	while(W25QXX_ReadState() & W25QXX_BUSY);//等待忙结束
+	W25QXX_WriteENABLE();//写使能
+	W25QXX_CS_L();
+	W25QXX_ReadWriteByte(0x02);//页写指令
+	// 使用双字节对齐发送地址
+	uint16_t addr_high = (addr & 0xFF0000) >> 16;		// 高8位地址
+	uint16_t addr_mid_low = ((addr & 0xFF00) >> 8) << 8 | (addr & 0xFF);	// 中8位和低8位组合
+	W25QXX_ReadWriteHalfWord((addr_high << 8) | (addr_mid_low >> 8));	// 发送高8位和中8位
+	W25QXX_ReadWriteByte(addr & 0xFF);	// 发送低8位
+	
+	// 批量写入数据，提高效率
+	while(size >= 2)
+	{
+		uint16_t temp = (*pData << 8) | *(pData + 1);
+		W25QXX_ReadWriteHalfWord(temp);
+		pData += 2;
+		size -= 2;
+	}
+	
+	// 处理剩余单字节
+	if(size > 0)
+	{
+		W25QXX_ReadWriteByte(*pData);
+	}
+	W25QXX_CS_H();
+}
+/*
+	\brief：	可跨页写数据（不考虑擦除，认为写入的地址都为0xFF）
+	\param：	addr：要写入的地址
+				data：写入的数据
+				size：数据的数量（字节数）
+	\retval：	none
+*/
+void W25QXX_StepOverPageWrite(uint32_t addr,uint8_t *data,uint32_t size)
+{
+	uint32_t addr_remain= 256 - addr%256;//当前页地址剩余
+	uint8_t *pData=data;
+	if(size <= addr_remain)
+	{
+		addr_remain = size;
+	}
+	while(1)
+	{
+		W25QXX_PageWrite(addr,pData,addr_remain);
+		if(addr_remain == size) break;		//数据全部写入
+		pData += addr_remain;	//数据地址偏移
+		addr += addr_remain;	//地址偏移
+		size -= addr_remain;	//计算剩余数据
+		addr_remain = 256;//写入一页数据
+		if(size <= addr_remain)	//计算当前页是否够写入剩余数据
+		{
+			addr_remain = size;
+		}
+	}
+}
+/*
+	\brief：	可跨页写数据（考虑擦除和原有数据）
+	\param：	addr：要写入的地址
+				data：写入的数据
+				size：数据的数量（字节数）
+	\retval：	none
+*/
+
+void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
+{
+    #define BUFFER_SIZE 256  // 使用256字节缓冲区
+    static uint8_t buffer[BUFFER_SIZE];  // 只用一个缓冲区
+    
+    uint32_t bytes_processed = 0;
+    uint32_t current_addr = addr;
+    uint8_t *current_data = data;
+    
+    while(bytes_processed < size) {
+        uint32_t sector_addr = current_addr - (current_addr % W25QXX_SECTOR_SIZE);
+        uint32_t sector_offset = current_addr % W25QXX_SECTOR_SIZE;
+        uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+        uint32_t chunk_size = (size - bytes_processed < remaining_in_sector) ? 
+                             (size - bytes_processed) : remaining_in_sector;
+        
+        // 检查是否需要擦除（逐字节检查，不缓冲）
+        uint8_t need_erase = 0;
+        for(uint32_t i = 0; i < chunk_size; i++) {
+            uint8_t current_byte;
+            W25QXX_ReadData(current_addr + i, &current_byte, 1);
+            if(current_byte != 0xFF && current_data[i] != current_byte) {
+                need_erase = 1;
+                break;
+            }
+        }
+        
+        if(need_erase) {
+            // 需要擦除整个扇区
+            // 分块读取-修改-写入整个扇区
+            for(uint32_t sector_pos = 0; sector_pos < W25QXX_SECTOR_SIZE; sector_pos += BUFFER_SIZE) {
+                uint32_t read_size = (W25QXX_SECTOR_SIZE - sector_pos > BUFFER_SIZE) ? 
+                                   BUFFER_SIZE : (W25QXX_SECTOR_SIZE - sector_pos);
+                
+                // 读取当前块
+                W25QXX_ReadData(sector_addr + sector_pos, buffer, read_size);
+                
+                // 如果是包含要写入数据的块，进行修改
+                if(sector_pos <= sector_offset && sector_pos + read_size > sector_offset) {
+                    uint32_t data_start = (sector_offset > sector_pos) ? (sector_offset - sector_pos) : 0;
+                    uint32_t data_end = (sector_offset + chunk_size - sector_pos < read_size) ? 
+                                      (sector_offset + chunk_size - sector_pos) : read_size;
+                    
+                    for(uint32_t j = data_start; j < data_end; j++) {
+                        buffer[j] = current_data[j - data_start];
+                    }
+                }
+                
+                // 如果是擦除后的第一次写入，直接写入；否则需要先擦除
+                if(sector_pos == 0) {
+                    W25QXX_SectorErase(sector_addr);
+                }
+                
+                W25QXX_StepOverPageWrite(sector_addr + sector_pos, buffer, read_size);
+            }
+        } else {
+            // 不需要擦除，直接写入
+            W25QXX_StepOverPageWrite(current_addr, current_data, chunk_size);
+        }
+        
+        current_addr += chunk_size;
+        current_data += chunk_size;
+        bytes_processed += chunk_size;
+    }
+}

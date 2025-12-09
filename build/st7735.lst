@@ -1,0 +1,3090 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"st7735.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/ST7735/Src/st7735.c"
+  18              		.section	.text.ST7735_Select,"ax",%progbits
+  19              		.align	1
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	ST7735_Select:
+  25              	.LFB346:
+   1:Drivers/ST7735/Src/st7735.c **** /* vim: set ai et ts=4 sw=4: */
+   2:Drivers/ST7735/Src/st7735.c **** /*
+   3:Drivers/ST7735/Src/st7735.c ****   STM32C0-adapted ST7735 driver
+   4:Drivers/ST7735/Src/st7735.c ****   - Replaced stm32g0xx include with stm32c0xx
+   5:Drivers/ST7735/Src/st7735.c ****   - Added ST7735_SPI_Write(...) wrapper that ensures 16-bit alignment for DMA/word accesses
+   6:Drivers/ST7735/Src/st7735.c ****     by copying unaligned buffers into an aligned temporary buffer in chunks.
+   7:Drivers/ST7735/Src/st7735.c ****   - All previous HAL_SPI_Transmit calls are routed through ST7735_SPI_Write.
+   8:Drivers/ST7735/Src/st7735.c ****   - Original functionality preserved.
+   9:Drivers/ST7735/Src/st7735.c **** */
+  10:Drivers/ST7735/Src/st7735.c **** 
+  11:Drivers/ST7735/Src/st7735.c **** #include "stm32c0xx_hal.h"
+  12:Drivers/ST7735/Src/st7735.c **** #include "st7735.h"
+  13:Drivers/ST7735/Src/st7735.c **** #include <string.h>
+  14:Drivers/ST7735/Src/st7735.c **** 
+  15:Drivers/ST7735/Src/st7735.c **** #define DELAY 0x80
+  16:Drivers/ST7735/Src/st7735.c **** 
+  17:Drivers/ST7735/Src/st7735.c **** // based on Adafruit ST7735 library for Arduino
+  18:Drivers/ST7735/Src/st7735.c **** static const uint8_t
+  19:Drivers/ST7735/Src/st7735.c ****   init_cmds1[] = {            // Init for 7735R, part 1 (red or green tab)
+  20:Drivers/ST7735/Src/st7735.c ****     15,                       // 15 commands in list:
+  21:Drivers/ST7735/Src/st7735.c ****     ST7735_SWRESET,   DELAY,  //  1: Software reset, 0 args, w/delay
+  22:Drivers/ST7735/Src/st7735.c ****       150,                    //     150 ms delay
+  23:Drivers/ST7735/Src/st7735.c ****     ST7735_SLPOUT ,   DELAY,  //  2: Out of sleep mode, 0 args, w/delay
+  24:Drivers/ST7735/Src/st7735.c ****       255,                    //     500 ms delay
+  25:Drivers/ST7735/Src/st7735.c ****     ST7735_FRMCTR1, 3      ,  //  3: Frame rate ctrl - normal mode, 3 args:
+  26:Drivers/ST7735/Src/st7735.c ****       0x01, 0x2C, 0x2D,       //     Rate = fosc/(1x2+40) * (LINE+2C+2D)
+  27:Drivers/ST7735/Src/st7735.c ****     ST7735_FRMCTR2, 3      ,  //  4: Frame rate control - idle mode, 3 args:
+  28:Drivers/ST7735/Src/st7735.c ****       0x01, 0x2C, 0x2D,       //     Rate = fosc/(1x2+40) * (LINE+2C+2D)
+  29:Drivers/ST7735/Src/st7735.c ****     ST7735_FRMCTR3, 6      ,  //  5: Frame rate ctrl - partial mode, 6 args:
+  30:Drivers/ST7735/Src/st7735.c ****       0x01, 0x2C, 0x2D,       //     Dot inversion mode
+  31:Drivers/ST7735/Src/st7735.c ****       0x01, 0x2C, 0x2D,       //     Line inversion mode
+  32:Drivers/ST7735/Src/st7735.c ****     ST7735_INVCTR , 1      ,  //  6: Display inversion ctrl, 1 arg, no delay:
+  33:Drivers/ST7735/Src/st7735.c ****       0x07,                   //     No inversion
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 2
+
+
+  34:Drivers/ST7735/Src/st7735.c ****     ST7735_PWCTR1 , 3      ,  //  7: Power control, 3 args, no delay:
+  35:Drivers/ST7735/Src/st7735.c ****       0xA2,
+  36:Drivers/ST7735/Src/st7735.c ****       0x02,                   //     -4.6V
+  37:Drivers/ST7735/Src/st7735.c ****       0x84,                   //     AUTO mode
+  38:Drivers/ST7735/Src/st7735.c ****     ST7735_PWCTR2 , 1      ,  //  8: Power control, 1 arg, no delay:
+  39:Drivers/ST7735/Src/st7735.c ****       0xC5,                   //     VGH25 = 2.4C VGSEL = -10 VGH = 3 * AVDD
+  40:Drivers/ST7735/Src/st7735.c ****     ST7735_PWCTR3 , 2      ,  //  9: Power control, 2 args, no delay:
+  41:Drivers/ST7735/Src/st7735.c ****       0x0A,                   //     Opamp current small
+  42:Drivers/ST7735/Src/st7735.c ****       0x00,                   //     Boost frequency
+  43:Drivers/ST7735/Src/st7735.c ****     ST7735_PWCTR4 , 2      ,  // 10: Power control, 2 args, no delay:
+  44:Drivers/ST7735/Src/st7735.c ****       0x8A,                   //     BCLK/2, Opamp current small & Medium low
+  45:Drivers/ST7735/Src/st7735.c ****       0x2A,  
+  46:Drivers/ST7735/Src/st7735.c ****     ST7735_PWCTR5 , 2      ,  // 11: Power control, 2 args, no delay:
+  47:Drivers/ST7735/Src/st7735.c ****       0x8A, 0xEE,
+  48:Drivers/ST7735/Src/st7735.c ****     ST7735_VMCTR1 , 1      ,  // 12: Power control, 1 arg, no delay:
+  49:Drivers/ST7735/Src/st7735.c ****       0x0E,
+  50:Drivers/ST7735/Src/st7735.c ****     ST7735_INVOFF , 0      ,  // 13: Don't invert display, no args, no delay
+  51:Drivers/ST7735/Src/st7735.c ****     ST7735_MADCTL , 1      ,  // 14: Memory access control (directions), 1 arg:
+  52:Drivers/ST7735/Src/st7735.c ****       ST7735_ROTATION,        //     row addr/col addr, bottom to top refresh
+  53:Drivers/ST7735/Src/st7735.c ****     ST7735_COLMOD , 1      ,  // 15: set color mode, 1 arg, no delay:
+  54:Drivers/ST7735/Src/st7735.c ****       0x05 },                 //     16-bit color
+  55:Drivers/ST7735/Src/st7735.c **** 
+  56:Drivers/ST7735/Src/st7735.c **** #if (defined(ST7735_IS_128X128) || defined(ST7735_IS_160X128))
+  57:Drivers/ST7735/Src/st7735.c ****   init_cmds2[] = {            // Init for 7735R, part 2 (1.44" display)
+  58:Drivers/ST7735/Src/st7735.c ****     2,                        //  2 commands in list:
+  59:Drivers/ST7735/Src/st7735.c ****     ST7735_CASET  , 4      ,  //  1: Column addr set, 4 args, no delay:
+  60:Drivers/ST7735/Src/st7735.c ****       0x00, 0x00,             //     XSTART = 0
+  61:Drivers/ST7735/Src/st7735.c ****       0x00, 0x7F,             //     XEND = 127
+  62:Drivers/ST7735/Src/st7735.c ****     ST7735_RASET  , 4      ,  //  2: Row addr set, 4 args, no delay:
+  63:Drivers/ST7735/Src/st7735.c ****       0x00, 0x00,             //     XSTART = 0
+  64:Drivers/ST7735/Src/st7735.c ****       0x00, 0x7F },           //     XEND = 127
+  65:Drivers/ST7735/Src/st7735.c **** #endif // ST7735_IS_128X128
+  66:Drivers/ST7735/Src/st7735.c **** 
+  67:Drivers/ST7735/Src/st7735.c **** #ifdef ST7735_IS_160X80
+  68:Drivers/ST7735/Src/st7735.c ****   init_cmds2[] = {            // Init for 7735S, part 2 (160x80 display)
+  69:Drivers/ST7735/Src/st7735.c ****     3,                        //  3 commands in list:
+  70:Drivers/ST7735/Src/st7735.c ****     ST7735_CASET  , 4      ,  //  1: Column addr set, 4 args, no delay:
+  71:Drivers/ST7735/Src/st7735.c ****       0x00, 0x00,             //     XSTART = 0
+  72:Drivers/ST7735/Src/st7735.c ****       0x00, 0x4F,             //     XEND = 79
+  73:Drivers/ST7735/Src/st7735.c ****     ST7735_RASET  , 4      ,  //  2: Row addr set, 4 args, no delay:
+  74:Drivers/ST7735/Src/st7735.c ****       0x00, 0x00,             //     XSTART = 0
+  75:Drivers/ST7735/Src/st7735.c ****       0x00, 0x9F ,            //     XEND = 159
+  76:Drivers/ST7735/Src/st7735.c ****     ST7735_INVOFF, 1},        //  3: Invert colors
+  77:Drivers/ST7735/Src/st7735.c **** #endif
+  78:Drivers/ST7735/Src/st7735.c **** 
+  79:Drivers/ST7735/Src/st7735.c ****   init_cmds3[] = {            // Init for 7735R, part 3 (red or green tab)
+  80:Drivers/ST7735/Src/st7735.c ****     4,                        //  4 commands in list:
+  81:Drivers/ST7735/Src/st7735.c ****     ST7735_GMCTRP1, 16      , //  1: Magical unicorn dust, 16 args, no delay:
+  82:Drivers/ST7735/Src/st7735.c ****       0x02, 0x1c, 0x07, 0x12,
+  83:Drivers/ST7735/Src/st7735.c ****       0x37, 0x32, 0x29, 0x2d,
+  84:Drivers/ST7735/Src/st7735.c ****       0x29, 0x25, 0x2B, 0x39,
+  85:Drivers/ST7735/Src/st7735.c ****       0x00, 0x01, 0x03, 0x10,
+  86:Drivers/ST7735/Src/st7735.c ****     ST7735_GMCTRN1, 16      , //  2: Sparkles and rainbows, 16 args, no delay:
+  87:Drivers/ST7735/Src/st7735.c ****       0x03, 0x1d, 0x07, 0x06,
+  88:Drivers/ST7735/Src/st7735.c ****       0x2E, 0x2C, 0x29, 0x2D,
+  89:Drivers/ST7735/Src/st7735.c ****       0x2E, 0x2E, 0x37, 0x3F,
+  90:Drivers/ST7735/Src/st7735.c ****       0x00, 0x00, 0x02, 0x10,
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 3
+
+
+  91:Drivers/ST7735/Src/st7735.c ****     ST7735_NORON  ,    DELAY, //  3: Normal display on, no args, w/delay
+  92:Drivers/ST7735/Src/st7735.c ****       10,                     //     10 ms delay
+  93:Drivers/ST7735/Src/st7735.c ****     ST7735_DISPON ,    DELAY, //  4: Main screen turn on, no args w/delay
+  94:Drivers/ST7735/Src/st7735.c ****       100 };                  //     100 ms delay
+  95:Drivers/ST7735/Src/st7735.c **** 
+  96:Drivers/ST7735/Src/st7735.c **** /* ---------------------- Alignment-safe SPI transmit ----------------------
+  97:Drivers/ST7735/Src/st7735.c ****    STM32C0 SPI (Cortex-M0+) may hardfault if peripheral attempts half-word
+  98:Drivers/ST7735/Src/st7735.c ****    memory accesses to unaligned addresses (e.g. LDRH to odd address).
+  99:Drivers/ST7735/Src/st7735.c ****    To be safe, copy unaligned buffers to a 2-byte aligned temporary buffer
+ 100:Drivers/ST7735/Src/st7735.c ****    and transmit in chunks. */
+ 101:Drivers/ST7735/Src/st7735.c **** /*
+ 102:Drivers/ST7735/Src/st7735.c **** static void ST7735_SPI_Write(uint8_t *data, uint32_t size){
+ 103:Drivers/ST7735/Src/st7735.c ****     // 如果SPI正忙，等待
+ 104:Drivers/ST7735/Src/st7735.c ****     while(HAL_SPI_GetState(&ST7735_SPI_PORT) == HAL_SPI_STATE_BUSY_TX);
+ 105:Drivers/ST7735/Src/st7735.c ****     
+ 106:Drivers/ST7735/Src/st7735.c ****     // 对齐检查
+ 107:Drivers/ST7735/Src/st7735.c ****     if ((((uint32_t)data) & 0x1) == 0) {
+ 108:Drivers/ST7735/Src/st7735.c ****         uint32_t remaining = size;
+ 109:Drivers/ST7735/Src/st7735.c ****         uint8_t *ptr = data;
+ 110:Drivers/ST7735/Src/st7735.c ****         
+ 111:Drivers/ST7735/Src/st7735.c ****         while (remaining) {
+ 112:Drivers/ST7735/Src/st7735.c ****             uint32_t chunk = (remaining > 0xFFFF) ? 0xFFFF : remaining;
+ 113:Drivers/ST7735/Src/st7735.c ****             
+ 114:Drivers/ST7735/Src/st7735.c ****             // 清除SPI错误标志（如果有）
+ 115:Drivers/ST7735/Src/st7735.c ****             __HAL_SPI_CLEAR_OVRFLAG(&ST7735_SPI_PORT);
+ 116:Drivers/ST7735/Src/st7735.c ****             
+ 117:Drivers/ST7735/Src/st7735.c ****             // 开始DMA传输
+ 118:Drivers/ST7735/Src/st7735.c ****             HAL_StatusTypeDef status = HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, ptr, (uint16_t)chunk)
+ 119:Drivers/ST7735/Src/st7735.c ****             
+ 120:Drivers/ST7735/Src/st7735.c ****             if (status == HAL_OK) {
+ 121:Drivers/ST7735/Src/st7735.c ****                 // 等待DMA传输完成
+ 122:Drivers/ST7735/Src/st7735.c ****                 while (HAL_SPI_GetState(&ST7735_SPI_PORT) == HAL_SPI_STATE_BUSY_TX);
+ 123:Drivers/ST7735/Src/st7735.c ****             } else {
+ 124:Drivers/ST7735/Src/st7735.c ****                 // 如果DMA失败，回退到阻塞模式
+ 125:Drivers/ST7735/Src/st7735.c ****                 HAL_SPI_Transmit(&ST7735_SPI_PORT, ptr, (uint16_t)chunk, HAL_MAX_DELAY);
+ 126:Drivers/ST7735/Src/st7735.c ****             }
+ 127:Drivers/ST7735/Src/st7735.c ****             
+ 128:Drivers/ST7735/Src/st7735.c ****             ptr += chunk;
+ 129:Drivers/ST7735/Src/st7735.c ****             remaining -= chunk;
+ 130:Drivers/ST7735/Src/st7735.c ****         }
+ 131:Drivers/ST7735/Src/st7735.c ****         return;
+ 132:Drivers/ST7735/Src/st7735.c ****     }
+ 133:Drivers/ST7735/Src/st7735.c ****     
+ 134:Drivers/ST7735/Src/st7735.c ****     // 非对齐缓冲区处理
+ 135:Drivers/ST7735/Src/st7735.c ****     static uint8_t aligned_buf[512] __attribute__((aligned(2)));
+ 136:Drivers/ST7735/Src/st7735.c ****     uint32_t remaining = size;
+ 137:Drivers/ST7735/Src/st7735.c ****     uint8_t *ptr = data;
+ 138:Drivers/ST7735/Src/st7735.c ****     
+ 139:Drivers/ST7735/Src/st7735.c ****     while (remaining) {
+ 140:Drivers/ST7735/Src/st7735.c ****         uint32_t chunk = (remaining > sizeof(aligned_buf)) ? sizeof(aligned_buf) : remaining;
+ 141:Drivers/ST7735/Src/st7735.c ****         memcpy(aligned_buf, ptr, chunk);
+ 142:Drivers/ST7735/Src/st7735.c ****         
+ 143:Drivers/ST7735/Src/st7735.c ****         // 等待SPI就绪
+ 144:Drivers/ST7735/Src/st7735.c ****         while(HAL_SPI_GetState(&ST7735_SPI_PORT) == HAL_SPI_STATE_BUSY_TX);
+ 145:Drivers/ST7735/Src/st7735.c ****         
+ 146:Drivers/ST7735/Src/st7735.c ****         HAL_StatusTypeDef status = HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, aligned_buf, (uint16_t)ch
+ 147:Drivers/ST7735/Src/st7735.c ****         
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 4
+
+
+ 148:Drivers/ST7735/Src/st7735.c ****         if (status == HAL_OK) {
+ 149:Drivers/ST7735/Src/st7735.c ****             // 等待传输完成
+ 150:Drivers/ST7735/Src/st7735.c ****             while (HAL_SPI_GetState(&ST7735_SPI_PORT) == HAL_SPI_STATE_BUSY_TX);
+ 151:Drivers/ST7735/Src/st7735.c ****         } else {
+ 152:Drivers/ST7735/Src/st7735.c ****             HAL_SPI_Transmit(&ST7735_SPI_PORT, aligned_buf, (uint16_t)chunk, HAL_MAX_DELAY);
+ 153:Drivers/ST7735/Src/st7735.c ****         }
+ 154:Drivers/ST7735/Src/st7735.c ****         
+ 155:Drivers/ST7735/Src/st7735.c ****         ptr += chunk;
+ 156:Drivers/ST7735/Src/st7735.c ****         remaining -= chunk;
+ 157:Drivers/ST7735/Src/st7735.c ****     }
+ 158:Drivers/ST7735/Src/st7735.c **** }
+ 159:Drivers/ST7735/Src/st7735.c **** */
+ 160:Drivers/ST7735/Src/st7735.c **** 
+ 161:Drivers/ST7735/Src/st7735.c **** static void ST7735_SPI_Write(uint8_t *data, uint32_t size)
+ 162:Drivers/ST7735/Src/st7735.c **** {
+ 163:Drivers/ST7735/Src/st7735.c ****     // If buffer address is even/aligned, we can transmit directly.
+ 164:Drivers/ST7735/Src/st7735.c ****     if ((((uint32_t)data) & 0x1) == 0) {
+ 165:Drivers/ST7735/Src/st7735.c ****         // transmit in chunks if size is large (some HAL drivers may limit length)
+ 166:Drivers/ST7735/Src/st7735.c ****         uint32_t remaining = size;
+ 167:Drivers/ST7735/Src/st7735.c ****         uint8_t *ptr = data;
+ 168:Drivers/ST7735/Src/st7735.c ****         while (remaining) {
+ 169:Drivers/ST7735/Src/st7735.c ****             uint32_t chunk = (remaining > 0xFFFF) ? 0xFFFF : remaining;
+ 170:Drivers/ST7735/Src/st7735.c ****             HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, ptr, (uint16_t)chunk);
+ 171:Drivers/ST7735/Src/st7735.c ****             while(HAL_SPI_GetState(&hspi1) != HAL_SPI_STATE_READY){
+ 172:Drivers/ST7735/Src/st7735.c ****               //等待SPI就绪
+ 173:Drivers/ST7735/Src/st7735.c ****             }
+ 174:Drivers/ST7735/Src/st7735.c ****             //HAL_SPI_Transmit(&ST7735_SPI_PORT, ptr, (uint16_t)chunk, HAL_MAX_DELAY);
+ 175:Drivers/ST7735/Src/st7735.c ****             ptr += chunk;
+ 176:Drivers/ST7735/Src/st7735.c ****             remaining -= chunk;
+ 177:Drivers/ST7735/Src/st7735.c ****         }
+ 178:Drivers/ST7735/Src/st7735.c ****         return;
+ 179:Drivers/ST7735/Src/st7735.c ****     }
+ 180:Drivers/ST7735/Src/st7735.c **** 
+ 181:Drivers/ST7735/Src/st7735.c ****     // Unaligned: copy to aligned temporary buffer in chunks
+ 182:Drivers/ST7735/Src/st7735.c ****     static uint8_t aligned_buf[512] __attribute__((aligned(2)));
+ 183:Drivers/ST7735/Src/st7735.c ****     uint32_t remaining = size;
+ 184:Drivers/ST7735/Src/st7735.c ****     uint8_t *ptr = data;
+ 185:Drivers/ST7735/Src/st7735.c ****     while (remaining) {
+ 186:Drivers/ST7735/Src/st7735.c ****         uint32_t chunk = (remaining > sizeof(aligned_buf)) ? sizeof(aligned_buf) : remaining;
+ 187:Drivers/ST7735/Src/st7735.c ****         memcpy(aligned_buf, ptr, chunk);
+ 188:Drivers/ST7735/Src/st7735.c ****         HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, aligned_buf, (uint16_t)chunk);
+ 189:Drivers/ST7735/Src/st7735.c ****         while(HAL_SPI_GetState(&hspi1) != HAL_SPI_STATE_READY){
+ 190:Drivers/ST7735/Src/st7735.c ****           //等待SPI就绪
+ 191:Drivers/ST7735/Src/st7735.c ****         }
+ 192:Drivers/ST7735/Src/st7735.c ****         //HAL_SPI_Transmit(&ST7735_SPI_PORT, aligned_buf, (uint16_t)chunk, HAL_MAX_DELAY);
+ 193:Drivers/ST7735/Src/st7735.c ****         ptr += chunk;
+ 194:Drivers/ST7735/Src/st7735.c ****         remaining -= chunk;
+ 195:Drivers/ST7735/Src/st7735.c ****     }
+ 196:Drivers/ST7735/Src/st7735.c **** }
+ 197:Drivers/ST7735/Src/st7735.c **** 
+ 198:Drivers/ST7735/Src/st7735.c **** 
+ 199:Drivers/ST7735/Src/st7735.c **** /* ---------------------- low-level helpers ---------------------- */
+ 200:Drivers/ST7735/Src/st7735.c **** 
+ 201:Drivers/ST7735/Src/st7735.c **** static void ST7735_Select() {
+  26              		.loc 1 201 29 view -0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 5
+
+
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30 0000 10B5     		push	{r4, lr}
+  31              	.LCFI0:
+  32              		.cfi_def_cfa_offset 8
+  33              		.cfi_offset 4, -8
+  34              		.cfi_offset 14, -4
+ 202:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_CS_GPIO_Port, ST7735_CS_Pin, GPIO_PIN_RESET);
+  35              		.loc 1 202 5 view .LVU1
+  36 0002 8021     		movs	r1, #128
+  37 0004 A020     		movs	r0, #160
+  38 0006 0022     		movs	r2, #0
+  39 0008 4900     		lsls	r1, r1, #1
+  40 000a C005     		lsls	r0, r0, #23
+  41 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  42              	.LVL0:
+ 203:Drivers/ST7735/Src/st7735.c **** }
+  43              		.loc 1 203 1 is_stmt 0 view .LVU2
+  44              		@ sp needed
+  45 0010 10BD     		pop	{r4, pc}
+  46              		.cfi_endproc
+  47              	.LFE346:
+  49              		.section	.text.ST7735_Reset,"ax",%progbits
+  50              		.align	1
+  51              		.syntax unified
+  52              		.code	16
+  53              		.thumb_func
+  55              	ST7735_Reset:
+  56              	.LFB348:
+ 204:Drivers/ST7735/Src/st7735.c **** 
+ 205:Drivers/ST7735/Src/st7735.c **** void ST7735_Unselect() {
+ 206:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_CS_GPIO_Port, ST7735_CS_Pin, GPIO_PIN_SET);
+ 207:Drivers/ST7735/Src/st7735.c **** }
+ 208:Drivers/ST7735/Src/st7735.c **** 
+ 209:Drivers/ST7735/Src/st7735.c **** static void ST7735_Reset() {
+  57              		.loc 1 209 28 is_stmt 1 view -0
+  58              		.cfi_startproc
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+  61 0000 10B5     		push	{r4, lr}
+  62              	.LCFI1:
+  63              		.cfi_def_cfa_offset 8
+  64              		.cfi_offset 4, -8
+  65              		.cfi_offset 14, -4
+ 210:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_RES_GPIO_Port, ST7735_RES_Pin, GPIO_PIN_RESET);
+  66              		.loc 1 210 5 view .LVU4
+  67 0002 A024     		movs	r4, #160
+  68 0004 E405     		lsls	r4, r4, #23
+  69 0006 0022     		movs	r2, #0
+  70 0008 0821     		movs	r1, #8
+  71 000a 2000     		movs	r0, r4
+  72 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  73              	.LVL1:
+ 211:Drivers/ST7735/Src/st7735.c ****     HAL_Delay(5);
+  74              		.loc 1 211 5 view .LVU5
+  75 0010 0520     		movs	r0, #5
+  76 0012 FFF7FEFF 		bl	HAL_Delay
+  77              	.LVL2:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 6
+
+
+ 212:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_RES_GPIO_Port, ST7735_RES_Pin, GPIO_PIN_SET);
+  78              		.loc 1 212 5 view .LVU6
+  79 0016 0122     		movs	r2, #1
+  80 0018 0821     		movs	r1, #8
+  81 001a 2000     		movs	r0, r4
+  82 001c FFF7FEFF 		bl	HAL_GPIO_WritePin
+  83              	.LVL3:
+ 213:Drivers/ST7735/Src/st7735.c **** }
+  84              		.loc 1 213 1 is_stmt 0 view .LVU7
+  85              		@ sp needed
+  86 0020 10BD     		pop	{r4, pc}
+  87              		.cfi_endproc
+  88              	.LFE348:
+  90              		.section	.text.ST7735_SPI_Write,"ax",%progbits
+  91              		.align	1
+  92              		.syntax unified
+  93              		.code	16
+  94              		.thumb_func
+  96              	ST7735_SPI_Write:
+  97              	.LVL4:
+  98              	.LFB345:
+ 162:Drivers/ST7735/Src/st7735.c ****     // If buffer address is even/aligned, we can transmit directly.
+  99              		.loc 1 162 1 is_stmt 1 view -0
+ 100              		.cfi_startproc
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 162:Drivers/ST7735/Src/st7735.c ****     // If buffer address is even/aligned, we can transmit directly.
+ 103              		.loc 1 162 1 is_stmt 0 view .LVU9
+ 104 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 105              	.LCFI2:
+ 106              		.cfi_def_cfa_offset 24
+ 107              		.cfi_offset 3, -24
+ 108              		.cfi_offset 4, -20
+ 109              		.cfi_offset 5, -16
+ 110              		.cfi_offset 6, -12
+ 111              		.cfi_offset 7, -8
+ 112              		.cfi_offset 14, -4
+ 113 0002 0600     		movs	r6, r0
+ 114 0004 0C00     		movs	r4, r1
+ 164:Drivers/ST7735/Src/st7735.c ****         // transmit in chunks if size is large (some HAL drivers may limit length)
+ 115              		.loc 1 164 5 is_stmt 1 view .LVU10
+ 164:Drivers/ST7735/Src/st7735.c ****         // transmit in chunks if size is large (some HAL drivers may limit length)
+ 116              		.loc 1 164 8 is_stmt 0 view .LVU11
+ 117 0006 C307     		lsls	r3, r0, #31
+ 118 0008 27D4     		bmi	.L5
+ 119 000a 0BE0     		b	.L4
+ 120              	.LVL5:
+ 121              	.L6:
+ 122              	.LBB2:
+ 123              	.LBB3:
+ 170:Drivers/ST7735/Src/st7735.c ****             while(HAL_SPI_GetState(&hspi1) != HAL_SPI_STATE_READY){
+ 124              		.loc 1 170 13 is_stmt 1 view .LVU12
+ 125 000c AAB2     		uxth	r2, r5
+ 126 000e 1848     		ldr	r0, .L14
+ 127 0010 3100     		movs	r1, r6
+ 128 0012 FFF7FEFF 		bl	HAL_SPI_Transmit_DMA
+ 129              	.LVL6:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 7
+
+
+ 171:Drivers/ST7735/Src/st7735.c ****               //等待SPI就绪
+ 130              		.loc 1 171 13 view .LVU13
+ 131              	.L7:
+ 173:Drivers/ST7735/Src/st7735.c ****             //HAL_SPI_Transmit(&ST7735_SPI_PORT, ptr, (uint16_t)chunk, HAL_MAX_DELAY);
+ 132              		.loc 1 173 13 view .LVU14
+ 171:Drivers/ST7735/Src/st7735.c ****               //等待SPI就绪
+ 133              		.loc 1 171 44 discriminator 1 view .LVU15
+ 171:Drivers/ST7735/Src/st7735.c ****               //等待SPI就绪
+ 134              		.loc 1 171 19 is_stmt 0 discriminator 1 view .LVU16
+ 135 0016 1648     		ldr	r0, .L14
+ 136 0018 FFF7FEFF 		bl	HAL_SPI_GetState
+ 137              	.LVL7:
+ 171:Drivers/ST7735/Src/st7735.c ****               //等待SPI就绪
+ 138              		.loc 1 171 44 discriminator 1 view .LVU17
+ 139 001c 0128     		cmp	r0, #1
+ 140 001e FAD1     		bne	.L7
+ 175:Drivers/ST7735/Src/st7735.c ****             remaining -= chunk;
+ 141              		.loc 1 175 13 is_stmt 1 view .LVU18
+ 175:Drivers/ST7735/Src/st7735.c ****             remaining -= chunk;
+ 142              		.loc 1 175 17 is_stmt 0 view .LVU19
+ 143 0020 7619     		adds	r6, r6, r5
+ 144              	.LVL8:
+ 176:Drivers/ST7735/Src/st7735.c ****         }
+ 145              		.loc 1 176 13 is_stmt 1 view .LVU20
+ 176:Drivers/ST7735/Src/st7735.c ****         }
+ 146              		.loc 1 176 23 is_stmt 0 view .LVU21
+ 147 0022 641B     		subs	r4, r4, r5
+ 148              	.LVL9:
+ 149              	.L4:
+ 176:Drivers/ST7735/Src/st7735.c ****         }
+ 150              		.loc 1 176 23 view .LVU22
+ 151              	.LBE3:
+ 168:Drivers/ST7735/Src/st7735.c ****             uint32_t chunk = (remaining > 0xFFFF) ? 0xFFFF : remaining;
+ 152              		.loc 1 168 16 is_stmt 1 view .LVU23
+ 153 0024 002C     		cmp	r4, #0
+ 154 0026 21D0     		beq	.L3
+ 155              	.LBB4:
+ 169:Drivers/ST7735/Src/st7735.c ****             HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, ptr, (uint16_t)chunk);
+ 156              		.loc 1 169 13 view .LVU24
+ 169:Drivers/ST7735/Src/st7735.c ****             HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, ptr, (uint16_t)chunk);
+ 157              		.loc 1 169 22 is_stmt 0 view .LVU25
+ 158 0028 2500     		movs	r5, r4
+ 159 002a 8023     		movs	r3, #128
+ 160 002c 5B02     		lsls	r3, r3, #9
+ 161 002e 9C42     		cmp	r4, r3
+ 162 0030 ECD3     		bcc	.L6
+ 163 0032 104D     		ldr	r5, .L14+4
+ 164 0034 EAE7     		b	.L6
+ 165              	.LVL10:
+ 166              	.L10:
+ 169:Drivers/ST7735/Src/st7735.c ****             HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, ptr, (uint16_t)chunk);
+ 167              		.loc 1 169 22 view .LVU26
+ 168              	.LBE4:
+ 169              	.LBE2:
+ 170              	.LBB5:
+ 187:Drivers/ST7735/Src/st7735.c ****         HAL_SPI_Transmit_DMA(&ST7735_SPI_PORT, aligned_buf, (uint16_t)chunk);
+ 171              		.loc 1 187 9 is_stmt 1 view .LVU27
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 8
+
+
+ 172 0036 104F     		ldr	r7, .L14+8
+ 173 0038 2A00     		movs	r2, r5
+ 174 003a 3100     		movs	r1, r6
+ 175 003c 3800     		movs	r0, r7
+ 176 003e FFF7FEFF 		bl	memcpy
+ 177              	.LVL11:
+ 188:Drivers/ST7735/Src/st7735.c ****         while(HAL_SPI_GetState(&hspi1) != HAL_SPI_STATE_READY){
+ 178              		.loc 1 188 9 view .LVU28
+ 179 0042 AAB2     		uxth	r2, r5
+ 180 0044 0A48     		ldr	r0, .L14
+ 181 0046 3900     		movs	r1, r7
+ 182 0048 FFF7FEFF 		bl	HAL_SPI_Transmit_DMA
+ 183              	.LVL12:
+ 189:Drivers/ST7735/Src/st7735.c ****           //等待SPI就绪
+ 184              		.loc 1 189 9 view .LVU29
+ 185              	.L11:
+ 191:Drivers/ST7735/Src/st7735.c ****         //HAL_SPI_Transmit(&ST7735_SPI_PORT, aligned_buf, (uint16_t)chunk, HAL_MAX_DELAY);
+ 186              		.loc 1 191 9 view .LVU30
+ 189:Drivers/ST7735/Src/st7735.c ****           //等待SPI就绪
+ 187              		.loc 1 189 40 discriminator 1 view .LVU31
+ 189:Drivers/ST7735/Src/st7735.c ****           //等待SPI就绪
+ 188              		.loc 1 189 15 is_stmt 0 discriminator 1 view .LVU32
+ 189 004c 0848     		ldr	r0, .L14
+ 190 004e FFF7FEFF 		bl	HAL_SPI_GetState
+ 191              	.LVL13:
+ 189:Drivers/ST7735/Src/st7735.c ****           //等待SPI就绪
+ 192              		.loc 1 189 40 discriminator 1 view .LVU33
+ 193 0052 0128     		cmp	r0, #1
+ 194 0054 FAD1     		bne	.L11
+ 193:Drivers/ST7735/Src/st7735.c ****         remaining -= chunk;
+ 195              		.loc 1 193 9 is_stmt 1 view .LVU34
+ 193:Drivers/ST7735/Src/st7735.c ****         remaining -= chunk;
+ 196              		.loc 1 193 13 is_stmt 0 view .LVU35
+ 197 0056 7619     		adds	r6, r6, r5
+ 198              	.LVL14:
+ 194:Drivers/ST7735/Src/st7735.c ****     }
+ 199              		.loc 1 194 9 is_stmt 1 view .LVU36
+ 194:Drivers/ST7735/Src/st7735.c ****     }
+ 200              		.loc 1 194 19 is_stmt 0 view .LVU37
+ 201 0058 641B     		subs	r4, r4, r5
+ 202              	.LVL15:
+ 203              	.L5:
+ 194:Drivers/ST7735/Src/st7735.c ****     }
+ 204              		.loc 1 194 19 view .LVU38
+ 205              	.LBE5:
+ 185:Drivers/ST7735/Src/st7735.c ****         uint32_t chunk = (remaining > sizeof(aligned_buf)) ? sizeof(aligned_buf) : remaining;
+ 206              		.loc 1 185 12 is_stmt 1 view .LVU39
+ 207 005a 002C     		cmp	r4, #0
+ 208 005c 06D0     		beq	.L3
+ 209              	.LBB6:
+ 186:Drivers/ST7735/Src/st7735.c ****         memcpy(aligned_buf, ptr, chunk);
+ 210              		.loc 1 186 9 view .LVU40
+ 186:Drivers/ST7735/Src/st7735.c ****         memcpy(aligned_buf, ptr, chunk);
+ 211              		.loc 1 186 18 is_stmt 0 view .LVU41
+ 212 005e 2500     		movs	r5, r4
+ 213 0060 8023     		movs	r3, #128
+ 214 0062 9B00     		lsls	r3, r3, #2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 9
+
+
+ 215 0064 9C42     		cmp	r4, r3
+ 216 0066 E6D9     		bls	.L10
+ 217 0068 1D00     		movs	r5, r3
+ 218 006a E4E7     		b	.L10
+ 219              	.LVL16:
+ 220              	.L3:
+ 186:Drivers/ST7735/Src/st7735.c ****         memcpy(aligned_buf, ptr, chunk);
+ 221              		.loc 1 186 18 view .LVU42
+ 222              	.LBE6:
+ 196:Drivers/ST7735/Src/st7735.c **** 
+ 223              		.loc 1 196 1 view .LVU43
+ 224              		@ sp needed
+ 225 006c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 226              	.L15:
+ 227 006e C046     		.align	2
+ 228              	.L14:
+ 229 0070 00000000 		.word	hspi1
+ 230 0074 FFFF0000 		.word	65535
+ 231 0078 00000000 		.word	aligned_buf.1
+ 232              		.cfi_endproc
+ 233              	.LFE345:
+ 235              		.section	.text.ST7735_WriteCommand,"ax",%progbits
+ 236              		.align	1
+ 237              		.syntax unified
+ 238              		.code	16
+ 239              		.thumb_func
+ 241              	ST7735_WriteCommand:
+ 242              	.LVL17:
+ 243              	.LFB349:
+ 214:Drivers/ST7735/Src/st7735.c **** 
+ 215:Drivers/ST7735/Src/st7735.c **** static void ST7735_WriteCommand(uint8_t cmd) {
+ 244              		.loc 1 215 46 is_stmt 1 view -0
+ 245              		.cfi_startproc
+ 246              		@ args = 0, pretend = 0, frame = 8
+ 247              		@ frame_needed = 0, uses_anonymous_args = 0
+ 248              		.loc 1 215 46 is_stmt 0 view .LVU45
+ 249 0000 10B5     		push	{r4, lr}
+ 250              	.LCFI3:
+ 251              		.cfi_def_cfa_offset 8
+ 252              		.cfi_offset 4, -8
+ 253              		.cfi_offset 14, -4
+ 254 0002 82B0     		sub	sp, sp, #8
+ 255              	.LCFI4:
+ 256              		.cfi_def_cfa_offset 16
+ 257 0004 6B46     		mov	r3, sp
+ 258 0006 DC1D     		adds	r4, r3, #7
+ 259 0008 D871     		strb	r0, [r3, #7]
+ 216:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_DC_GPIO_Port, ST7735_DC_Pin, GPIO_PIN_RESET);
+ 260              		.loc 1 216 5 is_stmt 1 view .LVU46
+ 261 000a A020     		movs	r0, #160
+ 262              	.LVL18:
+ 263              		.loc 1 216 5 is_stmt 0 view .LVU47
+ 264 000c 0022     		movs	r2, #0
+ 265 000e 8021     		movs	r1, #128
+ 266 0010 C005     		lsls	r0, r0, #23
+ 267 0012 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 268              	.LVL19:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 10
+
+
+ 217:Drivers/ST7735/Src/st7735.c ****     ST7735_SPI_Write(&cmd, 1);
+ 269              		.loc 1 217 5 is_stmt 1 view .LVU48
+ 270 0016 0121     		movs	r1, #1
+ 271 0018 2000     		movs	r0, r4
+ 272 001a FFF7FEFF 		bl	ST7735_SPI_Write
+ 273              	.LVL20:
+ 218:Drivers/ST7735/Src/st7735.c **** }
+ 274              		.loc 1 218 1 is_stmt 0 view .LVU49
+ 275 001e 02B0     		add	sp, sp, #8
+ 276              		@ sp needed
+ 277 0020 10BD     		pop	{r4, pc}
+ 278              		.cfi_endproc
+ 279              	.LFE349:
+ 281              		.section	.text.ST7735_WriteData,"ax",%progbits
+ 282              		.align	1
+ 283              		.syntax unified
+ 284              		.code	16
+ 285              		.thumb_func
+ 287              	ST7735_WriteData:
+ 288              	.LVL21:
+ 289              	.LFB350:
+ 219:Drivers/ST7735/Src/st7735.c **** 
+ 220:Drivers/ST7735/Src/st7735.c **** static void ST7735_WriteData(uint8_t* buff, size_t buff_size) {
+ 290              		.loc 1 220 63 is_stmt 1 view -0
+ 291              		.cfi_startproc
+ 292              		@ args = 0, pretend = 0, frame = 0
+ 293              		@ frame_needed = 0, uses_anonymous_args = 0
+ 294              		.loc 1 220 63 is_stmt 0 view .LVU51
+ 295 0000 70B5     		push	{r4, r5, r6, lr}
+ 296              	.LCFI5:
+ 297              		.cfi_def_cfa_offset 16
+ 298              		.cfi_offset 4, -16
+ 299              		.cfi_offset 5, -12
+ 300              		.cfi_offset 6, -8
+ 301              		.cfi_offset 14, -4
+ 302 0002 0400     		movs	r4, r0
+ 303 0004 0D00     		movs	r5, r1
+ 221:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_DC_GPIO_Port, ST7735_DC_Pin, GPIO_PIN_SET);
+ 304              		.loc 1 221 5 is_stmt 1 view .LVU52
+ 305 0006 A020     		movs	r0, #160
+ 306              	.LVL22:
+ 307              		.loc 1 221 5 is_stmt 0 view .LVU53
+ 308 0008 0122     		movs	r2, #1
+ 309 000a 8021     		movs	r1, #128
+ 310              	.LVL23:
+ 311              		.loc 1 221 5 view .LVU54
+ 312 000c C005     		lsls	r0, r0, #23
+ 313 000e FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 314              	.LVL24:
+ 222:Drivers/ST7735/Src/st7735.c ****     ST7735_SPI_Write(buff, (uint32_t)buff_size);
+ 315              		.loc 1 222 5 is_stmt 1 view .LVU55
+ 316 0012 2900     		movs	r1, r5
+ 317 0014 2000     		movs	r0, r4
+ 318 0016 FFF7FEFF 		bl	ST7735_SPI_Write
+ 319              	.LVL25:
+ 223:Drivers/ST7735/Src/st7735.c **** }
+ 320              		.loc 1 223 1 is_stmt 0 view .LVU56
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 11
+
+
+ 321              		@ sp needed
+ 322              	.LVL26:
+ 323              	.LVL27:
+ 324              		.loc 1 223 1 view .LVU57
+ 325 001a 70BD     		pop	{r4, r5, r6, pc}
+ 326              		.cfi_endproc
+ 327              	.LFE350:
+ 329              		.section	.text.ST7735_ExecuteCommandList,"ax",%progbits
+ 330              		.align	1
+ 331              		.syntax unified
+ 332              		.code	16
+ 333              		.thumb_func
+ 335              	ST7735_ExecuteCommandList:
+ 336              	.LVL28:
+ 337              	.LFB351:
+ 224:Drivers/ST7735/Src/st7735.c **** 
+ 225:Drivers/ST7735/Src/st7735.c **** static void ST7735_ExecuteCommandList(const uint8_t *addr) {
+ 338              		.loc 1 225 60 is_stmt 1 view -0
+ 339              		.cfi_startproc
+ 340              		@ args = 0, pretend = 0, frame = 0
+ 341              		@ frame_needed = 0, uses_anonymous_args = 0
+ 342              		.loc 1 225 60 is_stmt 0 view .LVU59
+ 343 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 344              	.LCFI6:
+ 345              		.cfi_def_cfa_offset 24
+ 346              		.cfi_offset 3, -24
+ 347              		.cfi_offset 4, -20
+ 348              		.cfi_offset 5, -16
+ 349              		.cfi_offset 6, -12
+ 350              		.cfi_offset 7, -8
+ 351              		.cfi_offset 14, -4
+ 226:Drivers/ST7735/Src/st7735.c ****     uint8_t numCommands, numArgs;
+ 352              		.loc 1 226 5 is_stmt 1 view .LVU60
+ 227:Drivers/ST7735/Src/st7735.c ****     uint16_t ms;
+ 353              		.loc 1 227 5 view .LVU61
+ 228:Drivers/ST7735/Src/st7735.c **** 
+ 229:Drivers/ST7735/Src/st7735.c ****     numCommands = *addr++;
+ 354              		.loc 1 229 5 view .LVU62
+ 355              		.loc 1 229 24 is_stmt 0 view .LVU63
+ 356 0002 441C     		adds	r4, r0, #1
+ 357              	.LVL29:
+ 358              		.loc 1 229 17 view .LVU64
+ 359 0004 0378     		ldrb	r3, [r0]
+ 360              	.LVL30:
+ 230:Drivers/ST7735/Src/st7735.c ****     while(numCommands--) {
+ 361              		.loc 1 230 5 is_stmt 1 view .LVU65
+ 362              		.loc 1 230 10 is_stmt 0 view .LVU66
+ 363 0006 0AE0     		b	.L19
+ 364              	.LVL31:
+ 365              	.L26:
+ 366              	.LBB7:
+ 231:Drivers/ST7735/Src/st7735.c ****         uint8_t cmd = *addr++;
+ 232:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteCommand(cmd);
+ 233:Drivers/ST7735/Src/st7735.c **** 
+ 234:Drivers/ST7735/Src/st7735.c ****         numArgs = *addr++;
+ 235:Drivers/ST7735/Src/st7735.c ****         // If high bit set, delay follows args
+ 236:Drivers/ST7735/Src/st7735.c ****         ms = numArgs & DELAY;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 12
+
+
+ 237:Drivers/ST7735/Src/st7735.c ****         numArgs &= ~DELAY;
+ 238:Drivers/ST7735/Src/st7735.c ****         if(numArgs) {
+ 239:Drivers/ST7735/Src/st7735.c ****             ST7735_WriteData((uint8_t*)addr, numArgs);
+ 367              		.loc 1 239 13 is_stmt 1 view .LVU67
+ 368 0008 3900     		movs	r1, r7
+ 369 000a 2800     		movs	r0, r5
+ 370 000c FFF7FEFF 		bl	ST7735_WriteData
+ 371              	.LVL32:
+ 240:Drivers/ST7735/Src/st7735.c ****             addr += numArgs;
+ 372              		.loc 1 240 13 view .LVU68
+ 373              		.loc 1 240 18 is_stmt 0 view .LVU69
+ 374 0010 ED19     		adds	r5, r5, r7
+ 375              	.LVL33:
+ 376              		.loc 1 240 18 view .LVU70
+ 377 0012 12E0     		b	.L20
+ 378              	.LVL34:
+ 379              	.L22:
+ 241:Drivers/ST7735/Src/st7735.c ****         }
+ 242:Drivers/ST7735/Src/st7735.c **** 
+ 243:Drivers/ST7735/Src/st7735.c ****         if(ms) {
+ 244:Drivers/ST7735/Src/st7735.c ****             ms = *addr++;
+ 245:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 246:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 380              		.loc 1 246 13 is_stmt 1 view .LVU71
+ 381 0014 FFF7FEFF 		bl	HAL_Delay
+ 382              	.LVL35:
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 383              		.loc 1 244 23 is_stmt 0 view .LVU72
+ 384 0018 2500     		movs	r5, r4
+ 385              	.LVL36:
+ 386              	.L21:
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 387              		.loc 1 244 23 view .LVU73
+ 388 001a 3300     		movs	r3, r6
+ 389 001c 2C00     		movs	r4, r5
+ 390              	.LVL37:
+ 391              	.L19:
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 392              		.loc 1 244 23 view .LVU74
+ 393              	.LBE7:
+ 230:Drivers/ST7735/Src/st7735.c ****         uint8_t cmd = *addr++;
+ 394              		.loc 1 230 11 is_stmt 1 view .LVU75
+ 230:Drivers/ST7735/Src/st7735.c ****         uint8_t cmd = *addr++;
+ 395              		.loc 1 230 22 is_stmt 0 view .LVU76
+ 396 001e 5E1E     		subs	r6, r3, #1
+ 397 0020 F6B2     		uxtb	r6, r6
+ 398              	.LVL38:
+ 230:Drivers/ST7735/Src/st7735.c ****         uint8_t cmd = *addr++;
+ 399              		.loc 1 230 11 view .LVU77
+ 400 0022 002B     		cmp	r3, #0
+ 401 0024 12D0     		beq	.L25
+ 402              	.LBB8:
+ 231:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteCommand(cmd);
+ 403              		.loc 1 231 9 is_stmt 1 view .LVU78
+ 404              	.LVL39:
+ 231:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteCommand(cmd);
+ 405              		.loc 1 231 17 is_stmt 0 view .LVU79
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 13
+
+
+ 406 0026 2078     		ldrb	r0, [r4]
+ 407              	.LVL40:
+ 232:Drivers/ST7735/Src/st7735.c **** 
+ 408              		.loc 1 232 9 is_stmt 1 view .LVU80
+ 409 0028 FFF7FEFF 		bl	ST7735_WriteCommand
+ 410              	.LVL41:
+ 234:Drivers/ST7735/Src/st7735.c ****         // If high bit set, delay follows args
+ 411              		.loc 1 234 9 view .LVU81
+ 234:Drivers/ST7735/Src/st7735.c ****         // If high bit set, delay follows args
+ 412              		.loc 1 234 24 is_stmt 0 view .LVU82
+ 413 002c A51C     		adds	r5, r4, #2
+ 414              	.LVL42:
+ 234:Drivers/ST7735/Src/st7735.c ****         // If high bit set, delay follows args
+ 415              		.loc 1 234 17 view .LVU83
+ 416 002e 6478     		ldrb	r4, [r4, #1]
+ 417              	.LVL43:
+ 236:Drivers/ST7735/Src/st7735.c ****         numArgs &= ~DELAY;
+ 418              		.loc 1 236 9 is_stmt 1 view .LVU84
+ 237:Drivers/ST7735/Src/st7735.c ****         if(numArgs) {
+ 419              		.loc 1 237 9 view .LVU85
+ 237:Drivers/ST7735/Src/st7735.c ****         if(numArgs) {
+ 420              		.loc 1 237 17 is_stmt 0 view .LVU86
+ 421 0030 7F23     		movs	r3, #127
+ 422 0032 1F00     		movs	r7, r3
+ 423 0034 2740     		ands	r7, r4
+ 424              	.LVL44:
+ 238:Drivers/ST7735/Src/st7735.c ****             ST7735_WriteData((uint8_t*)addr, numArgs);
+ 425              		.loc 1 238 9 is_stmt 1 view .LVU87
+ 238:Drivers/ST7735/Src/st7735.c ****             ST7735_WriteData((uint8_t*)addr, numArgs);
+ 426              		.loc 1 238 11 is_stmt 0 view .LVU88
+ 427 0036 2342     		tst	r3, r4
+ 428 0038 E6D1     		bne	.L26
+ 429              	.LVL45:
+ 430              	.L20:
+ 243:Drivers/ST7735/Src/st7735.c ****             ms = *addr++;
+ 431              		.loc 1 243 9 is_stmt 1 view .LVU89
+ 243:Drivers/ST7735/Src/st7735.c ****             ms = *addr++;
+ 432              		.loc 1 243 11 is_stmt 0 view .LVU90
+ 433 003a 64B2     		sxtb	r4, r4
+ 243:Drivers/ST7735/Src/st7735.c ****             ms = *addr++;
+ 434              		.loc 1 243 11 view .LVU91
+ 435 003c 002C     		cmp	r4, #0
+ 436 003e ECDA     		bge	.L21
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 437              		.loc 1 244 13 is_stmt 1 view .LVU92
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 438              		.loc 1 244 23 is_stmt 0 view .LVU93
+ 439 0040 6C1C     		adds	r4, r5, #1
+ 440              	.LVL46:
+ 244:Drivers/ST7735/Src/st7735.c ****             if(ms == 255) ms = 500;
+ 441              		.loc 1 244 18 view .LVU94
+ 442 0042 2878     		ldrb	r0, [r5]
+ 443              	.LVL47:
+ 245:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 444              		.loc 1 245 13 is_stmt 1 view .LVU95
+ 245:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 445              		.loc 1 245 15 is_stmt 0 view .LVU96
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 14
+
+
+ 446 0044 FF28     		cmp	r0, #255
+ 447 0046 E5D1     		bne	.L22
+ 245:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 448              		.loc 1 245 30 discriminator 1 view .LVU97
+ 449 0048 F530     		adds	r0, r0, #245
+ 450              	.LVL48:
+ 245:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 451              		.loc 1 245 30 discriminator 1 view .LVU98
+ 452 004a E3E7     		b	.L22
+ 453              	.LVL49:
+ 454              	.L25:
+ 245:Drivers/ST7735/Src/st7735.c ****             HAL_Delay(ms);
+ 455              		.loc 1 245 30 discriminator 1 view .LVU99
+ 456              	.LBE8:
+ 247:Drivers/ST7735/Src/st7735.c ****         }
+ 248:Drivers/ST7735/Src/st7735.c ****     }
+ 249:Drivers/ST7735/Src/st7735.c **** }
+ 457              		.loc 1 249 1 view .LVU100
+ 458              		@ sp needed
+ 459              	.LVL50:
+ 460              	.LVL51:
+ 461              		.loc 1 249 1 view .LVU101
+ 462 004c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 463              		.cfi_endproc
+ 464              	.LFE351:
+ 466              		.section	.text.ST7735_SetAddressWindow,"ax",%progbits
+ 467              		.align	1
+ 468              		.syntax unified
+ 469              		.code	16
+ 470              		.thumb_func
+ 472              	ST7735_SetAddressWindow:
+ 473              	.LVL52:
+ 474              	.LFB352:
+ 250:Drivers/ST7735/Src/st7735.c **** 
+ 251:Drivers/ST7735/Src/st7735.c **** static void ST7735_SetAddressWindow(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t y1) {
+ 475              		.loc 1 251 85 is_stmt 1 view -0
+ 476              		.cfi_startproc
+ 477              		@ args = 0, pretend = 0, frame = 8
+ 478              		@ frame_needed = 0, uses_anonymous_args = 0
+ 479              		.loc 1 251 85 is_stmt 0 view .LVU103
+ 480 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 481              	.LCFI7:
+ 482              		.cfi_def_cfa_offset 20
+ 483              		.cfi_offset 4, -20
+ 484              		.cfi_offset 5, -16
+ 485              		.cfi_offset 6, -12
+ 486              		.cfi_offset 7, -8
+ 487              		.cfi_offset 14, -4
+ 488 0002 C646     		mov	lr, r8
+ 489 0004 00B5     		push	{lr}
+ 490              	.LCFI8:
+ 491              		.cfi_def_cfa_offset 24
+ 492              		.cfi_offset 8, -24
+ 493 0006 82B0     		sub	sp, sp, #8
+ 494              	.LCFI9:
+ 495              		.cfi_def_cfa_offset 32
+ 496 0008 8046     		mov	r8, r0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 15
+
+
+ 497 000a 0E00     		movs	r6, r1
+ 498 000c 1700     		movs	r7, r2
+ 499 000e 1D00     		movs	r5, r3
+ 252:Drivers/ST7735/Src/st7735.c ****     // column address set
+ 253:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteCommand(ST7735_CASET);
+ 500              		.loc 1 253 5 is_stmt 1 view .LVU104
+ 501 0010 2A20     		movs	r0, #42
+ 502              	.LVL53:
+ 503              		.loc 1 253 5 is_stmt 0 view .LVU105
+ 504 0012 FFF7FEFF 		bl	ST7735_WriteCommand
+ 505              	.LVL54:
+ 254:Drivers/ST7735/Src/st7735.c ****     uint8_t data[] = { 0x00, x0 + ST7735_XSTART, 0x00, x1 + ST7735_XSTART };
+ 506              		.loc 1 254 5 is_stmt 1 view .LVU106
+ 507              		.loc 1 254 13 is_stmt 0 view .LVU107
+ 508 0016 01AC     		add	r4, sp, #4
+ 509 0018 0023     		movs	r3, #0
+ 510 001a 2370     		strb	r3, [r4]
+ 511 001c 4246     		mov	r2, r8
+ 512 001e 6270     		strb	r2, [r4, #1]
+ 513 0020 A370     		strb	r3, [r4, #2]
+ 514 0022 E770     		strb	r7, [r4, #3]
+ 255:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 515              		.loc 1 255 5 is_stmt 1 view .LVU108
+ 516 0024 0421     		movs	r1, #4
+ 517 0026 2000     		movs	r0, r4
+ 518 0028 FFF7FEFF 		bl	ST7735_WriteData
+ 519              	.LVL55:
+ 256:Drivers/ST7735/Src/st7735.c **** 
+ 257:Drivers/ST7735/Src/st7735.c ****     // row address set
+ 258:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteCommand(ST7735_RASET);
+ 520              		.loc 1 258 5 view .LVU109
+ 521 002c 2B20     		movs	r0, #43
+ 522 002e FFF7FEFF 		bl	ST7735_WriteCommand
+ 523              	.LVL56:
+ 259:Drivers/ST7735/Src/st7735.c ****     data[1] = y0 + ST7735_YSTART;
+ 524              		.loc 1 259 5 view .LVU110
+ 525              		.loc 1 259 18 is_stmt 0 view .LVU111
+ 526 0032 1836     		adds	r6, r6, #24
+ 527              	.LVL57:
+ 528              		.loc 1 259 13 view .LVU112
+ 529 0034 6670     		strb	r6, [r4, #1]
+ 260:Drivers/ST7735/Src/st7735.c ****     data[3] = y1 + ST7735_YSTART;
+ 530              		.loc 1 260 5 is_stmt 1 view .LVU113
+ 531              		.loc 1 260 18 is_stmt 0 view .LVU114
+ 532 0036 1835     		adds	r5, r5, #24
+ 533              	.LVL58:
+ 534              		.loc 1 260 13 view .LVU115
+ 535 0038 E570     		strb	r5, [r4, #3]
+ 261:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 536              		.loc 1 261 5 is_stmt 1 view .LVU116
+ 537 003a 0421     		movs	r1, #4
+ 538 003c 2000     		movs	r0, r4
+ 539 003e FFF7FEFF 		bl	ST7735_WriteData
+ 540              	.LVL59:
+ 262:Drivers/ST7735/Src/st7735.c **** 
+ 263:Drivers/ST7735/Src/st7735.c ****     // write to RAM
+ 264:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteCommand(ST7735_RAMWR);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 16
+
+
+ 541              		.loc 1 264 5 view .LVU117
+ 542 0042 2C20     		movs	r0, #44
+ 543 0044 FFF7FEFF 		bl	ST7735_WriteCommand
+ 544              	.LVL60:
+ 265:Drivers/ST7735/Src/st7735.c **** }
+ 545              		.loc 1 265 1 is_stmt 0 view .LVU118
+ 546 0048 02B0     		add	sp, sp, #8
+ 547              		@ sp needed
+ 548              	.LVL61:
+ 549              	.LVL62:
+ 550              	.LVL63:
+ 551              	.LVL64:
+ 552              		.loc 1 265 1 view .LVU119
+ 553 004a 80BC     		pop	{r7}
+ 554 004c B846     		mov	r8, r7
+ 555 004e F0BD     		pop	{r4, r5, r6, r7, pc}
+ 556              		.cfi_endproc
+ 557              	.LFE352:
+ 559              		.section	.text.ST7735_WriteChar,"ax",%progbits
+ 560              		.align	1
+ 561              		.syntax unified
+ 562              		.code	16
+ 563              		.thumb_func
+ 565              	ST7735_WriteChar:
+ 566              	.LVL65:
+ 567              	.LFB355:
+ 266:Drivers/ST7735/Src/st7735.c **** 
+ 267:Drivers/ST7735/Src/st7735.c **** void ST7735_Init() {
+ 268:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 269:Drivers/ST7735/Src/st7735.c ****     ST7735_Reset();
+ 270:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds1);
+ 271:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds2);
+ 272:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds3);
+ 273:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 274:Drivers/ST7735/Src/st7735.c **** }
+ 275:Drivers/ST7735/Src/st7735.c **** 
+ 276:Drivers/ST7735/Src/st7735.c **** void ST7735_DrawPixel(uint16_t x, uint16_t y, uint16_t color) {
+ 277:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT))
+ 278:Drivers/ST7735/Src/st7735.c ****         return;
+ 279:Drivers/ST7735/Src/st7735.c **** 
+ 280:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 281:Drivers/ST7735/Src/st7735.c **** 
+ 282:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+1, y+1);
+ 283:Drivers/ST7735/Src/st7735.c ****     uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 284:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 285:Drivers/ST7735/Src/st7735.c **** 
+ 286:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 287:Drivers/ST7735/Src/st7735.c **** }
+ 288:Drivers/ST7735/Src/st7735.c **** 
+ 289:Drivers/ST7735/Src/st7735.c **** static void ST7735_WriteChar(uint16_t x, uint16_t y, uint8_t ch, FontDef font, uint16_t color, uint
+ 568              		.loc 1 289 114 is_stmt 1 view -0
+ 569              		.cfi_startproc
+ 570              		@ args = 20, pretend = 8, frame = 8
+ 571              		@ frame_needed = 0, uses_anonymous_args = 0
+ 572              		.loc 1 289 114 is_stmt 0 view .LVU121
+ 573 0000 82B0     		sub	sp, sp, #8
+ 574              	.LCFI10:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 17
+
+
+ 575              		.cfi_def_cfa_offset 8
+ 576 0002 F0B5     		push	{r4, r5, r6, r7, lr}
+ 577              	.LCFI11:
+ 578              		.cfi_def_cfa_offset 28
+ 579              		.cfi_offset 4, -28
+ 580              		.cfi_offset 5, -24
+ 581              		.cfi_offset 6, -20
+ 582              		.cfi_offset 7, -16
+ 583              		.cfi_offset 14, -12
+ 584 0004 DE46     		mov	lr, fp
+ 585 0006 5746     		mov	r7, r10
+ 586 0008 4E46     		mov	r6, r9
+ 587 000a 4546     		mov	r5, r8
+ 588 000c E0B5     		push	{r5, r6, r7, lr}
+ 589              	.LCFI12:
+ 590              		.cfi_def_cfa_offset 44
+ 591              		.cfi_offset 8, -44
+ 592              		.cfi_offset 9, -40
+ 593              		.cfi_offset 10, -36
+ 594              		.cfi_offset 11, -32
+ 595 000e 83B0     		sub	sp, sp, #12
+ 596              	.LCFI13:
+ 597              		.cfi_def_cfa_offset 56
+ 598 0010 9346     		mov	fp, r2
+ 599 0012 0DAC     		add	r4, sp, #52
+ 600 0014 0D93     		str	r3, [sp, #52]
+ 601 0016 0FAB     		add	r3, sp, #60
+ 602 0018 1B88     		ldrh	r3, [r3]
+ 603 001a 9846     		mov	r8, r3
+ 604 001c 10AB     		add	r3, sp, #64
+ 605              	.LVL66:
+ 606              		.loc 1 289 114 view .LVU122
+ 607 001e 1F88     		ldrh	r7, [r3]
+ 290:Drivers/ST7735/Src/st7735.c ****     uint32_t i, b, j;
+ 608              		.loc 1 290 5 is_stmt 1 view .LVU123
+ 291:Drivers/ST7735/Src/st7735.c **** 
+ 292:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+font.width-1, y+font.height-1);
+ 609              		.loc 1 292 5 view .LVU124
+ 610 0020 C0B2     		uxtb	r0, r0
+ 611              	.LVL67:
+ 612              		.loc 1 292 5 is_stmt 0 view .LVU125
+ 613 0022 C9B2     		uxtb	r1, r1
+ 614              	.LVL68:
+ 615              		.loc 1 292 41 view .LVU126
+ 616 0024 2578     		ldrb	r5, [r4]
+ 617              		.loc 1 292 36 view .LVU127
+ 618 0026 4219     		adds	r2, r0, r5
+ 619              	.LVL69:
+ 620              		.loc 1 292 36 view .LVU128
+ 621 0028 D2B2     		uxtb	r2, r2
+ 622              		.loc 1 292 57 view .LVU129
+ 623 002a 6378     		ldrb	r3, [r4, #1]
+ 624              	.LVL70:
+ 625              		.loc 1 292 57 view .LVU130
+ 626 002c 9A46     		mov	r10, r3
+ 627              		.loc 1 292 52 view .LVU131
+ 628 002e CB18     		adds	r3, r1, r3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 18
+
+
+ 629 0030 DBB2     		uxtb	r3, r3
+ 630              		.loc 1 292 5 view .LVU132
+ 631 0032 013B     		subs	r3, r3, #1
+ 632 0034 DBB2     		uxtb	r3, r3
+ 633 0036 013A     		subs	r2, r2, #1
+ 634 0038 D2B2     		uxtb	r2, r2
+ 635 003a FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 636              	.LVL71:
+ 293:Drivers/ST7735/Src/st7735.c **** 
+ 294:Drivers/ST7735/Src/st7735.c ****     for(i = 0; i < font.height; i++) {
+ 637              		.loc 1 294 5 is_stmt 1 view .LVU133
+ 638              		.loc 1 294 11 is_stmt 0 view .LVU134
+ 639 003e 0023     		movs	r3, #0
+ 640 0040 9946     		mov	r9, r3
+ 641              		.loc 1 294 5 view .LVU135
+ 642 0042 1AE0     		b	.L29
+ 643              	.LVL72:
+ 644              	.L31:
+ 645              	.LBB9:
+ 295:Drivers/ST7735/Src/st7735.c ****         b = font.data[(ch - 32) * font.height + i];
+ 296:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 297:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ 298:Drivers/ST7735/Src/st7735.c ****                 uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 299:Drivers/ST7735/Src/st7735.c ****                 ST7735_WriteData(data, sizeof(data));
+ 300:Drivers/ST7735/Src/st7735.c ****             } else {
+ 301:Drivers/ST7735/Src/st7735.c ****                 uint8_t data[] = { (uint8_t)(bgcolor >> 8), (uint8_t)(bgcolor & 0xFF) };
+ 646              		.loc 1 301 17 is_stmt 1 view .LVU136
+ 647              		.loc 1 301 36 is_stmt 0 view .LVU137
+ 648 0044 3B0A     		lsrs	r3, r7, #8
+ 649              		.loc 1 301 25 view .LVU138
+ 650 0046 01A8     		add	r0, sp, #4
+ 651 0048 0370     		strb	r3, [r0]
+ 652 004a 4770     		strb	r7, [r0, #1]
+ 302:Drivers/ST7735/Src/st7735.c ****                 ST7735_WriteData(data, sizeof(data));
+ 653              		.loc 1 302 17 is_stmt 1 view .LVU139
+ 654 004c 0221     		movs	r1, #2
+ 655 004e FFF7FEFF 		bl	ST7735_WriteData
+ 656              	.LVL73:
+ 657              	.L32:
+ 658              		.loc 1 302 17 is_stmt 0 view .LVU140
+ 659              	.LBE9:
+ 296:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ 660              		.loc 1 296 37 is_stmt 1 discriminator 2 view .LVU141
+ 661 0052 0134     		adds	r4, r4, #1
+ 662              	.LVL74:
+ 663              	.L30:
+ 296:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ 664              		.loc 1 296 22 discriminator 1 view .LVU142
+ 665 0054 A542     		cmp	r5, r4
+ 666 0056 0DD9     		bls	.L35
+ 297:Drivers/ST7735/Src/st7735.c ****                 uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 667              		.loc 1 297 13 view .LVU143
+ 297:Drivers/ST7735/Src/st7735.c ****                 uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 668              		.loc 1 297 19 is_stmt 0 view .LVU144
+ 669 0058 3300     		movs	r3, r6
+ 670 005a A340     		lsls	r3, r3, r4
+ 297:Drivers/ST7735/Src/st7735.c ****                 uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 19
+
+
+ 671              		.loc 1 297 15 view .LVU145
+ 672 005c 1B04     		lsls	r3, r3, #16
+ 673 005e F1D5     		bpl	.L31
+ 674              	.LBB10:
+ 298:Drivers/ST7735/Src/st7735.c ****                 ST7735_WriteData(data, sizeof(data));
+ 675              		.loc 1 298 17 is_stmt 1 view .LVU146
+ 298:Drivers/ST7735/Src/st7735.c ****                 ST7735_WriteData(data, sizeof(data));
+ 676              		.loc 1 298 36 is_stmt 0 view .LVU147
+ 677 0060 4346     		mov	r3, r8
+ 678 0062 1B0A     		lsrs	r3, r3, #8
+ 298:Drivers/ST7735/Src/st7735.c ****                 ST7735_WriteData(data, sizeof(data));
+ 679              		.loc 1 298 25 view .LVU148
+ 680 0064 01A8     		add	r0, sp, #4
+ 681 0066 0370     		strb	r3, [r0]
+ 682 0068 4346     		mov	r3, r8
+ 683 006a 4370     		strb	r3, [r0, #1]
+ 299:Drivers/ST7735/Src/st7735.c ****             } else {
+ 684              		.loc 1 299 17 is_stmt 1 view .LVU149
+ 685 006c 0221     		movs	r1, #2
+ 686 006e FFF7FEFF 		bl	ST7735_WriteData
+ 687              	.LVL75:
+ 688              	.LBE10:
+ 689 0072 EEE7     		b	.L32
+ 690              	.L35:
+ 294:Drivers/ST7735/Src/st7735.c ****         b = font.data[(ch - 32) * font.height + i];
+ 691              		.loc 1 294 34 discriminator 2 view .LVU150
+ 692 0074 0123     		movs	r3, #1
+ 693 0076 9C46     		mov	ip, r3
+ 694 0078 E144     		add	r9, r9, ip
+ 695              	.LVL76:
+ 696              	.L29:
+ 294:Drivers/ST7735/Src/st7735.c ****         b = font.data[(ch - 32) * font.height + i];
+ 697              		.loc 1 294 18 discriminator 1 view .LVU151
+ 698 007a CA45     		cmp	r10, r9
+ 699 007c 09D9     		bls	.L36
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 700              		.loc 1 295 9 view .LVU152
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 701              		.loc 1 295 17 is_stmt 0 view .LVU153
+ 702 007e 0E9A     		ldr	r2, [sp, #56]
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 703              		.loc 1 295 27 view .LVU154
+ 704 0080 5B46     		mov	r3, fp
+ 705 0082 203B     		subs	r3, r3, #32
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 706              		.loc 1 295 33 view .LVU155
+ 707 0084 5146     		mov	r1, r10
+ 708 0086 4B43     		muls	r3, r1
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 709              		.loc 1 295 47 view .LVU156
+ 710 0088 4B44     		add	r3, r3, r9
+ 295:Drivers/ST7735/Src/st7735.c ****         for(j = 0; j < font.width; j++) {
+ 711              		.loc 1 295 22 view .LVU157
+ 712 008a 5B00     		lsls	r3, r3, #1
+ 713 008c 9E5A     		ldrh	r6, [r3, r2]
+ 714              	.LVL77:
+ 296:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 20
+
+
+ 715              		.loc 1 296 9 is_stmt 1 view .LVU158
+ 296:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ 716              		.loc 1 296 15 is_stmt 0 view .LVU159
+ 717 008e 0024     		movs	r4, #0
+ 296:Drivers/ST7735/Src/st7735.c ****             if((b << j) & 0x8000)  {
+ 718              		.loc 1 296 9 view .LVU160
+ 719 0090 E0E7     		b	.L30
+ 720              	.LVL78:
+ 721              	.L36:
+ 303:Drivers/ST7735/Src/st7735.c ****             }
+ 304:Drivers/ST7735/Src/st7735.c ****         }
+ 305:Drivers/ST7735/Src/st7735.c ****     }
+ 306:Drivers/ST7735/Src/st7735.c **** }
+ 722              		.loc 1 306 1 view .LVU161
+ 723 0092 03B0     		add	sp, sp, #12
+ 724              		@ sp needed
+ 725              	.LVL79:
+ 726              	.LVL80:
+ 727              		.loc 1 306 1 view .LVU162
+ 728 0094 F0BC     		pop	{r4, r5, r6, r7}
+ 729 0096 BB46     		mov	fp, r7
+ 730 0098 B246     		mov	r10, r6
+ 731 009a A946     		mov	r9, r5
+ 732 009c A046     		mov	r8, r4
+ 733 009e F0BC     		pop	{r4, r5, r6, r7}
+ 734 00a0 08BC     		pop	{r3}
+ 735 00a2 02B0     		add	sp, sp, #8
+ 736 00a4 1847     		bx	r3
+ 737              		.cfi_endproc
+ 738              	.LFE355:
+ 740              		.section	.text.ST7735_Unselect,"ax",%progbits
+ 741              		.align	1
+ 742              		.global	ST7735_Unselect
+ 743              		.syntax unified
+ 744              		.code	16
+ 745              		.thumb_func
+ 747              	ST7735_Unselect:
+ 748              	.LFB347:
+ 205:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_CS_GPIO_Port, ST7735_CS_Pin, GPIO_PIN_SET);
+ 749              		.loc 1 205 24 is_stmt 1 view -0
+ 750              		.cfi_startproc
+ 751              		@ args = 0, pretend = 0, frame = 0
+ 752              		@ frame_needed = 0, uses_anonymous_args = 0
+ 753 0000 10B5     		push	{r4, lr}
+ 754              	.LCFI14:
+ 755              		.cfi_def_cfa_offset 8
+ 756              		.cfi_offset 4, -8
+ 757              		.cfi_offset 14, -4
+ 206:Drivers/ST7735/Src/st7735.c **** }
+ 758              		.loc 1 206 5 view .LVU164
+ 759 0002 8021     		movs	r1, #128
+ 760 0004 A020     		movs	r0, #160
+ 761 0006 0122     		movs	r2, #1
+ 762 0008 4900     		lsls	r1, r1, #1
+ 763 000a C005     		lsls	r0, r0, #23
+ 764 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 765              	.LVL81:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 21
+
+
+ 207:Drivers/ST7735/Src/st7735.c **** 
+ 766              		.loc 1 207 1 is_stmt 0 view .LVU165
+ 767              		@ sp needed
+ 768 0010 10BD     		pop	{r4, pc}
+ 769              		.cfi_endproc
+ 770              	.LFE347:
+ 772              		.section	.text.ST7735_Init,"ax",%progbits
+ 773              		.align	1
+ 774              		.global	ST7735_Init
+ 775              		.syntax unified
+ 776              		.code	16
+ 777              		.thumb_func
+ 779              	ST7735_Init:
+ 780              	.LFB353:
+ 267:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 781              		.loc 1 267 20 is_stmt 1 view -0
+ 782              		.cfi_startproc
+ 783              		@ args = 0, pretend = 0, frame = 0
+ 784              		@ frame_needed = 0, uses_anonymous_args = 0
+ 785 0000 10B5     		push	{r4, lr}
+ 786              	.LCFI15:
+ 787              		.cfi_def_cfa_offset 8
+ 788              		.cfi_offset 4, -8
+ 789              		.cfi_offset 14, -4
+ 268:Drivers/ST7735/Src/st7735.c ****     ST7735_Reset();
+ 790              		.loc 1 268 5 view .LVU167
+ 791 0002 FFF7FEFF 		bl	ST7735_Select
+ 792              	.LVL82:
+ 269:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds1);
+ 793              		.loc 1 269 5 view .LVU168
+ 794 0006 FFF7FEFF 		bl	ST7735_Reset
+ 795              	.LVL83:
+ 270:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds2);
+ 796              		.loc 1 270 5 view .LVU169
+ 797 000a 0648     		ldr	r0, .L39
+ 798 000c FFF7FEFF 		bl	ST7735_ExecuteCommandList
+ 799              	.LVL84:
+ 271:Drivers/ST7735/Src/st7735.c ****     ST7735_ExecuteCommandList(init_cmds3);
+ 800              		.loc 1 271 5 view .LVU170
+ 801 0010 0548     		ldr	r0, .L39+4
+ 802 0012 FFF7FEFF 		bl	ST7735_ExecuteCommandList
+ 803              	.LVL85:
+ 272:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 804              		.loc 1 272 5 view .LVU171
+ 805 0016 0548     		ldr	r0, .L39+8
+ 806 0018 FFF7FEFF 		bl	ST7735_ExecuteCommandList
+ 807              	.LVL86:
+ 273:Drivers/ST7735/Src/st7735.c **** }
+ 808              		.loc 1 273 5 view .LVU172
+ 809 001c FFF7FEFF 		bl	ST7735_Unselect
+ 810              	.LVL87:
+ 274:Drivers/ST7735/Src/st7735.c **** 
+ 811              		.loc 1 274 1 is_stmt 0 view .LVU173
+ 812              		@ sp needed
+ 813 0020 10BD     		pop	{r4, pc}
+ 814              	.L40:
+ 815 0022 C046     		.align	2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 22
+
+
+ 816              	.L39:
+ 817 0024 00000000 		.word	init_cmds1
+ 818 0028 00000000 		.word	init_cmds2
+ 819 002c 00000000 		.word	init_cmds3
+ 820              		.cfi_endproc
+ 821              	.LFE353:
+ 823              		.section	.text.ST7735_DrawPixel,"ax",%progbits
+ 824              		.align	1
+ 825              		.global	ST7735_DrawPixel
+ 826              		.syntax unified
+ 827              		.code	16
+ 828              		.thumb_func
+ 830              	ST7735_DrawPixel:
+ 831              	.LVL88:
+ 832              	.LFB354:
+ 276:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT))
+ 833              		.loc 1 276 63 is_stmt 1 view -0
+ 834              		.cfi_startproc
+ 835              		@ args = 0, pretend = 0, frame = 8
+ 836              		@ frame_needed = 0, uses_anonymous_args = 0
+ 276:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT))
+ 837              		.loc 1 276 63 is_stmt 0 view .LVU175
+ 838 0000 70B5     		push	{r4, r5, r6, lr}
+ 839              	.LCFI16:
+ 840              		.cfi_def_cfa_offset 16
+ 841              		.cfi_offset 4, -16
+ 842              		.cfi_offset 5, -12
+ 843              		.cfi_offset 6, -8
+ 844              		.cfi_offset 14, -4
+ 845 0002 82B0     		sub	sp, sp, #8
+ 846              	.LCFI17:
+ 847              		.cfi_def_cfa_offset 24
+ 848 0004 0400     		movs	r4, r0
+ 849 0006 0D00     		movs	r5, r1
+ 850 0008 1600     		movs	r6, r2
+ 277:Drivers/ST7735/Src/st7735.c ****         return;
+ 851              		.loc 1 277 5 is_stmt 1 view .LVU176
+ 277:Drivers/ST7735/Src/st7735.c ****         return;
+ 852              		.loc 1 277 7 is_stmt 0 view .LVU177
+ 853 000a 9F28     		cmp	r0, #159
+ 854 000c 01D8     		bhi	.L41
+ 277:Drivers/ST7735/Src/st7735.c ****         return;
+ 855              		.loc 1 277 28 discriminator 1 view .LVU178
+ 856 000e 4F29     		cmp	r1, #79
+ 857 0010 01D9     		bls	.L45
+ 858              	.LVL89:
+ 859              	.L41:
+ 287:Drivers/ST7735/Src/st7735.c **** 
+ 860              		.loc 1 287 1 view .LVU179
+ 861 0012 02B0     		add	sp, sp, #8
+ 862              		@ sp needed
+ 863              	.LVL90:
+ 864              	.LVL91:
+ 865              	.LVL92:
+ 287:Drivers/ST7735/Src/st7735.c **** 
+ 866              		.loc 1 287 1 view .LVU180
+ 867 0014 70BD     		pop	{r4, r5, r6, pc}
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 23
+
+
+ 868              	.LVL93:
+ 869              	.L45:
+ 280:Drivers/ST7735/Src/st7735.c **** 
+ 870              		.loc 1 280 5 is_stmt 1 view .LVU181
+ 871 0016 FFF7FEFF 		bl	ST7735_Select
+ 872              	.LVL94:
+ 282:Drivers/ST7735/Src/st7735.c ****     uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 873              		.loc 1 282 5 view .LVU182
+ 874 001a E0B2     		uxtb	r0, r4
+ 875 001c E9B2     		uxtb	r1, r5
+ 876 001e 4B1C     		adds	r3, r1, #1
+ 877 0020 DBB2     		uxtb	r3, r3
+ 878 0022 421C     		adds	r2, r0, #1
+ 879 0024 D2B2     		uxtb	r2, r2
+ 880 0026 FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 881              	.LVL95:
+ 283:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 882              		.loc 1 283 5 view .LVU183
+ 283:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 883              		.loc 1 283 24 is_stmt 0 view .LVU184
+ 884 002a 330A     		lsrs	r3, r6, #8
+ 283:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData(data, sizeof(data));
+ 885              		.loc 1 283 13 view .LVU185
+ 886 002c 01A8     		add	r0, sp, #4
+ 887 002e 0370     		strb	r3, [r0]
+ 888 0030 4670     		strb	r6, [r0, #1]
+ 284:Drivers/ST7735/Src/st7735.c **** 
+ 889              		.loc 1 284 5 is_stmt 1 view .LVU186
+ 890 0032 0221     		movs	r1, #2
+ 891 0034 FFF7FEFF 		bl	ST7735_WriteData
+ 892              	.LVL96:
+ 286:Drivers/ST7735/Src/st7735.c **** }
+ 893              		.loc 1 286 5 view .LVU187
+ 894 0038 FFF7FEFF 		bl	ST7735_Unselect
+ 895              	.LVL97:
+ 896 003c E9E7     		b	.L41
+ 897              		.cfi_endproc
+ 898              	.LFE354:
+ 900              		.section	.text.ST7735_WriteString,"ax",%progbits
+ 901              		.align	1
+ 902              		.global	ST7735_WriteString
+ 903              		.syntax unified
+ 904              		.code	16
+ 905              		.thumb_func
+ 907              	ST7735_WriteString:
+ 908              	.LVL98:
+ 909              	.LFB356:
+ 307:Drivers/ST7735/Src/st7735.c **** 
+ 308:Drivers/ST7735/Src/st7735.c **** void ST7735_WriteString(uint16_t x, uint16_t y, const uint8_t* str, FontDef font, uint16_t color, u
+ 910              		.loc 1 308 117 view -0
+ 911              		.cfi_startproc
+ 912              		@ args = 20, pretend = 8, frame = 0
+ 913              		@ frame_needed = 0, uses_anonymous_args = 0
+ 914              		.loc 1 308 117 is_stmt 0 view .LVU189
+ 915 0000 82B0     		sub	sp, sp, #8
+ 916              	.LCFI18:
+ 917              		.cfi_def_cfa_offset 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 24
+
+
+ 918 0002 F0B5     		push	{r4, r5, r6, r7, lr}
+ 919              	.LCFI19:
+ 920              		.cfi_def_cfa_offset 28
+ 921              		.cfi_offset 4, -28
+ 922              		.cfi_offset 5, -24
+ 923              		.cfi_offset 6, -20
+ 924              		.cfi_offset 7, -16
+ 925              		.cfi_offset 14, -12
+ 926 0004 CE46     		mov	lr, r9
+ 927 0006 4746     		mov	r7, r8
+ 928 0008 80B5     		push	{r7, lr}
+ 929              	.LCFI20:
+ 930              		.cfi_def_cfa_offset 36
+ 931              		.cfi_offset 8, -36
+ 932              		.cfi_offset 9, -32
+ 933 000a 85B0     		sub	sp, sp, #20
+ 934              	.LCFI21:
+ 935              		.cfi_def_cfa_offset 56
+ 936 000c 0600     		movs	r6, r0
+ 937 000e 0D00     		movs	r5, r1
+ 938 0010 1700     		movs	r7, r2
+ 939 0012 0D93     		str	r3, [sp, #52]
+ 940 0014 0FAB     		add	r3, sp, #60
+ 941 0016 1B88     		ldrh	r3, [r3]
+ 942 0018 9946     		mov	r9, r3
+ 943 001a 10AB     		add	r3, sp, #64
+ 944              	.LVL99:
+ 945              		.loc 1 308 117 view .LVU190
+ 946 001c 1B88     		ldrh	r3, [r3]
+ 947              	.LVL100:
+ 948              		.loc 1 308 117 view .LVU191
+ 949 001e 9846     		mov	r8, r3
+ 309:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 950              		.loc 1 309 5 is_stmt 1 view .LVU192
+ 951 0020 FFF7FEFF 		bl	ST7735_Select
+ 952              	.LVL101:
+ 310:Drivers/ST7735/Src/st7735.c **** 
+ 311:Drivers/ST7735/Src/st7735.c ****     while(*str) {
+ 953              		.loc 1 311 5 view .LVU193
+ 954              		.loc 1 311 10 is_stmt 0 view .LVU194
+ 955 0024 10E0     		b	.L47
+ 956              	.LVL102:
+ 957              	.L53:
+ 312:Drivers/ST7735/Src/st7735.c ****         if(x + font.width >= ST7735_WIDTH) {
+ 313:Drivers/ST7735/Src/st7735.c ****             x = 0;
+ 314:Drivers/ST7735/Src/st7735.c ****             y += font.height;
+ 315:Drivers/ST7735/Src/st7735.c ****             if(y + font.height >= ST7735_HEIGHT) {
+ 316:Drivers/ST7735/Src/st7735.c ****                 break;
+ 317:Drivers/ST7735/Src/st7735.c ****             }
+ 318:Drivers/ST7735/Src/st7735.c **** 
+ 319:Drivers/ST7735/Src/st7735.c ****             if(*str == ' ') {
+ 320:Drivers/ST7735/Src/st7735.c ****                 // skip spaces in the beginning of the new line
+ 321:Drivers/ST7735/Src/st7735.c ****                 str++;
+ 958              		.loc 1 321 17 is_stmt 1 view .LVU195
+ 959              		.loc 1 321 20 is_stmt 0 view .LVU196
+ 960 0026 0137     		adds	r7, r7, #1
+ 961              	.LVL103:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 25
+
+
+ 322:Drivers/ST7735/Src/st7735.c ****                 continue;
+ 962              		.loc 1 322 17 is_stmt 1 view .LVU197
+ 313:Drivers/ST7735/Src/st7735.c ****             y += font.height;
+ 963              		.loc 1 313 15 is_stmt 0 view .LVU198
+ 964 0028 0026     		movs	r6, #0
+ 965              		.loc 1 322 17 view .LVU199
+ 966 002a 0DE0     		b	.L47
+ 967              	.LVL104:
+ 968              	.L48:
+ 323:Drivers/ST7735/Src/st7735.c ****             }
+ 324:Drivers/ST7735/Src/st7735.c ****         }
+ 325:Drivers/ST7735/Src/st7735.c **** 
+ 326:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteChar(x, y, *str, font, color, bgcolor);
+ 969              		.loc 1 326 9 is_stmt 1 view .LVU200
+ 970 002c 4346     		mov	r3, r8
+ 971 002e 0293     		str	r3, [sp, #8]
+ 972 0030 4B46     		mov	r3, r9
+ 973 0032 0193     		str	r3, [sp, #4]
+ 974 0034 0E9B     		ldr	r3, [sp, #56]
+ 975 0036 0093     		str	r3, [sp]
+ 976 0038 0D9B     		ldr	r3, [sp, #52]
+ 977 003a 2900     		movs	r1, r5
+ 978 003c 3000     		movs	r0, r6
+ 979 003e FFF7FEFF 		bl	ST7735_WriteChar
+ 980              	.LVL105:
+ 327:Drivers/ST7735/Src/st7735.c ****         x += font.width;
+ 981              		.loc 1 327 9 view .LVU201
+ 982              		.loc 1 327 11 is_stmt 0 view .LVU202
+ 983 0042 A619     		adds	r6, r4, r6
+ 984              	.LVL106:
+ 985              		.loc 1 327 11 view .LVU203
+ 986 0044 B6B2     		uxth	r6, r6
+ 987              	.LVL107:
+ 328:Drivers/ST7735/Src/st7735.c ****         str++;
+ 988              		.loc 1 328 9 is_stmt 1 view .LVU204
+ 989              		.loc 1 328 12 is_stmt 0 view .LVU205
+ 990 0046 0137     		adds	r7, r7, #1
+ 991              	.LVL108:
+ 992              	.L47:
+ 311:Drivers/ST7735/Src/st7735.c ****         if(x + font.width >= ST7735_WIDTH) {
+ 993              		.loc 1 311 11 is_stmt 1 view .LVU206
+ 994 0048 3A78     		ldrb	r2, [r7]
+ 995 004a 002A     		cmp	r2, #0
+ 996 004c 0FD0     		beq	.L49
+ 312:Drivers/ST7735/Src/st7735.c ****             x = 0;
+ 997              		.loc 1 312 9 view .LVU207
+ 312:Drivers/ST7735/Src/st7735.c ****             x = 0;
+ 998              		.loc 1 312 20 is_stmt 0 view .LVU208
+ 999 004e 0DAB     		add	r3, sp, #52
+ 1000 0050 1C78     		ldrb	r4, [r3]
+ 312:Drivers/ST7735/Src/st7735.c ****             x = 0;
+ 1001              		.loc 1 312 14 view .LVU209
+ 1002 0052 3319     		adds	r3, r6, r4
+ 312:Drivers/ST7735/Src/st7735.c ****             x = 0;
+ 1003              		.loc 1 312 11 view .LVU210
+ 1004 0054 9F2B     		cmp	r3, #159
+ 1005 0056 E9DD     		ble	.L48
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 26
+
+
+ 313:Drivers/ST7735/Src/st7735.c ****             y += font.height;
+ 1006              		.loc 1 313 13 is_stmt 1 view .LVU211
+ 1007              	.LVL109:
+ 314:Drivers/ST7735/Src/st7735.c ****             if(y + font.height >= ST7735_HEIGHT) {
+ 1008              		.loc 1 314 13 view .LVU212
+ 314:Drivers/ST7735/Src/st7735.c ****             if(y + font.height >= ST7735_HEIGHT) {
+ 1009              		.loc 1 314 22 is_stmt 0 view .LVU213
+ 1010 0058 0DAB     		add	r3, sp, #52
+ 1011 005a 5B78     		ldrb	r3, [r3, #1]
+ 314:Drivers/ST7735/Src/st7735.c ****             if(y + font.height >= ST7735_HEIGHT) {
+ 1012              		.loc 1 314 15 view .LVU214
+ 1013 005c 5D19     		adds	r5, r3, r5
+ 1014              	.LVL110:
+ 314:Drivers/ST7735/Src/st7735.c ****             if(y + font.height >= ST7735_HEIGHT) {
+ 1015              		.loc 1 314 15 view .LVU215
+ 1016 005e ADB2     		uxth	r5, r5
+ 1017              	.LVL111:
+ 315:Drivers/ST7735/Src/st7735.c ****                 break;
+ 1018              		.loc 1 315 13 is_stmt 1 view .LVU216
+ 315:Drivers/ST7735/Src/st7735.c ****                 break;
+ 1019              		.loc 1 315 18 is_stmt 0 view .LVU217
+ 1020 0060 EB18     		adds	r3, r5, r3
+ 315:Drivers/ST7735/Src/st7735.c ****                 break;
+ 1021              		.loc 1 315 15 view .LVU218
+ 1022 0062 4F2B     		cmp	r3, #79
+ 1023 0064 03DC     		bgt	.L49
+ 319:Drivers/ST7735/Src/st7735.c ****                 // skip spaces in the beginning of the new line
+ 1024              		.loc 1 319 13 is_stmt 1 view .LVU219
+ 319:Drivers/ST7735/Src/st7735.c ****                 // skip spaces in the beginning of the new line
+ 1025              		.loc 1 319 15 is_stmt 0 view .LVU220
+ 1026 0066 202A     		cmp	r2, #32
+ 1027 0068 DDD0     		beq	.L53
+ 313:Drivers/ST7735/Src/st7735.c ****             y += font.height;
+ 1028              		.loc 1 313 15 view .LVU221
+ 1029 006a 0026     		movs	r6, #0
+ 1030 006c DEE7     		b	.L48
+ 1031              	.LVL112:
+ 1032              	.L49:
+ 329:Drivers/ST7735/Src/st7735.c ****     }
+ 330:Drivers/ST7735/Src/st7735.c **** 
+ 331:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1033              		.loc 1 331 5 is_stmt 1 view .LVU222
+ 1034 006e FFF7FEFF 		bl	ST7735_Unselect
+ 1035              	.LVL113:
+ 332:Drivers/ST7735/Src/st7735.c **** }
+ 1036              		.loc 1 332 1 is_stmt 0 view .LVU223
+ 1037 0072 05B0     		add	sp, sp, #20
+ 1038              		@ sp needed
+ 1039              	.LVL114:
+ 1040              	.LVL115:
+ 1041              		.loc 1 332 1 view .LVU224
+ 1042 0074 C0BC     		pop	{r6, r7}
+ 1043 0076 B946     		mov	r9, r7
+ 1044 0078 B046     		mov	r8, r6
+ 1045 007a F0BC     		pop	{r4, r5, r6, r7}
+ 1046 007c 08BC     		pop	{r3}
+ 1047 007e 02B0     		add	sp, sp, #8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 27
+
+
+ 1048 0080 1847     		bx	r3
+ 1049              		.cfi_endproc
+ 1050              	.LFE356:
+ 1052              		.section	.text.ST7735_FillRectangle,"ax",%progbits
+ 1053              		.align	1
+ 1054              		.global	ST7735_FillRectangle
+ 1055              		.syntax unified
+ 1056              		.code	16
+ 1057              		.thumb_func
+ 1059              	ST7735_FillRectangle:
+ 1060              	.LVL116:
+ 1061              	.LFB357:
+ 333:Drivers/ST7735/Src/st7735.c **** 
+ 334:Drivers/ST7735/Src/st7735.c **** void ST7735_FillRectangle(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
+ 1062              		.loc 1 334 91 is_stmt 1 view -0
+ 1063              		.cfi_startproc
+ 1064              		@ args = 4, pretend = 0, frame = 8
+ 1065              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1066              		.loc 1 334 91 is_stmt 0 view .LVU226
+ 1067 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 1068              	.LCFI22:
+ 1069              		.cfi_def_cfa_offset 20
+ 1070              		.cfi_offset 4, -20
+ 1071              		.cfi_offset 5, -16
+ 1072              		.cfi_offset 6, -12
+ 1073              		.cfi_offset 7, -8
+ 1074              		.cfi_offset 14, -4
+ 1075 0002 C646     		mov	lr, r8
+ 1076 0004 00B5     		push	{lr}
+ 1077              	.LCFI23:
+ 1078              		.cfi_def_cfa_offset 24
+ 1079              		.cfi_offset 8, -24
+ 1080 0006 82B0     		sub	sp, sp, #8
+ 1081              	.LCFI24:
+ 1082              		.cfi_def_cfa_offset 32
+ 1083 0008 0400     		movs	r4, r0
+ 1084 000a 0F00     		movs	r7, r1
+ 1085 000c 1600     		movs	r6, r2
+ 1086 000e 1D00     		movs	r5, r3
+ 1087 0010 08AB     		add	r3, sp, #32
+ 1088              	.LVL117:
+ 1089              		.loc 1 334 91 view .LVU227
+ 1090 0012 1B88     		ldrh	r3, [r3]
+ 1091              	.LVL118:
+ 1092              		.loc 1 334 91 view .LVU228
+ 1093 0014 9846     		mov	r8, r3
+ 335:Drivers/ST7735/Src/st7735.c ****     // clipping
+ 336:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT)) return;
+ 1094              		.loc 1 336 5 is_stmt 1 view .LVU229
+ 1095              		.loc 1 336 7 is_stmt 0 view .LVU230
+ 1096 0016 9F28     		cmp	r0, #159
+ 1097 0018 38D8     		bhi	.L54
+ 1098              		.loc 1 336 28 discriminator 2 view .LVU231
+ 1099 001a 4F29     		cmp	r1, #79
+ 1100 001c 36D8     		bhi	.L54
+ 337:Drivers/ST7735/Src/st7735.c ****     if((x + w - 1) >= ST7735_WIDTH) w = ST7735_WIDTH - x;
+ 1101              		.loc 1 337 5 is_stmt 1 view .LVU232
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 28
+
+
+ 1102              		.loc 1 337 11 is_stmt 0 view .LVU233
+ 1103 001e 8318     		adds	r3, r0, r2
+ 1104              		.loc 1 337 7 view .LVU234
+ 1105 0020 A02B     		cmp	r3, #160
+ 1106 0022 02DD     		ble	.L58
+ 1107              		.loc 1 337 37 is_stmt 1 discriminator 1 view .LVU235
+ 1108              		.loc 1 337 39 is_stmt 0 discriminator 1 view .LVU236
+ 1109 0024 A026     		movs	r6, #160
+ 1110 0026 361A     		subs	r6, r6, r0
+ 1111 0028 B6B2     		uxth	r6, r6
+ 1112              	.L58:
+ 1113              	.LVL119:
+ 338:Drivers/ST7735/Src/st7735.c ****     if((y + h - 1) >= ST7735_HEIGHT) h = ST7735_HEIGHT - y;
+ 1114              		.loc 1 338 5 is_stmt 1 view .LVU237
+ 1115              		.loc 1 338 11 is_stmt 0 view .LVU238
+ 1116 002a 7B19     		adds	r3, r7, r5
+ 1117              		.loc 1 338 7 view .LVU239
+ 1118 002c 502B     		cmp	r3, #80
+ 1119 002e 02DD     		ble	.L59
+ 1120              		.loc 1 338 38 is_stmt 1 discriminator 1 view .LVU240
+ 1121              		.loc 1 338 40 is_stmt 0 discriminator 1 view .LVU241
+ 1122 0030 5025     		movs	r5, #80
+ 1123              	.LVL120:
+ 1124              		.loc 1 338 40 discriminator 1 view .LVU242
+ 1125 0032 ED1B     		subs	r5, r5, r7
+ 1126 0034 ADB2     		uxth	r5, r5
+ 1127              	.L59:
+ 1128              	.LVL121:
+ 339:Drivers/ST7735/Src/st7735.c **** 
+ 340:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 1129              		.loc 1 340 5 is_stmt 1 view .LVU243
+ 1130 0036 FFF7FEFF 		bl	ST7735_Select
+ 1131              	.LVL122:
+ 341:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+w-1, y+h-1);
+ 1132              		.loc 1 341 5 view .LVU244
+ 1133 003a E0B2     		uxtb	r0, r4
+ 1134 003c F9B2     		uxtb	r1, r7
+ 1135              		.loc 1 341 36 is_stmt 0 view .LVU245
+ 1136 003e 8219     		adds	r2, r0, r6
+ 1137 0040 D2B2     		uxtb	r2, r2
+ 1138              		.loc 1 341 43 view .LVU246
+ 1139 0042 4B19     		adds	r3, r1, r5
+ 1140 0044 DBB2     		uxtb	r3, r3
+ 1141              		.loc 1 341 5 view .LVU247
+ 1142 0046 013B     		subs	r3, r3, #1
+ 1143 0048 DBB2     		uxtb	r3, r3
+ 1144 004a 013A     		subs	r2, r2, #1
+ 1145 004c D2B2     		uxtb	r2, r2
+ 1146 004e FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 1147              	.LVL123:
+ 342:Drivers/ST7735/Src/st7735.c **** 
+ 343:Drivers/ST7735/Src/st7735.c ****     uint8_t data[] = { (uint8_t)(color >> 8), (uint8_t)(color & 0xFF) };
+ 1148              		.loc 1 343 5 is_stmt 1 view .LVU248
+ 1149              		.loc 1 343 24 is_stmt 0 view .LVU249
+ 1150 0052 4346     		mov	r3, r8
+ 1151 0054 1A0A     		lsrs	r2, r3, #8
+ 1152              		.loc 1 343 13 view .LVU250
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 29
+
+
+ 1153 0056 01AB     		add	r3, sp, #4
+ 1154 0058 1A70     		strb	r2, [r3]
+ 1155 005a 4246     		mov	r2, r8
+ 1156 005c 5A70     		strb	r2, [r3, #1]
+ 344:Drivers/ST7735/Src/st7735.c ****     HAL_GPIO_WritePin(ST7735_DC_GPIO_Port, ST7735_DC_Pin, GPIO_PIN_SET);
+ 1157              		.loc 1 344 5 is_stmt 1 view .LVU251
+ 1158 005e A020     		movs	r0, #160
+ 1159 0060 0122     		movs	r2, #1
+ 1160 0062 8021     		movs	r1, #128
+ 1161 0064 C005     		lsls	r0, r0, #23
+ 1162 0066 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1163              	.LVL124:
+ 345:Drivers/ST7735/Src/st7735.c ****     for(uint16_t yy = h; yy > 0; yy--) {
+ 1164              		.loc 1 345 5 view .LVU252
+ 1165              	.LBB11:
+ 1166              		.loc 1 345 9 view .LVU253
+ 1167              		.loc 1 345 5 is_stmt 0 view .LVU254
+ 1168 006a 09E0     		b	.L60
+ 1169              	.LVL125:
+ 1170              	.L61:
+ 1171              	.LBB12:
+ 346:Drivers/ST7735/Src/st7735.c ****         for(uint16_t xx = w; xx > 0; xx--) {
+ 347:Drivers/ST7735/Src/st7735.c ****             ST7735_SPI_Write(data, sizeof(data));
+ 1172              		.loc 1 347 13 is_stmt 1 view .LVU255
+ 1173 006c 0221     		movs	r1, #2
+ 1174 006e 01A8     		add	r0, sp, #4
+ 1175 0070 FFF7FEFF 		bl	ST7735_SPI_Write
+ 1176              	.LVL126:
+ 346:Drivers/ST7735/Src/st7735.c ****         for(uint16_t xx = w; xx > 0; xx--) {
+ 1177              		.loc 1 346 40 discriminator 3 view .LVU256
+ 1178 0074 013C     		subs	r4, r4, #1
+ 1179              	.LVL127:
+ 346:Drivers/ST7735/Src/st7735.c ****         for(uint16_t xx = w; xx > 0; xx--) {
+ 1180              		.loc 1 346 40 is_stmt 0 discriminator 3 view .LVU257
+ 1181 0076 A4B2     		uxth	r4, r4
+ 1182              	.LVL128:
+ 1183              	.L62:
+ 346:Drivers/ST7735/Src/st7735.c ****         for(uint16_t xx = w; xx > 0; xx--) {
+ 1184              		.loc 1 346 33 is_stmt 1 discriminator 1 view .LVU258
+ 1185 0078 002C     		cmp	r4, #0
+ 1186 007a F7D1     		bne	.L61
+ 1187              	.LBE12:
+ 345:Drivers/ST7735/Src/st7735.c ****     for(uint16_t yy = h; yy > 0; yy--) {
+ 1188              		.loc 1 345 36 discriminator 2 view .LVU259
+ 1189 007c 013D     		subs	r5, r5, #1
+ 1190              	.LVL129:
+ 345:Drivers/ST7735/Src/st7735.c ****     for(uint16_t yy = h; yy > 0; yy--) {
+ 1191              		.loc 1 345 36 is_stmt 0 discriminator 2 view .LVU260
+ 1192 007e ADB2     		uxth	r5, r5
+ 1193              	.LVL130:
+ 1194              	.L60:
+ 345:Drivers/ST7735/Src/st7735.c ****     for(uint16_t yy = h; yy > 0; yy--) {
+ 1195              		.loc 1 345 29 is_stmt 1 discriminator 1 view .LVU261
+ 1196 0080 002D     		cmp	r5, #0
+ 1197 0082 01D0     		beq	.L64
+ 1198              	.LBB13:
+ 346:Drivers/ST7735/Src/st7735.c ****         for(uint16_t xx = w; xx > 0; xx--) {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 30
+
+
+ 1199              		.loc 1 346 22 is_stmt 0 view .LVU262
+ 1200 0084 3400     		movs	r4, r6
+ 1201 0086 F7E7     		b	.L62
+ 1202              	.L64:
+ 1203              	.LBE13:
+ 1204              	.LBE11:
+ 348:Drivers/ST7735/Src/st7735.c ****         }
+ 349:Drivers/ST7735/Src/st7735.c ****     }
+ 350:Drivers/ST7735/Src/st7735.c **** 
+ 351:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1205              		.loc 1 351 5 is_stmt 1 view .LVU263
+ 1206 0088 FFF7FEFF 		bl	ST7735_Unselect
+ 1207              	.LVL131:
+ 1208              	.L54:
+ 352:Drivers/ST7735/Src/st7735.c **** }
+ 1209              		.loc 1 352 1 is_stmt 0 view .LVU264
+ 1210 008c 02B0     		add	sp, sp, #8
+ 1211              		@ sp needed
+ 1212              	.LVL132:
+ 1213              		.loc 1 352 1 view .LVU265
+ 1214 008e 80BC     		pop	{r7}
+ 1215 0090 B846     		mov	r8, r7
+ 1216 0092 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1217              		.cfi_endproc
+ 1218              	.LFE357:
+ 1220              		.section	.text.ST7735_FillScreen,"ax",%progbits
+ 1221              		.align	1
+ 1222              		.global	ST7735_FillScreen
+ 1223              		.syntax unified
+ 1224              		.code	16
+ 1225              		.thumb_func
+ 1227              	ST7735_FillScreen:
+ 1228              	.LVL133:
+ 1229              	.LFB358:
+ 353:Drivers/ST7735/Src/st7735.c **** 
+ 354:Drivers/ST7735/Src/st7735.c **** void ST7735_FillScreen(uint16_t color) {
+ 1230              		.loc 1 354 40 is_stmt 1 view -0
+ 1231              		.cfi_startproc
+ 1232              		@ args = 0, pretend = 0, frame = 0
+ 1233              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1234              		.loc 1 354 40 is_stmt 0 view .LVU267
+ 1235 0000 00B5     		push	{lr}
+ 1236              	.LCFI25:
+ 1237              		.cfi_def_cfa_offset 4
+ 1238              		.cfi_offset 14, -4
+ 1239 0002 83B0     		sub	sp, sp, #12
+ 1240              	.LCFI26:
+ 1241              		.cfi_def_cfa_offset 16
+ 355:Drivers/ST7735/Src/st7735.c ****     ST7735_FillRectangle(0, 0, ST7735_WIDTH, ST7735_HEIGHT, color);
+ 1242              		.loc 1 355 5 is_stmt 1 view .LVU268
+ 1243 0004 0090     		str	r0, [sp]
+ 1244 0006 5023     		movs	r3, #80
+ 1245 0008 A022     		movs	r2, #160
+ 1246 000a 0021     		movs	r1, #0
+ 1247 000c 0020     		movs	r0, #0
+ 1248              	.LVL134:
+ 1249              		.loc 1 355 5 is_stmt 0 view .LVU269
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 31
+
+
+ 1250 000e FFF7FEFF 		bl	ST7735_FillRectangle
+ 1251              	.LVL135:
+ 356:Drivers/ST7735/Src/st7735.c **** }
+ 1252              		.loc 1 356 1 view .LVU270
+ 1253 0012 03B0     		add	sp, sp, #12
+ 1254              		@ sp needed
+ 1255 0014 00BD     		pop	{pc}
+ 1256              		.cfi_endproc
+ 1257              	.LFE358:
+ 1259              		.section	.text.ST7735_DrawImage,"ax",%progbits
+ 1260              		.align	1
+ 1261              		.global	ST7735_DrawImage
+ 1262              		.syntax unified
+ 1263              		.code	16
+ 1264              		.thumb_func
+ 1266              	ST7735_DrawImage:
+ 1267              	.LVL136:
+ 1268              	.LFB359:
+ 357:Drivers/ST7735/Src/st7735.c **** 
+ 358:Drivers/ST7735/Src/st7735.c **** void ST7735_DrawImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t* data) {
+ 1269              		.loc 1 358 93 is_stmt 1 view -0
+ 1270              		.cfi_startproc
+ 1271              		@ args = 4, pretend = 0, frame = 0
+ 1272              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1273              		.loc 1 358 93 is_stmt 0 view .LVU272
+ 1274 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1275              	.LCFI27:
+ 1276              		.cfi_def_cfa_offset 24
+ 1277              		.cfi_offset 3, -24
+ 1278              		.cfi_offset 4, -20
+ 1279              		.cfi_offset 5, -16
+ 1280              		.cfi_offset 6, -12
+ 1281              		.cfi_offset 7, -8
+ 1282              		.cfi_offset 14, -4
+ 1283 0002 0400     		movs	r4, r0
+ 1284 0004 0D00     		movs	r5, r1
+ 1285 0006 1600     		movs	r6, r2
+ 1286 0008 1F00     		movs	r7, r3
+ 359:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT)) return;
+ 1287              		.loc 1 359 5 is_stmt 1 view .LVU273
+ 1288              		.loc 1 359 7 is_stmt 0 view .LVU274
+ 1289 000a 9F28     		cmp	r0, #159
+ 1290 000c 07D8     		bhi	.L66
+ 1291              		.loc 1 359 28 discriminator 2 view .LVU275
+ 1292 000e 4F29     		cmp	r1, #79
+ 1293 0010 05D8     		bhi	.L66
+ 360:Drivers/ST7735/Src/st7735.c ****     if((x + w - 1) >= ST7735_WIDTH) return;
+ 1294              		.loc 1 360 5 is_stmt 1 view .LVU276
+ 1295              		.loc 1 360 11 is_stmt 0 view .LVU277
+ 1296 0012 8318     		adds	r3, r0, r2
+ 1297              	.LVL137:
+ 1298              		.loc 1 360 7 view .LVU278
+ 1299 0014 A02B     		cmp	r3, #160
+ 1300 0016 02DC     		bgt	.L66
+ 361:Drivers/ST7735/Src/st7735.c ****     if((y + h - 1) >= ST7735_HEIGHT) return;
+ 1301              		.loc 1 361 5 is_stmt 1 view .LVU279
+ 1302              		.loc 1 361 11 is_stmt 0 view .LVU280
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 32
+
+
+ 1303 0018 CB19     		adds	r3, r1, r7
+ 1304              		.loc 1 361 7 view .LVU281
+ 1305 001a 502B     		cmp	r3, #80
+ 1306 001c 00DD     		ble	.L68
+ 1307              	.LVL138:
+ 1308              	.L66:
+ 362:Drivers/ST7735/Src/st7735.c **** 
+ 363:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 364:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+w-1, y+h-1);
+ 365:Drivers/ST7735/Src/st7735.c ****     // data is 16-bit pixels; transmit as bytes
+ 366:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteData((uint8_t*)data, (size_t)sizeof(uint16_t) * (size_t)w * (size_t)h);
+ 367:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 368:Drivers/ST7735/Src/st7735.c **** }
+ 1309              		.loc 1 368 1 view .LVU282
+ 1310              		@ sp needed
+ 1311              	.LVL139:
+ 1312              	.LVL140:
+ 1313              	.LVL141:
+ 1314              		.loc 1 368 1 view .LVU283
+ 1315 001e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1316              	.LVL142:
+ 1317              	.L68:
+ 363:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+w-1, y+h-1);
+ 1318              		.loc 1 363 5 is_stmt 1 view .LVU284
+ 1319 0020 FFF7FEFF 		bl	ST7735_Select
+ 1320              	.LVL143:
+ 364:Drivers/ST7735/Src/st7735.c ****     // data is 16-bit pixels; transmit as bytes
+ 1321              		.loc 1 364 5 view .LVU285
+ 1322 0024 E0B2     		uxtb	r0, r4
+ 1323 0026 E9B2     		uxtb	r1, r5
+ 364:Drivers/ST7735/Src/st7735.c ****     // data is 16-bit pixels; transmit as bytes
+ 1324              		.loc 1 364 36 is_stmt 0 view .LVU286
+ 1325 0028 8219     		adds	r2, r0, r6
+ 1326 002a D2B2     		uxtb	r2, r2
+ 364:Drivers/ST7735/Src/st7735.c ****     // data is 16-bit pixels; transmit as bytes
+ 1327              		.loc 1 364 43 view .LVU287
+ 1328 002c CB19     		adds	r3, r1, r7
+ 1329 002e DBB2     		uxtb	r3, r3
+ 364:Drivers/ST7735/Src/st7735.c ****     // data is 16-bit pixels; transmit as bytes
+ 1330              		.loc 1 364 5 view .LVU288
+ 1331 0030 013B     		subs	r3, r3, #1
+ 1332 0032 DBB2     		uxtb	r3, r3
+ 1333 0034 013A     		subs	r2, r2, #1
+ 1334 0036 D2B2     		uxtb	r2, r2
+ 1335 0038 FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 1336              	.LVL144:
+ 366:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1337              		.loc 1 366 5 is_stmt 1 view .LVU289
+ 366:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1338              		.loc 1 366 75 is_stmt 0 view .LVU290
+ 1339 003c 7E43     		muls	r6, r7
+ 1340              	.LVL145:
+ 366:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1341              		.loc 1 366 5 view .LVU291
+ 1342 003e 7100     		lsls	r1, r6, #1
+ 1343 0040 0698     		ldr	r0, [sp, #24]
+ 1344 0042 FFF7FEFF 		bl	ST7735_WriteData
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 33
+
+
+ 1345              	.LVL146:
+ 367:Drivers/ST7735/Src/st7735.c **** }
+ 1346              		.loc 1 367 5 is_stmt 1 view .LVU292
+ 1347 0046 FFF7FEFF 		bl	ST7735_Unselect
+ 1348              	.LVL147:
+ 1349 004a E8E7     		b	.L66
+ 1350              		.cfi_endproc
+ 1351              	.LFE359:
+ 1353              		.section	.text.ST7735_WriteChinese,"ax",%progbits
+ 1354              		.align	1
+ 1355              		.global	ST7735_WriteChinese
+ 1356              		.syntax unified
+ 1357              		.code	16
+ 1358              		.thumb_func
+ 1360              	ST7735_WriteChinese:
+ 1361              	.LVL148:
+ 1362              	.LFB360:
+ 369:Drivers/ST7735/Src/st7735.c **** 
+ 370:Drivers/ST7735/Src/st7735.c **** 
+ 371:Drivers/ST7735/Src/st7735.c **** void ST7735_WriteChinese(uint16_t x, uint16_t y, uint16_t ChineseIndex, uint8_t ChineseFonts[][32],
+ 1363              		.loc 1 371 134 view -0
+ 1364              		.cfi_startproc
+ 1365              		@ args = 8, pretend = 0, frame = 8
+ 1366              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1367              		.loc 1 371 134 is_stmt 0 view .LVU294
+ 1368 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 1369              	.LCFI28:
+ 1370              		.cfi_def_cfa_offset 20
+ 1371              		.cfi_offset 4, -20
+ 1372              		.cfi_offset 5, -16
+ 1373              		.cfi_offset 6, -12
+ 1374              		.cfi_offset 7, -8
+ 1375              		.cfi_offset 14, -4
+ 1376 0002 D646     		mov	lr, r10
+ 1377 0004 4F46     		mov	r7, r9
+ 1378 0006 4646     		mov	r6, r8
+ 1379 0008 C0B5     		push	{r6, r7, lr}
+ 1380              	.LCFI29:
+ 1381              		.cfi_def_cfa_offset 32
+ 1382              		.cfi_offset 8, -32
+ 1383              		.cfi_offset 9, -28
+ 1384              		.cfi_offset 10, -24
+ 1385 000a 82B0     		sub	sp, sp, #8
+ 1386              	.LCFI30:
+ 1387              		.cfi_def_cfa_offset 40
+ 1388 000c 0400     		movs	r4, r0
+ 1389 000e 0F00     		movs	r7, r1
+ 1390 0010 9046     		mov	r8, r2
+ 1391 0012 9946     		mov	r9, r3
+ 1392 0014 0AAB     		add	r3, sp, #40
+ 1393              	.LVL149:
+ 1394              		.loc 1 371 134 view .LVU295
+ 1395 0016 1E88     		ldrh	r6, [r3]
+ 1396 0018 0BAB     		add	r3, sp, #44
+ 1397              	.LVL150:
+ 1398              		.loc 1 371 134 view .LVU296
+ 1399 001a 1D88     		ldrh	r5, [r3]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 34
+
+
+ 372:Drivers/ST7735/Src/st7735.c ****     uint8_t c_Height = 16; // height of Chinese Character
+ 1400              		.loc 1 372 5 is_stmt 1 view .LVU297
+ 1401              	.LVL151:
+ 373:Drivers/ST7735/Src/st7735.c ****     uint8_t c_Width = 16; // width of Chinese Character
+ 1402              		.loc 1 373 5 view .LVU298
+ 374:Drivers/ST7735/Src/st7735.c ****     uint16_t c_Temp=0;
+ 1403              		.loc 1 374 5 view .LVU299
+ 375:Drivers/ST7735/Src/st7735.c ****     uint8_t c_Temp_1,c_Temp_2;
+ 1404              		.loc 1 375 5 view .LVU300
+ 376:Drivers/ST7735/Src/st7735.c **** 
+ 377:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 1405              		.loc 1 377 5 view .LVU301
+ 1406 001c FFF7FEFF 		bl	ST7735_Select
+ 1407              	.LVL152:
+ 378:Drivers/ST7735/Src/st7735.c **** 
+ 379:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+16-1, y+16-1);
+ 1408              		.loc 1 379 5 view .LVU302
+ 1409 0020 E0B2     		uxtb	r0, r4
+ 1410 0022 F9B2     		uxtb	r1, r7
+ 1411 0024 0B00     		movs	r3, r1
+ 1412 0026 0F33     		adds	r3, r3, #15
+ 1413 0028 DBB2     		uxtb	r3, r3
+ 1414 002a 0200     		movs	r2, r0
+ 1415 002c 0F32     		adds	r2, r2, #15
+ 1416 002e D2B2     		uxtb	r2, r2
+ 1417 0030 FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 1418              	.LVL153:
+ 380:Drivers/ST7735/Src/st7735.c **** 
+ 381:Drivers/ST7735/Src/st7735.c ****         for(int i = 0; i < 32; i+=2){
+ 1419              		.loc 1 381 9 view .LVU303
+ 1420              	.LBB14:
+ 1421              		.loc 1 381 13 view .LVU304
+ 1422              		.loc 1 381 17 is_stmt 0 view .LVU305
+ 1423 0034 0023     		movs	r3, #0
+ 1424 0036 9A46     		mov	r10, r3
+ 1425              		.loc 1 381 9 view .LVU306
+ 1426 0038 18E0     		b	.L70
+ 1427              	.LVL154:
+ 1428              	.L72:
+ 1429              	.LBB15:
+ 1430              	.LBB16:
+ 382:Drivers/ST7735/Src/st7735.c ****             c_Temp&=0;
+ 383:Drivers/ST7735/Src/st7735.c ****             c_Temp_1=ChineseFonts[ChineseIndex][i];
+ 384:Drivers/ST7735/Src/st7735.c ****             c_Temp_2=ChineseFonts[ChineseIndex][i+1];
+ 385:Drivers/ST7735/Src/st7735.c ****             c_Temp=c_Temp_1;
+ 386:Drivers/ST7735/Src/st7735.c ****             c_Temp<<=8;
+ 387:Drivers/ST7735/Src/st7735.c ****             c_Temp+=c_Temp_2;
+ 388:Drivers/ST7735/Src/st7735.c **** 
+ 389:Drivers/ST7735/Src/st7735.c ****             
+ 390:Drivers/ST7735/Src/st7735.c ****             for(int j = 0; j < c_Width; j++){
+ 391:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 392:Drivers/ST7735/Src/st7735.c ****                     uint8_t data[]={ (uint8_t)(color>>8),(uint8_t)(color&0xFF) };
+ 393:Drivers/ST7735/Src/st7735.c ****                     ST7735_WriteData(data,sizeof(data));
+ 394:Drivers/ST7735/Src/st7735.c ****                 }else{
+ 395:Drivers/ST7735/Src/st7735.c ****                     uint8_t data[]={ (uint8_t)(bgcolor>>8),(uint8_t)(bgcolor&0xFF) };
+ 1431              		.loc 1 395 21 is_stmt 1 view .LVU307
+ 1432              		.loc 1 395 38 is_stmt 0 view .LVU308
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 35
+
+
+ 1433 003a 2B0A     		lsrs	r3, r5, #8
+ 1434              		.loc 1 395 29 view .LVU309
+ 1435 003c 01A8     		add	r0, sp, #4
+ 1436 003e 0370     		strb	r3, [r0]
+ 1437 0040 4570     		strb	r5, [r0, #1]
+ 396:Drivers/ST7735/Src/st7735.c ****                     ST7735_WriteData(data,sizeof(data));
+ 1438              		.loc 1 396 21 is_stmt 1 view .LVU310
+ 1439 0042 0221     		movs	r1, #2
+ 1440 0044 FFF7FEFF 		bl	ST7735_WriteData
+ 1441              	.LVL155:
+ 1442              	.L73:
+ 1443              	.LBE16:
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1444              		.loc 1 390 42 discriminator 2 view .LVU311
+ 1445 0048 0134     		adds	r4, r4, #1
+ 1446              	.LVL156:
+ 1447              	.L71:
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1448              		.loc 1 390 30 discriminator 1 view .LVU312
+ 1449 004a 0F2C     		cmp	r4, #15
+ 1450 004c 0BDC     		bgt	.L76
+ 391:Drivers/ST7735/Src/st7735.c ****                     uint8_t data[]={ (uint8_t)(color>>8),(uint8_t)(color&0xFF) };
+ 1451              		.loc 1 391 17 view .LVU313
+ 391:Drivers/ST7735/Src/st7735.c ****                     uint8_t data[]={ (uint8_t)(color>>8),(uint8_t)(color&0xFF) };
+ 1452              		.loc 1 391 27 is_stmt 0 view .LVU314
+ 1453 004e 3900     		movs	r1, r7
+ 1454 0050 A140     		lsls	r1, r1, r4
+ 391:Drivers/ST7735/Src/st7735.c ****                     uint8_t data[]={ (uint8_t)(color>>8),(uint8_t)(color&0xFF) };
+ 1455              		.loc 1 391 19 view .LVU315
+ 1456 0052 0904     		lsls	r1, r1, #16
+ 1457 0054 F1D5     		bpl	.L72
+ 1458              	.LBB17:
+ 392:Drivers/ST7735/Src/st7735.c ****                     ST7735_WriteData(data,sizeof(data));
+ 1459              		.loc 1 392 21 is_stmt 1 view .LVU316
+ 392:Drivers/ST7735/Src/st7735.c ****                     ST7735_WriteData(data,sizeof(data));
+ 1460              		.loc 1 392 38 is_stmt 0 view .LVU317
+ 1461 0056 330A     		lsrs	r3, r6, #8
+ 392:Drivers/ST7735/Src/st7735.c ****                     ST7735_WriteData(data,sizeof(data));
+ 1462              		.loc 1 392 29 view .LVU318
+ 1463 0058 01A8     		add	r0, sp, #4
+ 1464 005a 0370     		strb	r3, [r0]
+ 1465 005c 4670     		strb	r6, [r0, #1]
+ 393:Drivers/ST7735/Src/st7735.c ****                 }else{
+ 1466              		.loc 1 393 21 is_stmt 1 view .LVU319
+ 1467 005e 0221     		movs	r1, #2
+ 1468 0060 FFF7FEFF 		bl	ST7735_WriteData
+ 1469              	.LVL157:
+ 1470              	.LBE17:
+ 1471 0064 F0E7     		b	.L73
+ 1472              	.L76:
+ 1473              	.LBE15:
+ 381:Drivers/ST7735/Src/st7735.c ****             c_Temp&=0;
+ 1474              		.loc 1 381 33 discriminator 2 view .LVU320
+ 1475 0066 0223     		movs	r3, #2
+ 1476 0068 9C46     		mov	ip, r3
+ 1477 006a E244     		add	r10, r10, ip
+ 1478              	.LVL158:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 36
+
+
+ 1479              	.L70:
+ 381:Drivers/ST7735/Src/st7735.c ****             c_Temp&=0;
+ 1480              		.loc 1 381 26 discriminator 1 view .LVU321
+ 1481 006c 5346     		mov	r3, r10
+ 1482 006e 1F2B     		cmp	r3, #31
+ 1483 0070 0CDC     		bgt	.L77
+ 382:Drivers/ST7735/Src/st7735.c ****             c_Temp_1=ChineseFonts[ChineseIndex][i];
+ 1484              		.loc 1 382 13 view .LVU322
+ 1485              	.LVL159:
+ 383:Drivers/ST7735/Src/st7735.c ****             c_Temp_2=ChineseFonts[ChineseIndex][i+1];
+ 1486              		.loc 1 383 13 view .LVU323
+ 383:Drivers/ST7735/Src/st7735.c ****             c_Temp_2=ChineseFonts[ChineseIndex][i+1];
+ 1487              		.loc 1 383 34 is_stmt 0 view .LVU324
+ 1488 0072 4346     		mov	r3, r8
+ 1489 0074 5B01     		lsls	r3, r3, #5
+ 1490 0076 4B44     		add	r3, r3, r9
+ 383:Drivers/ST7735/Src/st7735.c ****             c_Temp_2=ChineseFonts[ChineseIndex][i+1];
+ 1491              		.loc 1 383 21 view .LVU325
+ 1492 0078 5246     		mov	r2, r10
+ 1493 007a 9A5C     		ldrb	r2, [r3, r2]
+ 1494              	.LVL160:
+ 384:Drivers/ST7735/Src/st7735.c ****             c_Temp=c_Temp_1;
+ 1495              		.loc 1 384 13 is_stmt 1 view .LVU326
+ 384:Drivers/ST7735/Src/st7735.c ****             c_Temp=c_Temp_1;
+ 1496              		.loc 1 384 50 is_stmt 0 view .LVU327
+ 1497 007c 5146     		mov	r1, r10
+ 1498 007e 0131     		adds	r1, r1, #1
+ 384:Drivers/ST7735/Src/st7735.c ****             c_Temp=c_Temp_1;
+ 1499              		.loc 1 384 21 view .LVU328
+ 1500 0080 5B5C     		ldrb	r3, [r3, r1]
+ 1501              	.LVL161:
+ 385:Drivers/ST7735/Src/st7735.c ****             c_Temp<<=8;
+ 1502              		.loc 1 385 13 is_stmt 1 view .LVU329
+ 386:Drivers/ST7735/Src/st7735.c ****             c_Temp+=c_Temp_2;
+ 1503              		.loc 1 386 13 view .LVU330
+ 386:Drivers/ST7735/Src/st7735.c ****             c_Temp+=c_Temp_2;
+ 1504              		.loc 1 386 19 is_stmt 0 view .LVU331
+ 1505 0082 1202     		lsls	r2, r2, #8
+ 1506              	.LVL162:
+ 387:Drivers/ST7735/Src/st7735.c **** 
+ 1507              		.loc 1 387 13 is_stmt 1 view .LVU332
+ 387:Drivers/ST7735/Src/st7735.c **** 
+ 1508              		.loc 1 387 19 is_stmt 0 view .LVU333
+ 1509 0084 9B18     		adds	r3, r3, r2
+ 1510 0086 9FB2     		uxth	r7, r3
+ 1511              	.LVL163:
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1512              		.loc 1 390 13 is_stmt 1 view .LVU334
+ 1513              	.LBB18:
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1514              		.loc 1 390 17 view .LVU335
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1515              		.loc 1 390 21 is_stmt 0 view .LVU336
+ 1516 0088 0024     		movs	r4, #0
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1517              		.loc 1 390 13 view .LVU337
+ 1518 008a DEE7     		b	.L71
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 37
+
+
+ 1519              	.LVL164:
+ 1520              	.L77:
+ 390:Drivers/ST7735/Src/st7735.c ****                 if((c_Temp<<j)&0x8000){
+ 1521              		.loc 1 390 13 view .LVU338
+ 1522              	.LBE18:
+ 1523              	.LBE14:
+ 397:Drivers/ST7735/Src/st7735.c ****                 }
+ 398:Drivers/ST7735/Src/st7735.c ****             
+ 399:Drivers/ST7735/Src/st7735.c ****             }
+ 400:Drivers/ST7735/Src/st7735.c ****             
+ 401:Drivers/ST7735/Src/st7735.c ****         }
+ 402:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1524              		.loc 1 402 5 is_stmt 1 view .LVU339
+ 1525 008c FFF7FEFF 		bl	ST7735_Unselect
+ 1526              	.LVL165:
+ 403:Drivers/ST7735/Src/st7735.c **** }
+ 1527              		.loc 1 403 1 is_stmt 0 view .LVU340
+ 1528 0090 02B0     		add	sp, sp, #8
+ 1529              		@ sp needed
+ 1530              	.LVL166:
+ 1531              	.LVL167:
+ 1532              	.LVL168:
+ 1533              		.loc 1 403 1 view .LVU341
+ 1534 0092 E0BC     		pop	{r5, r6, r7}
+ 1535 0094 BA46     		mov	r10, r7
+ 1536 0096 B146     		mov	r9, r6
+ 1537 0098 A846     		mov	r8, r5
+ 1538 009a F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1539              		.cfi_endproc
+ 1540              	.LFE360:
+ 1542              		.section	.text.ST7735_InvertColors,"ax",%progbits
+ 1543              		.align	1
+ 1544              		.global	ST7735_InvertColors
+ 1545              		.syntax unified
+ 1546              		.code	16
+ 1547              		.thumb_func
+ 1549              	ST7735_InvertColors:
+ 1550              	.LVL169:
+ 1551              	.LFB361:
+ 404:Drivers/ST7735/Src/st7735.c **** 
+ 405:Drivers/ST7735/Src/st7735.c **** void ST7735_InvertColors(bool invert) {
+ 1552              		.loc 1 405 39 is_stmt 1 view -0
+ 1553              		.cfi_startproc
+ 1554              		@ args = 0, pretend = 0, frame = 0
+ 1555              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1556              		.loc 1 405 39 is_stmt 0 view .LVU343
+ 1557 0000 10B5     		push	{r4, lr}
+ 1558              	.LCFI31:
+ 1559              		.cfi_def_cfa_offset 8
+ 1560              		.cfi_offset 4, -8
+ 1561              		.cfi_offset 14, -4
+ 1562 0002 0400     		movs	r4, r0
+ 406:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 1563              		.loc 1 406 5 is_stmt 1 view .LVU344
+ 1564 0004 FFF7FEFF 		bl	ST7735_Select
+ 1565              	.LVL170:
+ 407:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteCommand(invert ? ST7735_INVON : ST7735_INVOFF);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 38
+
+
+ 1566              		.loc 1 407 5 view .LVU345
+ 1567 0008 002C     		cmp	r4, #0
+ 1568 000a 05D0     		beq	.L80
+ 1569              		.loc 1 407 5 is_stmt 0 discriminator 1 view .LVU346
+ 1570 000c 2120     		movs	r0, #33
+ 1571              	.L79:
+ 1572              		.loc 1 407 5 discriminator 4 view .LVU347
+ 1573 000e FFF7FEFF 		bl	ST7735_WriteCommand
+ 1574              	.LVL171:
+ 408:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 1575              		.loc 1 408 5 is_stmt 1 view .LVU348
+ 1576 0012 FFF7FEFF 		bl	ST7735_Unselect
+ 1577              	.LVL172:
+ 409:Drivers/ST7735/Src/st7735.c **** }
+ 1578              		.loc 1 409 1 is_stmt 0 view .LVU349
+ 1579              		@ sp needed
+ 1580              	.LVL173:
+ 1581              		.loc 1 409 1 view .LVU350
+ 1582 0016 10BD     		pop	{r4, pc}
+ 1583              	.L80:
+ 407:Drivers/ST7735/Src/st7735.c ****     ST7735_WriteCommand(invert ? ST7735_INVON : ST7735_INVOFF);
+ 1584              		.loc 1 407 5 discriminator 2 view .LVU351
+ 1585 0018 2020     		movs	r0, #32
+ 1586 001a F8E7     		b	.L79
+ 1587              		.cfi_endproc
+ 1588              	.LFE361:
+ 1590              		.section	.text.ST7735_BackLight_ON,"ax",%progbits
+ 1591              		.align	1
+ 1592              		.global	ST7735_BackLight_ON
+ 1593              		.syntax unified
+ 1594              		.code	16
+ 1595              		.thumb_func
+ 1597              	ST7735_BackLight_ON:
+ 1598              	.LFB362:
+ 410:Drivers/ST7735/Src/st7735.c **** 
+ 411:Drivers/ST7735/Src/st7735.c **** void ST7735_BackLight_ON(void){
+ 1599              		.loc 1 411 31 is_stmt 1 view -0
+ 1600              		.cfi_startproc
+ 1601              		@ args = 0, pretend = 0, frame = 0
+ 1602              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1603 0000 10B5     		push	{r4, lr}
+ 1604              	.LCFI32:
+ 1605              		.cfi_def_cfa_offset 8
+ 1606              		.cfi_offset 4, -8
+ 1607              		.cfi_offset 14, -4
+ 412:Drivers/ST7735/Src/st7735.c **** 	HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_RESET);
+ 1608              		.loc 1 412 2 view .LVU353
+ 1609 0002 A020     		movs	r0, #160
+ 1610 0004 0022     		movs	r2, #0
+ 1611 0006 1021     		movs	r1, #16
+ 1612 0008 C005     		lsls	r0, r0, #23
+ 1613 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1614              	.LVL174:
+ 413:Drivers/ST7735/Src/st7735.c **** }
+ 1615              		.loc 1 413 1 is_stmt 0 view .LVU354
+ 1616              		@ sp needed
+ 1617 000e 10BD     		pop	{r4, pc}
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 39
+
+
+ 1618              		.cfi_endproc
+ 1619              	.LFE362:
+ 1621              		.section	.text.ST7735_BackLight_OFF,"ax",%progbits
+ 1622              		.align	1
+ 1623              		.global	ST7735_BackLight_OFF
+ 1624              		.syntax unified
+ 1625              		.code	16
+ 1626              		.thumb_func
+ 1628              	ST7735_BackLight_OFF:
+ 1629              	.LFB363:
+ 414:Drivers/ST7735/Src/st7735.c **** 
+ 415:Drivers/ST7735/Src/st7735.c **** 
+ 416:Drivers/ST7735/Src/st7735.c **** void ST7735_BackLight_OFF(void){
+ 1630              		.loc 1 416 32 is_stmt 1 view -0
+ 1631              		.cfi_startproc
+ 1632              		@ args = 0, pretend = 0, frame = 0
+ 1633              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1634 0000 10B5     		push	{r4, lr}
+ 1635              	.LCFI33:
+ 1636              		.cfi_def_cfa_offset 8
+ 1637              		.cfi_offset 4, -8
+ 1638              		.cfi_offset 14, -4
+ 417:Drivers/ST7735/Src/st7735.c **** 	HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_SET);
+ 1639              		.loc 1 417 2 view .LVU356
+ 1640 0002 A020     		movs	r0, #160
+ 1641 0004 0122     		movs	r2, #1
+ 1642 0006 1021     		movs	r1, #16
+ 1643 0008 C005     		lsls	r0, r0, #23
+ 1644 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1645              	.LVL175:
+ 418:Drivers/ST7735/Src/st7735.c **** }
+ 1646              		.loc 1 418 1 is_stmt 0 view .LVU357
+ 1647              		@ sp needed
+ 1648 000e 10BD     		pop	{r4, pc}
+ 1649              		.cfi_endproc
+ 1650              	.LFE363:
+ 1652              		.section	.text.ST7735_DrawImageFromFlash,"ax",%progbits
+ 1653              		.align	1
+ 1654              		.global	ST7735_DrawImageFromFlash
+ 1655              		.syntax unified
+ 1656              		.code	16
+ 1657              		.thumb_func
+ 1659              	ST7735_DrawImageFromFlash:
+ 1660              	.LVL176:
+ 1661              	.LFB364:
+ 419:Drivers/ST7735/Src/st7735.c **** 
+ 420:Drivers/ST7735/Src/st7735.c **** void ST7735_DrawImageFromFlash(uint16_t x, uint16_t y, uint16_t w, uint16_t h, 
+ 421:Drivers/ST7735/Src/st7735.c ****                                uint32_t flash_addr, uint8_t* buffer, uint16_t buffer_size) {
+ 1662              		.loc 1 421 92 is_stmt 1 view -0
+ 1663              		.cfi_startproc
+ 1664              		@ args = 12, pretend = 0, frame = 0
+ 1665              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1666              		.loc 1 421 92 is_stmt 0 view .LVU359
+ 1667 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1668              	.LCFI34:
+ 1669              		.cfi_def_cfa_offset 24
+ 1670              		.cfi_offset 3, -24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 40
+
+
+ 1671              		.cfi_offset 4, -20
+ 1672              		.cfi_offset 5, -16
+ 1673              		.cfi_offset 6, -12
+ 1674              		.cfi_offset 7, -8
+ 1675              		.cfi_offset 14, -4
+ 1676 0002 CE46     		mov	lr, r9
+ 1677 0004 4746     		mov	r7, r8
+ 1678 0006 80B5     		push	{r7, lr}
+ 1679              	.LCFI35:
+ 1680              		.cfi_def_cfa_offset 32
+ 1681              		.cfi_offset 8, -32
+ 1682              		.cfi_offset 9, -28
+ 1683 0008 0500     		movs	r5, r0
+ 1684 000a 8846     		mov	r8, r1
+ 1685 000c 1400     		movs	r4, r2
+ 1686 000e 9946     		mov	r9, r3
+ 1687 0010 0AAB     		add	r3, sp, #40
+ 1688              	.LVL177:
+ 1689              		.loc 1 421 92 view .LVU360
+ 1690 0012 1F88     		ldrh	r7, [r3]
+ 422:Drivers/ST7735/Src/st7735.c ****     uint32_t bytes_per_row = w * 2;
+ 1691              		.loc 1 422 5 is_stmt 1 view .LVU361
+ 1692              	.LVL178:
+ 423:Drivers/ST7735/Src/st7735.c ****     uint32_t total_bytes = w * h * 2;
+ 1693              		.loc 1 423 5 view .LVU362
+ 1694              		.loc 1 423 30 is_stmt 0 view .LVU363
+ 1695 0014 4E46     		mov	r6, r9
+ 1696 0016 5643     		muls	r6, r2
+ 1697              		.loc 1 423 34 view .LVU364
+ 1698 0018 7600     		lsls	r6, r6, #1
+ 1699              	.LVL179:
+ 424:Drivers/ST7735/Src/st7735.c ****     uint32_t bytes_read = 0;
+ 1700              		.loc 1 424 5 is_stmt 1 view .LVU365
+ 425:Drivers/ST7735/Src/st7735.c ****     
+ 426:Drivers/ST7735/Src/st7735.c ****     if((x >= ST7735_WIDTH) || (y >= ST7735_HEIGHT)) return;
+ 1701              		.loc 1 426 5 view .LVU366
+ 1702              		.loc 1 426 7 is_stmt 0 view .LVU367
+ 1703 001a 9F28     		cmp	r0, #159
+ 1704 001c 08D8     		bhi	.L83
+ 1705              		.loc 1 426 28 discriminator 2 view .LVU368
+ 1706 001e 4F29     		cmp	r1, #79
+ 1707 0020 06D8     		bhi	.L83
+ 427:Drivers/ST7735/Src/st7735.c ****     if((x + w - 1) >= ST7735_WIDTH) return;
+ 1708              		.loc 1 427 5 is_stmt 1 view .LVU369
+ 1709              		.loc 1 427 11 is_stmt 0 view .LVU370
+ 1710 0022 8318     		adds	r3, r0, r2
+ 1711              	.LVL180:
+ 1712              		.loc 1 427 7 view .LVU371
+ 1713 0024 A02B     		cmp	r3, #160
+ 1714 0026 03DC     		bgt	.L83
+ 428:Drivers/ST7735/Src/st7735.c ****     if((y + h - 1) >= ST7735_HEIGHT) return;
+ 1715              		.loc 1 428 5 is_stmt 1 view .LVU372
+ 1716              		.loc 1 428 11 is_stmt 0 view .LVU373
+ 1717 0028 0B00     		movs	r3, r1
+ 1718 002a 4B44     		add	r3, r3, r9
+ 1719              		.loc 1 428 7 view .LVU374
+ 1720 002c 502B     		cmp	r3, #80
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 41
+
+
+ 1721 002e 03DD     		ble	.L88
+ 1722              	.LVL181:
+ 1723              	.L83:
+ 429:Drivers/ST7735/Src/st7735.c ****     
+ 430:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 431:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+w-1, y+h-1);
+ 432:Drivers/ST7735/Src/st7735.c ****     
+ 433:Drivers/ST7735/Src/st7735.c ****     // 分块传输
+ 434:Drivers/ST7735/Src/st7735.c ****     while(bytes_read < total_bytes) {
+ 435:Drivers/ST7735/Src/st7735.c ****         uint16_t bytes_to_read = (total_bytes - bytes_read) > buffer_size ? 
+ 436:Drivers/ST7735/Src/st7735.c ****                                  buffer_size : (total_bytes - bytes_read);
+ 437:Drivers/ST7735/Src/st7735.c ****         
+ 438:Drivers/ST7735/Src/st7735.c ****         // 从Flash读取到缓冲区
+ 439:Drivers/ST7735/Src/st7735.c ****         W25QXX_ReadData(flash_addr + bytes_read, buffer, bytes_to_read);
+ 440:Drivers/ST7735/Src/st7735.c ****         
+ 441:Drivers/ST7735/Src/st7735.c ****         // 传输到显示屏
+ 442:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteData(buffer, bytes_to_read);
+ 443:Drivers/ST7735/Src/st7735.c ****         
+ 444:Drivers/ST7735/Src/st7735.c ****         bytes_read += bytes_to_read;
+ 445:Drivers/ST7735/Src/st7735.c ****     }
+ 446:Drivers/ST7735/Src/st7735.c ****     
+ 447:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 448:Drivers/ST7735/Src/st7735.c **** }
+ 1724              		.loc 1 448 1 view .LVU375
+ 1725              		@ sp needed
+ 1726              	.LVL182:
+ 1727              	.LVL183:
+ 1728              	.LVL184:
+ 1729              		.loc 1 448 1 view .LVU376
+ 1730 0030 C0BC     		pop	{r6, r7}
+ 1731 0032 B946     		mov	r9, r7
+ 1732 0034 B046     		mov	r8, r6
+ 1733 0036 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1734              	.LVL185:
+ 1735              	.L88:
+ 430:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x+w-1, y+h-1);
+ 1736              		.loc 1 430 5 is_stmt 1 view .LVU377
+ 1737 0038 FFF7FEFF 		bl	ST7735_Select
+ 1738              	.LVL186:
+ 431:Drivers/ST7735/Src/st7735.c ****     
+ 1739              		.loc 1 431 5 view .LVU378
+ 1740 003c E8B2     		uxtb	r0, r5
+ 1741 003e 4346     		mov	r3, r8
+ 1742 0040 D9B2     		uxtb	r1, r3
+ 431:Drivers/ST7735/Src/st7735.c ****     
+ 1743              		.loc 1 431 36 is_stmt 0 view .LVU379
+ 1744 0042 0219     		adds	r2, r0, r4
+ 1745 0044 D2B2     		uxtb	r2, r2
+ 431:Drivers/ST7735/Src/st7735.c ****     
+ 1746              		.loc 1 431 43 view .LVU380
+ 1747 0046 4B46     		mov	r3, r9
+ 1748 0048 CB18     		adds	r3, r1, r3
+ 1749 004a DBB2     		uxtb	r3, r3
+ 431:Drivers/ST7735/Src/st7735.c ****     
+ 1750              		.loc 1 431 5 view .LVU381
+ 1751 004c 013B     		subs	r3, r3, #1
+ 1752 004e DBB2     		uxtb	r3, r3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 42
+
+
+ 1753 0050 013A     		subs	r2, r2, #1
+ 1754 0052 D2B2     		uxtb	r2, r2
+ 1755 0054 FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 1756              	.LVL187:
+ 434:Drivers/ST7735/Src/st7735.c ****         uint16_t bytes_to_read = (total_bytes - bytes_read) > buffer_size ? 
+ 1757              		.loc 1 434 5 is_stmt 1 view .LVU382
+ 424:Drivers/ST7735/Src/st7735.c ****     
+ 1758              		.loc 1 424 14 is_stmt 0 view .LVU383
+ 1759 0058 0025     		movs	r5, #0
+ 1760              	.LVL188:
+ 434:Drivers/ST7735/Src/st7735.c ****         uint16_t bytes_to_read = (total_bytes - bytes_read) > buffer_size ? 
+ 1761              		.loc 1 434 10 view .LVU384
+ 1762 005a 0CE0     		b	.L85
+ 1763              	.LVL189:
+ 1764              	.L86:
+ 1765              	.LBB19:
+ 435:Drivers/ST7735/Src/st7735.c ****                                  buffer_size : (total_bytes - bytes_read);
+ 1766              		.loc 1 435 18 view .LVU385
+ 1767 005c A2B2     		uxth	r2, r4
+ 1768              	.LVL190:
+ 439:Drivers/ST7735/Src/st7735.c ****         
+ 1769              		.loc 1 439 9 is_stmt 1 view .LVU386
+ 1770 005e 089B     		ldr	r3, [sp, #32]
+ 1771 0060 E818     		adds	r0, r5, r3
+ 1772 0062 0999     		ldr	r1, [sp, #36]
+ 1773 0064 FFF7FEFF 		bl	W25QXX_ReadData
+ 1774              	.LVL191:
+ 442:Drivers/ST7735/Src/st7735.c ****         
+ 1775              		.loc 1 442 9 view .LVU387
+ 1776 0068 2404     		lsls	r4, r4, #16
+ 1777              	.LVL192:
+ 442:Drivers/ST7735/Src/st7735.c ****         
+ 1778              		.loc 1 442 9 is_stmt 0 view .LVU388
+ 1779 006a 240C     		lsrs	r4, r4, #16
+ 1780 006c 2100     		movs	r1, r4
+ 1781 006e 0998     		ldr	r0, [sp, #36]
+ 1782 0070 FFF7FEFF 		bl	ST7735_WriteData
+ 1783              	.LVL193:
+ 444:Drivers/ST7735/Src/st7735.c ****     }
+ 1784              		.loc 1 444 9 is_stmt 1 view .LVU389
+ 444:Drivers/ST7735/Src/st7735.c ****     }
+ 1785              		.loc 1 444 20 is_stmt 0 view .LVU390
+ 1786 0074 2D19     		adds	r5, r5, r4
+ 1787              	.LVL194:
+ 1788              	.L85:
+ 444:Drivers/ST7735/Src/st7735.c ****     }
+ 1789              		.loc 1 444 20 view .LVU391
+ 1790              	.LBE19:
+ 434:Drivers/ST7735/Src/st7735.c ****         uint16_t bytes_to_read = (total_bytes - bytes_read) > buffer_size ? 
+ 1791              		.loc 1 434 22 is_stmt 1 view .LVU392
+ 1792 0076 B542     		cmp	r5, r6
+ 1793 0078 04D2     		bcs	.L89
+ 1794              	.LBB20:
+ 435:Drivers/ST7735/Src/st7735.c ****                                  buffer_size : (total_bytes - bytes_read);
+ 1795              		.loc 1 435 9 view .LVU393
+ 436:Drivers/ST7735/Src/st7735.c ****         
+ 1796              		.loc 1 436 46 is_stmt 0 view .LVU394
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 43
+
+
+ 1797 007a 741B     		subs	r4, r6, r5
+ 1798 007c BC42     		cmp	r4, r7
+ 1799 007e EDD9     		bls	.L86
+ 1800 0080 3C00     		movs	r4, r7
+ 1801 0082 EBE7     		b	.L86
+ 1802              	.L89:
+ 436:Drivers/ST7735/Src/st7735.c ****         
+ 1803              		.loc 1 436 46 view .LVU395
+ 1804              	.LBE20:
+ 447:Drivers/ST7735/Src/st7735.c **** }
+ 1805              		.loc 1 447 5 is_stmt 1 view .LVU396
+ 1806 0084 FFF7FEFF 		bl	ST7735_Unselect
+ 1807              	.LVL195:
+ 1808 0088 D2E7     		b	.L83
+ 1809              		.cfi_endproc
+ 1810              	.LFE364:
+ 1812              		.section	.text.ST7735_DrawImage_FromFlash,"ax",%progbits
+ 1813              		.align	1
+ 1814              		.global	ST7735_DrawImage_FromFlash
+ 1815              		.syntax unified
+ 1816              		.code	16
+ 1817              		.thumb_func
+ 1819              	ST7735_DrawImage_FromFlash:
+ 1820              	.LVL196:
+ 1821              	.LFB365:
+ 449:Drivers/ST7735/Src/st7735.c **** 
+ 450:Drivers/ST7735/Src/st7735.c **** // 增加一个参数控制每次读取的行数
+ 451:Drivers/ST7735/Src/st7735.c **** void ST7735_DrawImage_FromFlash(uint16_t x, uint16_t y,
+ 452:Drivers/ST7735/Src/st7735.c ****                                 uint16_t w, uint16_t h,
+ 453:Drivers/ST7735/Src/st7735.c ****                                 uint32_t flash_addr,
+ 454:Drivers/ST7735/Src/st7735.c ****                                 uint8_t swap,            // swap = 1 表示调换高低字节
+ 455:Drivers/ST7735/Src/st7735.c ****                                 uint16_t lines_per_read) // 新增：每次读取的行数
+ 456:Drivers/ST7735/Src/st7735.c **** {
+ 1822              		.loc 1 456 1 view -0
+ 1823              		.cfi_startproc
+ 1824              		@ args = 12, pretend = 0, frame = 0
+ 1825              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1826              		.loc 1 456 1 is_stmt 0 view .LVU398
+ 1827 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1828              	.LCFI36:
+ 1829              		.cfi_def_cfa_offset 24
+ 1830              		.cfi_offset 3, -24
+ 1831              		.cfi_offset 4, -20
+ 1832              		.cfi_offset 5, -16
+ 1833              		.cfi_offset 6, -12
+ 1834              		.cfi_offset 7, -8
+ 1835              		.cfi_offset 14, -4
+ 1836 0002 DE46     		mov	lr, fp
+ 1837 0004 5746     		mov	r7, r10
+ 1838 0006 4E46     		mov	r6, r9
+ 1839 0008 4546     		mov	r5, r8
+ 1840 000a E0B5     		push	{r5, r6, r7, lr}
+ 1841              	.LCFI37:
+ 1842              		.cfi_def_cfa_offset 40
+ 1843              		.cfi_offset 8, -40
+ 1844              		.cfi_offset 9, -36
+ 1845              		.cfi_offset 10, -32
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 44
+
+
+ 1846              		.cfi_offset 11, -28
+ 1847 000c 9B46     		mov	fp, r3
+ 1848 000e 0AAB     		add	r3, sp, #40
+ 1849              	.LVL197:
+ 1850              		.loc 1 456 1 view .LVU399
+ 1851 0010 02CB     		ldmia	r3!, {r1}
+ 1852              	.LVL198:
+ 1853              		.loc 1 456 1 view .LVU400
+ 1854 0012 8946     		mov	r9, r1
+ 1855 0014 1B78     		ldrb	r3, [r3]
+ 1856              	.LVL199:
+ 1857              		.loc 1 456 1 view .LVU401
+ 1858 0016 9A46     		mov	r10, r3
+ 1859 0018 0CAB     		add	r3, sp, #48
+ 1860              	.LVL200:
+ 1861              		.loc 1 456 1 view .LVU402
+ 1862 001a 1F88     		ldrh	r7, [r3]
+ 457:Drivers/ST7735/Src/st7735.c ****     uint16_t line_bytes = w * 2; // 每行字节数 (RGB565 = 2 bytes)
+ 1863              		.loc 1 457 5 is_stmt 1 view .LVU403
+ 1864              		.loc 1 457 14 is_stmt 0 view .LVU404
+ 1865 001c 5200     		lsls	r2, r2, #1
+ 1866              	.LVL201:
+ 1867              		.loc 1 457 14 view .LVU405
+ 1868 001e 93B2     		uxth	r3, r2
+ 1869              	.LVL202:
+ 1870              		.loc 1 457 14 view .LVU406
+ 1871 0020 9846     		mov	r8, r3
+ 1872              	.LVL203:
+ 458:Drivers/ST7735/Src/st7735.c ****     // 动态计算缓冲区大小，避免溢出
+ 459:Drivers/ST7735/Src/st7735.c ****     uint16_t max_buffer_size = lines_per_read * line_bytes;
+ 1873              		.loc 1 459 5 is_stmt 1 view .LVU407
+ 1874              		.loc 1 459 14 is_stmt 0 view .LVU408
+ 1875 0022 7B43     		muls	r3, r7
+ 1876              	.LVL204:
+ 1877              		.loc 1 459 14 view .LVU409
+ 1878 0024 9BB2     		uxth	r3, r3
+ 1879              	.LVL205:
+ 460:Drivers/ST7735/Src/st7735.c ****     
+ 461:Drivers/ST7735/Src/st7735.c ****     // 使用静态数组，但大小需要足够大
+ 462:Drivers/ST7735/Src/st7735.c ****     // 这里可以根据你的实际需求调整最大缓冲区大小
+ 463:Drivers/ST7735/Src/st7735.c ****     // 例如：如果屏幕宽160像素，lines_per_read=5，则需要160 * 2 * 5=1600字节
+ 464:Drivers/ST7735/Src/st7735.c ****     static uint8_t line_buf[1600]; // 扩大缓冲区，支持多行读取
+ 1880              		.loc 1 464 5 is_stmt 1 view .LVU410
+ 465:Drivers/ST7735/Src/st7735.c ****     
+ 466:Drivers/ST7735/Src/st7735.c ****     // 确保请求的缓冲区大小不超过静态数组大小
+ 467:Drivers/ST7735/Src/st7735.c ****     if(max_buffer_size > sizeof(line_buf)) {
+ 1881              		.loc 1 467 5 view .LVU411
+ 1882              		.loc 1 467 7 is_stmt 0 view .LVU412
+ 1883 0026 C822     		movs	r2, #200
+ 1884 0028 D200     		lsls	r2, r2, #3
+ 1885 002a 9342     		cmp	r3, r2
+ 1886 002c 09D9     		bls	.L91
+ 468:Drivers/ST7735/Src/st7735.c ****         // 如果请求太大，调整lines_per_read
+ 469:Drivers/ST7735/Src/st7735.c ****         lines_per_read = sizeof(line_buf) / line_bytes;
+ 1887              		.loc 1 469 9 is_stmt 1 view .LVU413
+ 1888              		.loc 1 469 24 is_stmt 0 view .LVU414
+ 1889 002e 4146     		mov	r1, r8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 45
+
+
+ 1890 0030 1000     		movs	r0, r2
+ 1891              	.LVL206:
+ 1892              		.loc 1 469 24 view .LVU415
+ 1893 0032 FFF7FEFF 		bl	__aeabi_uidiv
+ 1894              	.LVL207:
+ 1895              		.loc 1 469 24 view .LVU416
+ 1896 0036 87B2     		uxth	r7, r0
+ 1897              	.LVL208:
+ 470:Drivers/ST7735/Src/st7735.c ****         if(lines_per_read == 0) lines_per_read = 1; // 至少一行
+ 1898              		.loc 1 470 9 is_stmt 1 view .LVU417
+ 1899              		.loc 1 470 11 is_stmt 0 view .LVU418
+ 1900 0038 C823     		movs	r3, #200
+ 1901 003a DB00     		lsls	r3, r3, #3
+ 1902 003c 9845     		cmp	r8, r3
+ 1903 003e 00D9     		bls	.L91
+ 1904              		.loc 1 470 48 discriminator 1 view .LVU419
+ 1905 0040 0127     		movs	r7, #1
+ 1906              	.LVL209:
+ 471:Drivers/ST7735/Src/st7735.c ****         max_buffer_size = lines_per_read * line_bytes;
+ 1907              		.loc 1 471 9 is_stmt 1 view .LVU420
+ 1908              	.L91:
+ 472:Drivers/ST7735/Src/st7735.c ****     }
+ 473:Drivers/ST7735/Src/st7735.c **** 
+ 474:Drivers/ST7735/Src/st7735.c ****     /*
+ 475:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 476:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x, y, x + w - 1, y + h - 1);
+ 477:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 478:Drivers/ST7735/Src/st7735.c ****     */
+ 479:Drivers/ST7735/Src/st7735.c **** 
+ 480:Drivers/ST7735/Src/st7735.c ****     // 使用批量读取
+ 481:Drivers/ST7735/Src/st7735.c ****     for(uint16_t row = 0; row < h; row += lines_per_read)
+ 1909              		.loc 1 481 5 view .LVU421
+ 1910              	.LBB21:
+ 1911              		.loc 1 481 9 view .LVU422
+ 1912              		.loc 1 481 18 is_stmt 0 view .LVU423
+ 1913 0042 0025     		movs	r5, #0
+ 1914              		.loc 1 481 5 view .LVU424
+ 1915 0044 17E0     		b	.L93
+ 1916              	.LVL210:
+ 1917              	.L100:
+ 1918              	.LBB22:
+ 482:Drivers/ST7735/Src/st7735.c ****     {
+ 483:Drivers/ST7735/Src/st7735.c ****         // 计算本次实际要读取的行数（最后可能不足lines_per_read行）
+ 484:Drivers/ST7735/Src/st7735.c ****         uint16_t lines_to_read = lines_per_read;
+ 1919              		.loc 1 484 18 view .LVU425
+ 1920 0046 3C00     		movs	r4, r7
+ 1921              	.LVL211:
+ 1922              	.L94:
+ 485:Drivers/ST7735/Src/st7735.c ****         if(row + lines_to_read > h) {
+ 486:Drivers/ST7735/Src/st7735.c ****             lines_to_read = h - row;
+ 487:Drivers/ST7735/Src/st7735.c ****         }
+ 488:Drivers/ST7735/Src/st7735.c ****         
+ 489:Drivers/ST7735/Src/st7735.c ****         // Flash 中起始地址
+ 490:Drivers/ST7735/Src/st7735.c ****         uint32_t addr = flash_addr + (uint32_t)row * line_bytes;
+ 1923              		.loc 1 490 9 is_stmt 1 view .LVU426
+ 1924              		.loc 1 490 52 is_stmt 0 view .LVU427
+ 1925 0048 4046     		mov	r0, r8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 46
+
+
+ 1926 004a 6843     		muls	r0, r5
+ 1927              		.loc 1 490 18 view .LVU428
+ 1928 004c 4844     		add	r0, r0, r9
+ 1929              	.LVL212:
+ 491:Drivers/ST7735/Src/st7735.c ****         uint16_t bytes_to_read = lines_to_read * line_bytes;
+ 1930              		.loc 1 491 9 is_stmt 1 view .LVU429
+ 1931              		.loc 1 491 18 is_stmt 0 view .LVU430
+ 1932 004e 4346     		mov	r3, r8
+ 1933 0050 5C43     		muls	r4, r3
+ 1934              	.LVL213:
+ 1935              		.loc 1 491 18 view .LVU431
+ 1936 0052 A4B2     		uxth	r4, r4
+ 1937              	.LVL214:
+ 492:Drivers/ST7735/Src/st7735.c ****         
+ 493:Drivers/ST7735/Src/st7735.c ****         // 一次性读取多行像素数据
+ 494:Drivers/ST7735/Src/st7735.c ****         W25QXX_ReadData(addr, line_buf, bytes_to_read);
+ 1938              		.loc 1 494 9 is_stmt 1 view .LVU432
+ 1939 0054 1649     		ldr	r1, .L104
+ 1940 0056 2200     		movs	r2, r4
+ 1941 0058 FFF7FEFF 		bl	W25QXX_ReadData
+ 1942              	.LVL215:
+ 495:Drivers/ST7735/Src/st7735.c ****         
+ 496:Drivers/ST7735/Src/st7735.c ****         // 若需要交换字节序
+ 497:Drivers/ST7735/Src/st7735.c ****         if(swap)
+ 1943              		.loc 1 497 9 view .LVU433
+ 1944              		.loc 1 497 11 is_stmt 0 view .LVU434
+ 1945 005c 5346     		mov	r3, r10
+ 1946 005e 002B     		cmp	r3, #0
+ 1947 0060 1DD1     		bne	.L102
+ 1948              	.L96:
+ 498:Drivers/ST7735/Src/st7735.c ****         {
+ 499:Drivers/ST7735/Src/st7735.c ****             // 遍历整个缓冲区，每2字节交换一次
+ 500:Drivers/ST7735/Src/st7735.c ****             for(uint16_t i = 0; i < bytes_to_read; i += 2)
+ 501:Drivers/ST7735/Src/st7735.c ****             {
+ 502:Drivers/ST7735/Src/st7735.c ****                 uint8_t tmp = line_buf[i];
+ 503:Drivers/ST7735/Src/st7735.c ****                 line_buf[i] = line_buf[i + 1];
+ 504:Drivers/ST7735/Src/st7735.c ****                 line_buf[i + 1] = tmp;
+ 505:Drivers/ST7735/Src/st7735.c ****             }
+ 506:Drivers/ST7735/Src/st7735.c ****         }
+ 507:Drivers/ST7735/Src/st7735.c ****         
+ 508:Drivers/ST7735/Src/st7735.c ****         // 一次性写入多行到 LCD
+ 509:Drivers/ST7735/Src/st7735.c ****         ST7735_Select();
+ 1949              		.loc 1 509 9 is_stmt 1 view .LVU435
+ 1950 0062 FFF7FEFF 		bl	ST7735_Select
+ 1951              	.LVL216:
+ 510:Drivers/ST7735/Src/st7735.c ****         ST7735_WriteData(line_buf, bytes_to_read);
+ 1952              		.loc 1 510 9 view .LVU436
+ 1953 0066 1248     		ldr	r0, .L104
+ 1954 0068 2100     		movs	r1, r4
+ 1955 006a FFF7FEFF 		bl	ST7735_WriteData
+ 1956              	.LVL217:
+ 511:Drivers/ST7735/Src/st7735.c ****         ST7735_Unselect();
+ 1957              		.loc 1 511 9 view .LVU437
+ 1958 006e FFF7FEFF 		bl	ST7735_Unselect
+ 1959              	.LVL218:
+ 1960              	.LBE22:
+ 481:Drivers/ST7735/Src/st7735.c ****     {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 47
+
+
+ 1961              		.loc 1 481 40 discriminator 2 view .LVU438
+ 1962 0072 7D19     		adds	r5, r7, r5
+ 1963              	.LVL219:
+ 481:Drivers/ST7735/Src/st7735.c ****     {
+ 1964              		.loc 1 481 40 is_stmt 0 discriminator 2 view .LVU439
+ 1965 0074 ADB2     		uxth	r5, r5
+ 1966              	.LVL220:
+ 1967              	.L93:
+ 481:Drivers/ST7735/Src/st7735.c ****     {
+ 1968              		.loc 1 481 31 is_stmt 1 discriminator 1 view .LVU440
+ 1969 0076 5D45     		cmp	r5, fp
+ 1970 0078 13D2     		bcs	.L103
+ 1971              	.LBB25:
+ 484:Drivers/ST7735/Src/st7735.c ****         if(row + lines_to_read > h) {
+ 1972              		.loc 1 484 9 view .LVU441
+ 1973              	.LVL221:
+ 485:Drivers/ST7735/Src/st7735.c ****             lines_to_read = h - row;
+ 1974              		.loc 1 485 9 view .LVU442
+ 485:Drivers/ST7735/Src/st7735.c ****             lines_to_read = h - row;
+ 1975              		.loc 1 485 16 is_stmt 0 view .LVU443
+ 1976 007a EB19     		adds	r3, r5, r7
+ 485:Drivers/ST7735/Src/st7735.c ****             lines_to_read = h - row;
+ 1977              		.loc 1 485 11 view .LVU444
+ 1978 007c 5B45     		cmp	r3, fp
+ 1979 007e E2DD     		ble	.L100
+ 486:Drivers/ST7735/Src/st7735.c ****         }
+ 1980              		.loc 1 486 13 is_stmt 1 view .LVU445
+ 486:Drivers/ST7735/Src/st7735.c ****         }
+ 1981              		.loc 1 486 27 is_stmt 0 view .LVU446
+ 1982 0080 5B46     		mov	r3, fp
+ 1983 0082 5C1B     		subs	r4, r3, r5
+ 1984 0084 A4B2     		uxth	r4, r4
+ 1985              	.LVL222:
+ 486:Drivers/ST7735/Src/st7735.c ****         }
+ 1986              		.loc 1 486 27 view .LVU447
+ 1987 0086 DFE7     		b	.L94
+ 1988              	.LVL223:
+ 1989              	.L97:
+ 1990              	.LBB23:
+ 1991              	.LBB24:
+ 502:Drivers/ST7735/Src/st7735.c ****                 line_buf[i] = line_buf[i + 1];
+ 1992              		.loc 1 502 17 is_stmt 1 view .LVU448
+ 502:Drivers/ST7735/Src/st7735.c ****                 line_buf[i] = line_buf[i + 1];
+ 1993              		.loc 1 502 25 is_stmt 0 view .LVU449
+ 1994 0088 094B     		ldr	r3, .L104
+ 1995 008a 985C     		ldrb	r0, [r3, r2]
+ 1996              	.LVL224:
+ 503:Drivers/ST7735/Src/st7735.c ****                 line_buf[i + 1] = tmp;
+ 1997              		.loc 1 503 17 is_stmt 1 view .LVU450
+ 503:Drivers/ST7735/Src/st7735.c ****                 line_buf[i + 1] = tmp;
+ 1998              		.loc 1 503 42 is_stmt 0 view .LVU451
+ 1999 008c 511C     		adds	r1, r2, #1
+ 503:Drivers/ST7735/Src/st7735.c ****                 line_buf[i + 1] = tmp;
+ 2000              		.loc 1 503 39 view .LVU452
+ 2001 008e 5E5C     		ldrb	r6, [r3, r1]
+ 503:Drivers/ST7735/Src/st7735.c ****                 line_buf[i + 1] = tmp;
+ 2002              		.loc 1 503 29 view .LVU453
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 48
+
+
+ 2003 0090 9E54     		strb	r6, [r3, r2]
+ 504:Drivers/ST7735/Src/st7735.c ****             }
+ 2004              		.loc 1 504 17 is_stmt 1 view .LVU454
+ 504:Drivers/ST7735/Src/st7735.c ****             }
+ 2005              		.loc 1 504 33 is_stmt 0 view .LVU455
+ 2006 0092 5854     		strb	r0, [r3, r1]
+ 2007              	.LBE24:
+ 500:Drivers/ST7735/Src/st7735.c ****             {
+ 2008              		.loc 1 500 54 is_stmt 1 discriminator 3 view .LVU456
+ 2009 0094 0232     		adds	r2, r2, #2
+ 2010              	.LVL225:
+ 500:Drivers/ST7735/Src/st7735.c ****             {
+ 2011              		.loc 1 500 54 is_stmt 0 discriminator 3 view .LVU457
+ 2012 0096 92B2     		uxth	r2, r2
+ 2013              	.LVL226:
+ 2014              	.L95:
+ 500:Drivers/ST7735/Src/st7735.c ****             {
+ 2015              		.loc 1 500 35 is_stmt 1 discriminator 1 view .LVU458
+ 2016 0098 A242     		cmp	r2, r4
+ 2017 009a F5D3     		bcc	.L97
+ 2018 009c E1E7     		b	.L96
+ 2019              	.LVL227:
+ 2020              	.L102:
+ 500:Drivers/ST7735/Src/st7735.c ****             {
+ 2021              		.loc 1 500 26 is_stmt 0 view .LVU459
+ 2022 009e 0022     		movs	r2, #0
+ 2023 00a0 FAE7     		b	.L95
+ 2024              	.LVL228:
+ 2025              	.L103:
+ 500:Drivers/ST7735/Src/st7735.c ****             {
+ 2026              		.loc 1 500 26 view .LVU460
+ 2027              	.LBE23:
+ 2028              	.LBE25:
+ 2029              	.LBE21:
+ 512:Drivers/ST7735/Src/st7735.c ****     }
+ 513:Drivers/ST7735/Src/st7735.c **** }
+ 2030              		.loc 1 513 1 view .LVU461
+ 2031              		@ sp needed
+ 2032              	.LVL229:
+ 2033              	.LVL230:
+ 2034              	.LVL231:
+ 2035              	.LVL232:
+ 2036              		.loc 1 513 1 view .LVU462
+ 2037 00a2 F0BC     		pop	{r4, r5, r6, r7}
+ 2038 00a4 BB46     		mov	fp, r7
+ 2039 00a6 B246     		mov	r10, r6
+ 2040 00a8 A946     		mov	r9, r5
+ 2041 00aa A046     		mov	r8, r4
+ 2042 00ac F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 2043              	.L105:
+ 2044 00ae C046     		.align	2
+ 2045              	.L104:
+ 2046 00b0 00000000 		.word	line_buf.0
+ 2047              		.cfi_endproc
+ 2048              	.LFE365:
+ 2050              		.section	.text.ST7735_SetVideoWindow,"ax",%progbits
+ 2051              		.align	1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 49
+
+
+ 2052              		.global	ST7735_SetVideoWindow
+ 2053              		.syntax unified
+ 2054              		.code	16
+ 2055              		.thumb_func
+ 2057              	ST7735_SetVideoWindow:
+ 2058              	.LVL233:
+ 2059              	.LFB366:
+ 514:Drivers/ST7735/Src/st7735.c **** 
+ 515:Drivers/ST7735/Src/st7735.c **** void ST7735_SetVideoWindow(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t y1){
+ 2060              		.loc 1 515 75 is_stmt 1 view -0
+ 2061              		.cfi_startproc
+ 2062              		@ args = 0, pretend = 0, frame = 0
+ 2063              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2064              		.loc 1 515 75 is_stmt 0 view .LVU464
+ 2065 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 2066              	.LCFI38:
+ 2067              		.cfi_def_cfa_offset 24
+ 2068              		.cfi_offset 3, -24
+ 2069              		.cfi_offset 4, -20
+ 2070              		.cfi_offset 5, -16
+ 2071              		.cfi_offset 6, -12
+ 2072              		.cfi_offset 7, -8
+ 2073              		.cfi_offset 14, -4
+ 2074 0002 0400     		movs	r4, r0
+ 2075 0004 0D00     		movs	r5, r1
+ 2076 0006 1600     		movs	r6, r2
+ 2077 0008 1F00     		movs	r7, r3
+ 516:Drivers/ST7735/Src/st7735.c ****     ST7735_Select();
+ 2078              		.loc 1 516 5 is_stmt 1 view .LVU465
+ 2079 000a FFF7FEFF 		bl	ST7735_Select
+ 2080              	.LVL234:
+ 517:Drivers/ST7735/Src/st7735.c ****     ST7735_SetAddressWindow(x0, y0, x1, y1);
+ 2081              		.loc 1 517 5 view .LVU466
+ 2082 000e 3B00     		movs	r3, r7
+ 2083 0010 3200     		movs	r2, r6
+ 2084 0012 2900     		movs	r1, r5
+ 2085 0014 2000     		movs	r0, r4
+ 2086 0016 FFF7FEFF 		bl	ST7735_SetAddressWindow
+ 2087              	.LVL235:
+ 518:Drivers/ST7735/Src/st7735.c ****     ST7735_Unselect();
+ 2088              		.loc 1 518 5 view .LVU467
+ 2089 001a FFF7FEFF 		bl	ST7735_Unselect
+ 2090              	.LVL236:
+ 519:Drivers/ST7735/Src/st7735.c **** }...
+ 2091              		.loc 1 519 1 is_stmt 0 view .LVU468
+ 2092              		@ sp needed
+ 2093              	.LVL237:
+ 2094              	.LVL238:
+ 2095              	.LVL239:
+ 2096              	.LVL240:
+ 2097              		.loc 1 519 1 view .LVU469
+ 2098 001e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 2099              		.cfi_endproc
+ 2100              	.LFE366:
+ 2102              		.section	.bss.line_buf.0,"aw",%nobits
+ 2103              		.align	2
+ 2106              	line_buf.0:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 50
+
+
+ 2107 0000 00000000 		.space	1600
+ 2107      00000000 
+ 2107      00000000 
+ 2107      00000000 
+ 2107      00000000 
+ 2108              		.section	.bss.aligned_buf.1,"aw",%nobits
+ 2109              		.align	1
+ 2112              	aligned_buf.1:
+ 2113 0000 00000000 		.space	512
+ 2113      00000000 
+ 2113      00000000 
+ 2113      00000000 
+ 2113      00000000 
+ 2114              		.section	.rodata.init_cmds3,"a"
+ 2115              		.align	2
+ 2118              	init_cmds3:
+ 2119 0000 04E01002 		.ascii	"\004\340\020\002\034\007\02272)-)%+9\000\001\003\020"
+ 2119      1C071237 
+ 2119      32292D29 
+ 2119      252B3900 
+ 2119      010310
+ 2120 0013 E110031D 		.ascii	"\341\020\003\035\007\006.,)-..7?\000\000\002\020\023"
+ 2120      07062E2C 
+ 2120      292D2E2E 
+ 2120      373F0000 
+ 2120      021013
+ 2121 0026 800A2980 		.ascii	"\200\012)\200d"
+ 2121      64
+ 2122              		.section	.rodata.init_cmds2,"a"
+ 2123              		.align	2
+ 2126              	init_cmds2:
+ 2127 0000 032A0400 		.ascii	"\003*\004\000\000\000O+\004\000\000\000\237 \001"
+ 2127      00004F2B 
+ 2127      04000000 
+ 2127      9F2001
+ 2128              		.section	.rodata.init_cmds1,"a"
+ 2129              		.align	2
+ 2132              	init_cmds1:
+ 2133 0000 0F018096 		.ascii	"\017\001\200\226\021\200\377\261\003\001,-\262\003\001"
+ 2133      1180FFB1 
+ 2133      03012C2D 
+ 2133      B20301
+ 2134 000f 2C2DB306 		.ascii	",-\263\006\001,-\001,-\264\001\007\300\003\242\002\204"
+ 2134      012C2D01 
+ 2134      2C2DB401 
+ 2134      07C003A2 
+ 2134      0284
+ 2135 0021 C101C5C2 		.ascii	"\301\001\305\302\002\012\000\303\002\212*\304\002\212"
+ 2135      020A00C3 
+ 2135      028A2AC4 
+ 2135      028A
+ 2136 002f EEC5010E 		.ascii	"\356\305\001\016 \0006\001h:\001\005"
+ 2136      20003601 
+ 2136      683A0105 
+ 2137              		.text
+ 2138              	.Letext0:
+ 2139              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 51
+
+
+ 2140              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 2141              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 2142              		.file 5 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/lib/gcc/arm-none-eabi/14.3.1/include/stddef.h"
+ 2143              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 2144              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
+ 2145              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
+ 2146              		.file 9 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h"
+ 2147              		.file 10 "Drivers/ST7735/Inc/fonts.h"
+ 2148              		.file 11 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
+ 2149              		.file 12 "Drivers/SPI_Flash/Inc/flash.h"
+ 2150              		.file 13 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
+ 2151              		.file 14 "<built-in>"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 52
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 st7735.c
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:19     .text.ST7735_Select:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:24     .text.ST7735_Select:00000000 ST7735_Select
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:50     .text.ST7735_Reset:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:55     .text.ST7735_Reset:00000000 ST7735_Reset
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:91     .text.ST7735_SPI_Write:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:96     .text.ST7735_SPI_Write:00000000 ST7735_SPI_Write
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:229    .text.ST7735_SPI_Write:00000070 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2112   .bss.aligned_buf.1:00000000 aligned_buf.1
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:236    .text.ST7735_WriteCommand:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:241    .text.ST7735_WriteCommand:00000000 ST7735_WriteCommand
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:282    .text.ST7735_WriteData:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:287    .text.ST7735_WriteData:00000000 ST7735_WriteData
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:330    .text.ST7735_ExecuteCommandList:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:335    .text.ST7735_ExecuteCommandList:00000000 ST7735_ExecuteCommandList
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:467    .text.ST7735_SetAddressWindow:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:472    .text.ST7735_SetAddressWindow:00000000 ST7735_SetAddressWindow
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:560    .text.ST7735_WriteChar:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:565    .text.ST7735_WriteChar:00000000 ST7735_WriteChar
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:741    .text.ST7735_Unselect:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:747    .text.ST7735_Unselect:00000000 ST7735_Unselect
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:773    .text.ST7735_Init:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:779    .text.ST7735_Init:00000000 ST7735_Init
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:817    .text.ST7735_Init:00000024 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2132   .rodata.init_cmds1:00000000 init_cmds1
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2126   .rodata.init_cmds2:00000000 init_cmds2
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2118   .rodata.init_cmds3:00000000 init_cmds3
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:824    .text.ST7735_DrawPixel:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:830    .text.ST7735_DrawPixel:00000000 ST7735_DrawPixel
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:901    .text.ST7735_WriteString:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:907    .text.ST7735_WriteString:00000000 ST7735_WriteString
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1053   .text.ST7735_FillRectangle:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1059   .text.ST7735_FillRectangle:00000000 ST7735_FillRectangle
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1221   .text.ST7735_FillScreen:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1227   .text.ST7735_FillScreen:00000000 ST7735_FillScreen
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1260   .text.ST7735_DrawImage:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1266   .text.ST7735_DrawImage:00000000 ST7735_DrawImage
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1354   .text.ST7735_WriteChinese:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1360   .text.ST7735_WriteChinese:00000000 ST7735_WriteChinese
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1543   .text.ST7735_InvertColors:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1549   .text.ST7735_InvertColors:00000000 ST7735_InvertColors
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1591   .text.ST7735_BackLight_ON:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1597   .text.ST7735_BackLight_ON:00000000 ST7735_BackLight_ON
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1622   .text.ST7735_BackLight_OFF:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1628   .text.ST7735_BackLight_OFF:00000000 ST7735_BackLight_OFF
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1653   .text.ST7735_DrawImageFromFlash:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1659   .text.ST7735_DrawImageFromFlash:00000000 ST7735_DrawImageFromFlash
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1813   .text.ST7735_DrawImage_FromFlash:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:1819   .text.ST7735_DrawImage_FromFlash:00000000 ST7735_DrawImage_FromFlash
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2046   .text.ST7735_DrawImage_FromFlash:000000b0 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2106   .bss.line_buf.0:00000000 line_buf.0
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2051   .text.ST7735_SetVideoWindow:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2057   .text.ST7735_SetVideoWindow:00000000 ST7735_SetVideoWindow
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2103   .bss.line_buf.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2109   .bss.aligned_buf.1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2115   .rodata.init_cmds3:00000000 $d
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s 			page 53
+
+
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2123   .rodata.init_cmds2:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccNYOrwv.s:2129   .rodata.init_cmds1:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+HAL_Delay
+HAL_SPI_Transmit_DMA
+HAL_SPI_GetState
+memcpy
+hspi1
+W25QXX_ReadData
+__aeabi_uidiv

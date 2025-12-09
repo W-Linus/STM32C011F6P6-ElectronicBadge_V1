@@ -1,0 +1,2899 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32c0xx_hal_flash_ex.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c"
+  18              		.section	.text.FLASH_MassErase,"ax",%progbits
+  19              		.align	1
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	FLASH_MassErase:
+  25              	.LFB351:
+   1:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+   2:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   ******************************************************************************
+   3:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @file    stm32c0xx_hal_flash_ex.c
+   4:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @author  MCD Application Team
+   5:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief   Extended FLASH HAL module driver.
+   6:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *          This file provides firmware functions to manage the following
+   7:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *          functionalities of the FLASH extended peripheral:
+   8:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *           + Extended programming operations functions
+   9:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+  10:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   ******************************************************************************
+  11:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @attention
+  12:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+  13:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * Copyright (c) 2022 STMicroelectronics.
+  14:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * All rights reserved.
+  15:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+  16:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  17:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * in the root directory of this software component.
+  18:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  19:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+  20:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   ******************************************************************************
+  21:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  @verbatim
+  22:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  ==============================================================================
+  23:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****                    ##### Flash Extended features #####
+  24:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   ==============================================================================
+  25:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  26:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   [..] Comparing to other previous devices, the FLASH interface for STM32C0xx
+  27:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        devices contains the following additional features
+  28:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  29:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        (+) Capacity up to 128 Kbytes with single bank architecture supporting read-while-write
+  30:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****            capability (RWW)
+  31:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        (+) Single bank memory organization
+  32:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        (+) PCROP protection
+  33:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 2
+
+
+  34:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****                         ##### How to use this driver #####
+  35:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  ==============================================================================
+  36:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   [..] This driver provides functions to configure and program the FLASH memory
+  37:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        of all STM32C0xx devices. It includes
+  38:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Flash Memory Erase functions:
+  39:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****            (++) Lock and Unlock the FLASH interface using HAL_FLASH_Unlock() and
+  40:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****                 HAL_FLASH_Lock() functions
+  41:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****            (++) Erase function: Erase page, erase all sectors
+  42:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****            (++) There are two modes of erase :
+  43:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****              (+++) Polling Mode using HAL_FLASHEx_Erase()
+  44:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****              (+++) Interrupt Mode using HAL_FLASHEx_Erase_IT()
+  45:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  46:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Option Bytes Programming function: Use HAL_FLASHEx_OBProgram() to :
+  47:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Set/Reset the write protection
+  48:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Set the Read protection Level
+  49:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Program the user Option Bytes
+  50:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Configure the PCROP protection
+  51:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Set Securable memory area and boot entry point
+  52:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  53:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Get Option Bytes Configuration function: Use HAL_FLASHEx_OBGetConfig() to :
+  54:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Get the value of a write protection area
+  55:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Know if the read protection is activated
+  56:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Get the value of the user Option Bytes
+  57:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         (++) Get Securable memory area and boot entry point information
+  58:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  59:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Enable or disable debugger usage using HAL_FLASHEx_EnableDebugger and
+  60:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           HAL_FLASHEx_DisableDebugger.
+  61:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  62:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Check is flash content is empty or not using HAL_FLASHEx_FlashEmptyCheck.
+  63:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           and modify this setting (for flash loader purpose e.g.) using
+  64:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           HAL_FLASHEx_ForceFlashEmpty.
+  65:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  66:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       (#) Enable securable memory area protectionusing HAL_FLASHEx_EnableSecMemProtection
+  67:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  68:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  @endverbatim
+  69:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   ******************************************************************************
+  70:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+  71:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  72:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Includes ------------------------------------------------------------------*/
+  73:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** #include "stm32c0xx_hal.h"
+  74:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  75:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @addtogroup STM32C0xx_HAL_Driver
+  76:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+  77:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+  78:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  79:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @defgroup FLASHEx FLASHEx
+  80:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief FLASH Extended HAL module driver
+  81:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+  82:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+  83:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  84:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** #ifdef HAL_FLASH_MODULE_ENABLED
+  85:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+  86:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private typedef -----------------------------------------------------------*/
+  87:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private define ------------------------------------------------------------*/
+  88:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private macro -------------------------------------------------------------*/
+  89:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private variables ---------------------------------------------------------*/
+  90:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private function prototypes -----------------------------------------------*/
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 3
+
+
+  91:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @defgroup FLASHEx_Private_Functions FLASHEx Private Functions
+  92:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+  93:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+  94:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_MassErase(void);
+  95:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void                   FLASH_FlushCaches(void);
+  96:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_WRPConfig(uint32_t WRPArea, uint32_t WRPStartOffset, uint32_t WRDPE
+  97:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_OptrConfig(uint32_t UserType, uint32_t UserConfig, uint32_t RDPLeve
+  98:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_PCROP1AConfig(uint32_t PCROPConfig, uint32_t PCROP1AStartAddr, uint
+  99:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_PCROP1BConfig(uint32_t PCROP1BStartAddr, uint32_t PCROP1BEndAddr);
+ 100:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_SecMemConfig(uint32_t BootEntry, uint32_t SecSize);
+ 101:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_GetWRP(uint32_t WRPArea, uint32_t *WRPStartOffset, uint32_t *WRDPEn
+ 102:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static uint32_t        FLASH_OB_GetRDP(void);
+ 103:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static uint32_t        FLASH_OB_GetUser(void);
+ 104:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_GetPCROP1A(uint32_t *PCROPConfig, uint32_t *PCROP1AStartAddr, uint3
+ 105:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_GetPCROP1B(uint32_t *PCROP1BStartAddr, uint32_t *PCROP1BEndAddr);
+ 106:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void            FLASH_OB_GetSecMem(uint32_t *BootEntry, uint32_t *SecSize);
+ 107:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 108:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @}
+ 109:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 110:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 111:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Exported functions -------------------------------------------------------*/
+ 112:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @defgroup FLASHEx_Exported_Functions FLASH Extended Exported Functions
+ 113:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+ 114:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 115:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 116:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @defgroup FLASHEx_Exported_Functions_Group1 Extended IO operation functions
+ 117:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *  @brief   Extended IO operation functions
+ 118:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+ 119:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** @verbatim
+ 120:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  ===============================================================================
+ 121:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****                 ##### Extended programming operation functions #####
+ 122:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****  ===============================================================================
+ 123:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     [..]
+ 124:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     This subsection provides a set of functions allowing to manage the Extended FLASH
+ 125:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     programming operations Operations.
+ 126:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 127:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** @endverbatim
+ 128:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+ 129:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 130:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 131:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Perform a mass erase or erase the specified FLASH memory pages.
+ 132:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[in]  pEraseInit Pointer to an @ref FLASH_EraseInitTypeDef structure that
+ 133:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         contains the configuration information for the erasing.
+ 134:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[out]  PageError Pointer to variable that contains the configuration
+ 135:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         information on faulty page in case of error (0xFFFFFFFF means that all
+ 136:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         the pages have been correctly erased)
+ 137:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval HAL Status
+ 138:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 139:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** HAL_StatusTypeDef HAL_FLASHEx_Erase(const FLASH_EraseInitTypeDef *pEraseInit, uint32_t *PageError)
+ 140:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 141:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 142:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t index;
+ 143:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 144:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 145:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_TYPEERASE(pEraseInit->TypeErase));
+ 146:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 147:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Locked */
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 4
+
+
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_LOCK(&pFlash);
+ 149:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 150:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Reset error code */
+ 151:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pFlash.ErrorCode = HAL_FLASH_ERROR_NONE;
+ 152:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 153:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Wait for last operation to be completed */
+ 154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 155:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 156:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (status == HAL_OK)
+ 157:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 158:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     if (pEraseInit->TypeErase == FLASH_TYPEERASE_MASS)
+ 159:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 160:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Mass erase to be done */
+ 161:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       FLASH_MassErase();
+ 162:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 163:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Wait for last operation to be completed */
+ 164:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 165:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 166:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     else
+ 167:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 168:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /*Initialization of PageError variable*/
+ 169:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       *PageError = 0xFFFFFFFFU;
+ 170:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       for (index = pEraseInit->Page; index < (pEraseInit->Page + pEraseInit->NbPages); index++)
+ 172:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 173:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         /* Start erase page */
+ 174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         FLASH_PageErase(index);
+ 175:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 176:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         /* Wait for last operation to be completed */
+ 177:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 178:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 179:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         if (status != HAL_OK)
+ 180:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         {
+ 181:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           /* In case of error, stop erase procedure and return the faulty address */
+ 182:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           *PageError = index;
+ 183:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           break;
+ 184:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         }
+ 185:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       }
+ 186:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 187:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* If operation is completed or interrupted, disable the Page Erase Bit */
+ 188:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       CLEAR_BIT(FLASH->CR, FLASH_CR_PER);
+ 189:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 190:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 191:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 192:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Unlocked */
+ 193:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_UNLOCK(&pFlash);
+ 194:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 195:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* return status */
+ 196:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return status;
+ 197:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 198:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 199:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 201:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Perform a mass erase or erase the specified FLASH memory pages with interrupt enabled.
+ 202:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  pEraseInit Pointer to an @ref FLASH_EraseInitTypeDef structure that
+ 203:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         contains the configuration information for the erasing.
+ 204:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval HAL Status
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 5
+
+
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 206:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** HAL_StatusTypeDef HAL_FLASHEx_Erase_IT(FLASH_EraseInitTypeDef *pEraseInit)
+ 207:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 208:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 209:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 210:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 211:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_TYPEERASE(pEraseInit->TypeErase));
+ 212:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 213:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Locked */
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_LOCK(&pFlash);
+ 215:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 216:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Reset error code */
+ 217:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pFlash.ErrorCode = HAL_FLASH_ERROR_NONE;
+ 218:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 219:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* save procedure for interrupt treatment */
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pFlash.ProcedureOnGoing = pEraseInit->TypeErase;
+ 221:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 222:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Wait for last operation to be completed */
+ 223:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 224:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 225:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (status != HAL_OK)
+ 226:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 227:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Process Unlocked */
+ 228:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_UNLOCK(&pFlash);
+ 229:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 230:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else
+ 231:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 232:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable End of Operation and Error interrupts */
+ 233:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_FLASH_ENABLE_IT(FLASH_IT_EOP | FLASH_IT_OPERR);
+ 234:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 235:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     if (pEraseInit->TypeErase == FLASH_TYPEERASE_MASS)
+ 236:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 237:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Set Page to 0 for Interrupt callback management */
+ 238:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.Page = 0;
+ 239:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 240:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Proceed to Mass Erase */
+ 241:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       FLASH_MassErase();
+ 242:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 243:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     else
+ 244:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 245:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Erase by page to be done */
+ 246:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.NbPagesToErase = pEraseInit->NbPages;
+ 247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.Page = pEraseInit->Page;
+ 248:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 249:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /*Erase 1st page and wait for IT */
+ 250:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       FLASH_PageErase(pEraseInit->Page);
+ 251:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 252:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 253:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 254:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* return status */
+ 255:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return status;
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 257:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 258:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 259:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Program Option bytes.
+ 260:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  pOBInit Pointer to an @ref FLASH_OBProgramInitTypeDef structure that
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         contains the configuration information for the programming.
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 6
+
+
+ 262:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   To configure any option bytes, the option lock bit OPTLOCK must be
+ 263:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         cleared with the call of @ref HAL_FLASH_OB_Unlock() function.
+ 264:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   New option bytes configuration will be taken into account only
+ 265:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         - after an option bytes launch through the call of @ref HAL_FLASH_OB_Launch()
+ 266:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         - a Power On Reset
+ 267:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         - an exit from Standby or Shutdown mode.
+ 268:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval HAL Status
+ 269:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 270:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** HAL_StatusTypeDef HAL_FLASHEx_OBProgram(FLASH_OBProgramInitTypeDef *pOBInit)
+ 271:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 272:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t optr;
+ 273:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 274:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 275:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 276:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OPTIONBYTE(pOBInit->OptionType));
+ 277:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 278:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Locked */
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_LOCK(&pFlash);
+ 280:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 281:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pFlash.ErrorCode = HAL_FLASH_ERROR_NONE;
+ 282:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 283:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Write protection configuration */
+ 284:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((pOBInit->OptionType & OPTIONBYTE_WRP) != 0x00U)
+ 285:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 286:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Configure of Write protection on the selected area */
+ 287:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_WRPConfig(pOBInit->WRPArea, pOBInit->WRPStartOffset, pOBInit->WRPEndOffset);
+ 288:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 289:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 290:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Option register */
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((pOBInit->OptionType & (OPTIONBYTE_RDP | OPTIONBYTE_USER)) == (OPTIONBYTE_RDP | OPTIONBYTE_US
+ 292:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 293:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Fully modify OPTR register with RDP & user data */
+ 294:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(pOBInit->USERType, pOBInit->USERConfig, pOBInit->RDPLevel);
+ 295:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 296:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else if ((pOBInit->OptionType & OPTIONBYTE_RDP) != 0x00U)
+ 297:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 298:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Only modify RDP so get current user data */
+ 299:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     optr = FLASH_OB_GetUser();
+ 300:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(optr, optr, pOBInit->RDPLevel);
+ 301:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 302:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else if ((pOBInit->OptionType & OPTIONBYTE_USER) != 0x00U)
+ 303:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 304:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Only modify user so get current RDP level */
+ 305:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     optr = FLASH_OB_GetRDP();
+ 306:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(pOBInit->USERType, pOBInit->USERConfig, optr);
+ 307:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 308:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else
+ 309:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 310:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* nothing to do */
+ 311:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 312:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* PCROP Configuration */
+ 314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((pOBInit->OptionType & OPTIONBYTE_PCROP) != 0x00U)
+ 315:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 316:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Check the parameters */
+ 317:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     assert_param(IS_OB_PCROP_CONFIG(pOBInit->PCROPConfig));
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 7
+
+
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     if ((pOBInit->PCROPConfig & (OB_PCROP_ZONE_A | OB_PCROP_RDP_ERASE)) != 0x00U)
+ 320:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 321:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Configure the 1A Proprietary code readout protection */
+ 322:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       FLASH_OB_PCROP1AConfig(pOBInit->PCROPConfig, pOBInit->PCROP1AStartAddr, pOBInit->PCROP1AEndAd
+ 323:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 324:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 325:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     if ((pOBInit->PCROPConfig & OB_PCROP_ZONE_B) != 0x00U)
+ 326:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 327:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       /* Configure the 1B Proprietary code readout protection */
+ 328:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       FLASH_OB_PCROP1BConfig(pOBInit->PCROP1BStartAddr, pOBInit->PCROP1BEndAddr);
+ 329:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 330:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 331:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 332:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Securable Memory Area Configuration */
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((pOBInit->OptionType & OPTIONBYTE_SEC) != 0x00U)
+ 334:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 335:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Configure the securable memory area protection */
+ 336:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_SecMemConfig(pOBInit->BootEntryPoint, pOBInit->SecSize);
+ 337:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 338:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 339:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 340:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Wait for last operation to be completed */
+ 341:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 342:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 343:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (status == HAL_OK)
+ 344:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 345:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Set OPTSTRT Bit */
+ 346:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     SET_BIT(FLASH->CR, FLASH_CR_OPTSTRT);
+ 347:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 348:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Wait for last operation to be completed */
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     status = FLASH_WaitForLastOperation(FLASH_TIMEOUT_VALUE);
+ 350:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 351:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* If the option byte program operation is completed, disable the OPTSTRT Bit */
+ 352:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     CLEAR_BIT(FLASH->CR, FLASH_CR_OPTSTRT);
+ 353:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 354:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 355:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Unlocked */
+ 356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_UNLOCK(&pFlash);
+ 357:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 358:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* return status */
+ 359:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return status;
+ 360:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 361:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 362:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 363:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Get the Option bytes configuration.
+ 364:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   warning: this API only read flash register, it does not reflect any
+ 365:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         change that would have been programmed between previous Option byte
+ 366:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         loading and current call.
+ 367:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  pOBInit Pointer to an @ref FLASH_OBProgramInitTypeDef structure that contains the
+ 368:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *                  configuration information. The fields pOBInit->WRPArea and
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *                  pOBInit->PCROPConfig should indicate which area is requested
+ 370:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *                  for the WRP and PCROP.
+ 371:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 372:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 373:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_OBGetConfig(FLASH_OBProgramInitTypeDef *pOBInit)
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->OptionType = OPTIONBYTE_ALL;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 8
+
+
+ 376:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 377:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get write protection on the selected area */
+ 378:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH_OB_GetWRP(pOBInit->WRPArea, &(pOBInit->WRPStartOffset), &(pOBInit->WRPEndOffset));
+ 379:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 380:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get Read protection level */
+ 381:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->RDPLevel = FLASH_OB_GetRDP();
+ 382:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 383:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get the user option bytes */
+ 384:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->USERConfig = FLASH_OB_GetUser();
+ 385:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->USERType = OB_USER_ALL;
+ 386:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 387:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get the Proprietary code readout protection */
+ 388:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH_OB_GetPCROP1A(&(pOBInit->PCROPConfig), &(pOBInit->PCROP1AStartAddr), &(pOBInit->PCROP1AEndA
+ 389:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH_OB_GetPCROP1B(&(pOBInit->PCROP1BStartAddr), &(pOBInit->PCROP1BEndAddr));
+ 390:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->PCROPConfig |= (OB_PCROP_ZONE_A | OB_PCROP_ZONE_B);
+ 391:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 392:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get the Securable Memory Area protection */
+ 393:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH_OB_GetSecMem(&(pOBInit->BootEntryPoint), &(pOBInit->SecSize));
+ 394:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 395:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 396:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 397:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Enable Debugger.
+ 398:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   After calling this API, flash interface allow debugger intrusion.
+ 399:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 400:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 401:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_EnableDebugger(void)
+ 402:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR |= FLASH_ACR_DBG_SWEN;
+ 404:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 405:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 406:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 407:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Disable Debugger.
+ 408:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   After calling this API, Debugger is disabled: it is no more possible to
+ 409:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         break, see CPU register, etc...
+ 410:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 411:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 412:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_DisableDebugger(void)
+ 413:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 414:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR &= ~FLASH_ACR_DBG_SWEN;
+ 415:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 416:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 417:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 418:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Flash Empty check
+ 419:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   This API checks if first location in Flash is programmed or not.
+ 420:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This check is done once by Option Byte Loader.
+ 421:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval 0 if 1st location is not programmed else
+ 422:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 423:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** uint32_t HAL_FLASHEx_FlashEmptyCheck(void)
+ 424:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 425:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return ((FLASH->ACR & FLASH_ACR_PROGEMPTY));
+ 426:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 427:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 428:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 429:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 430:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Force Empty check value.
+ 431:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   Allows to modify program empty check value in order to force this
+ 432:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         infrmation in Flash Interface, for all next reset that do not launch
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 9
+
+
+ 433:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         Option Byte Loader.
+ 434:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  FlashEmpty this parameter can be a value of @ref FLASHEx_Empty_Check
+ 435:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 436:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 437:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_ForceFlashEmpty(uint32_t FlashEmpty)
+ 438:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 439:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t acr;
+ 440:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_EMPTY_CHECK(FlashEmpty));
+ 441:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 442:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   acr = (FLASH->ACR & ~FLASH_ACR_PROGEMPTY);
+ 443:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR = (acr | FlashEmpty);
+ 444:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 445:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 446:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 447:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Securable memory area protection enable
+ 448:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  Bank Select Bank to be secured. On C0, there is only 1 bank so
+ 449:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         parameter has to be set to 0.
+ 450:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   This API locks Securable memory area which is defined in SEC_SIZE option byte
+ 451:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         (that can be retrieved calling HAL_FLASHEx_OBGetConfig API and checking
+ 452:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         Secsize).
+ 453:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   SEC_PROT bit can only be set, it will be reset by system reset.
+ 454:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 455:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 456:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_EnableSecMemProtection(uint32_t Bank)
+ 457:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 458:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_BANK(Bank));
+ 459:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->CR |= FLASH_CR_SEC_PROT;
+ 460:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 461:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 462:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 463:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @}
+ 464:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 465:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 466:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 467:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @}
+ 468:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 469:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 470:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private functions ---------------------------------------------------------*/
+ 471:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @addtogroup FLASHEx_Private_Functions
+ 472:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @{
+ 473:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 474:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 475:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 476:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Mass erase of FLASH memory.
+ 477:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 478:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 479:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_MassErase(void)
+ 480:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+  26              		.loc 1 480 1 view -0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+ 481:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set the Mass Erase Bit and start bit */
+ 482:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->CR |= (FLASH_CR_STRT | FLASH_CR_MER1);
+  31              		.loc 1 482 3 view .LVU1
+  32              		.loc 1 482 8 is_stmt 0 view .LVU2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 10
+
+
+  33 0000 024A     		ldr	r2, .L2
+  34 0002 5169     		ldr	r1, [r2, #20]
+  35              		.loc 1 482 13 view .LVU3
+  36 0004 024B     		ldr	r3, .L2+4
+  37 0006 0B43     		orrs	r3, r1
+  38 0008 5361     		str	r3, [r2, #20]
+ 483:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+  39              		.loc 1 483 1 view .LVU4
+  40              		@ sp needed
+  41 000a 7047     		bx	lr
+  42              	.L3:
+  43              		.align	2
+  44              	.L2:
+  45 000c 00200240 		.word	1073881088
+  46 0010 04000100 		.word	65540
+  47              		.cfi_endproc
+  48              	.LFE351:
+  50              		.section	.text.FLASH_OB_WRPConfig,"ax",%progbits
+  51              		.align	1
+  52              		.syntax unified
+  53              		.code	16
+  54              		.thumb_func
+  56              	FLASH_OB_WRPConfig:
+  57              	.LVL0:
+  58              	.LFB354:
+ 484:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 485:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 486:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Erase the specified FLASH memory page.
+ 487:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  Page FLASH page to erase
+ 488:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter must be a value between 0 and (max number of pages in Flash - 1)
+ 489:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 490:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 491:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void FLASH_PageErase(uint32_t Page)
+ 492:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 493:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t tmp;
+ 494:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 495:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 496:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_PAGE(Page));
+ 497:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 498:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get configuration register, then clear page number */
+ 499:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   tmp = (FLASH->CR & ~FLASH_CR_PNB);
+ 500:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 501:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set page number, Page Erase bit & Start bit */
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->CR = (tmp | (FLASH_CR_STRT | (Page <<  FLASH_CR_PNB_Pos) | FLASH_CR_PER));
+ 503:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 504:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 505:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 506:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Flush the instruction cache.
+ 507:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 508:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 509:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void FLASH_FlushCaches(void)
+ 510:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 511:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Flush instruction cache  */
+ 512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (READ_BIT(FLASH->ACR, FLASH_ACR_ICEN) != 0U)
+ 513:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 514:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Disable instruction cache  */
+ 515:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_FLASH_INSTRUCTION_CACHE_DISABLE();
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 11
+
+
+ 516:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Reset instruction cache */
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_FLASH_INSTRUCTION_CACHE_RESET();
+ 518:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable instruction cache */
+ 519:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_FLASH_INSTRUCTION_CACHE_ENABLE();
+ 520:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 521:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 522:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 523:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 524:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 525:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Configure the write protection of the desired pages.
+ 526:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   When WRP is active in a zone, it cannot be erased or programmed.
+ 527:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         Consequently, a software mass erase cannot be performed if one zone
+ 528:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         is write-protected.
+ 529:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   When the memory read protection level is selected (RDP level = 1),
+ 530:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         it is not possible to program or erase Flash memory if the CPU debug
+ 531:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         features are connected (JTAG or single wire) or boot code is being
+ 532:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         executed from RAM or System flash, even if WRP is not activated.
+ 533:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  WRPArea  Specifies the area to be configured.
+ 534:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be one of the following values:
+ 535:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg  @ref OB_WRPAREA_ZONE_A Flash Zone A
+ 536:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg  @ref OB_WRPAREA_ZONE_B Flash Zone B
+ 537:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  WRPStartOffset  Specifies the start page of the write protected area
+ 538:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be page number between 0 and (max number of pages in the Flash - 1)
+ 539:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  WRDPEndOffset  Specifies the end page of the write protected area
+ 540:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be page number between WRPStartOffset and (max number of pages in th
+ 541:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 542:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 543:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_WRPConfig(uint32_t WRPArea, uint32_t WRPStartOffset, uint32_t WRDPEndOffset)
+ 544:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+  59              		.loc 1 544 1 is_stmt 1 view -0
+  60              		.cfi_startproc
+  61              		@ args = 0, pretend = 0, frame = 0
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+  63              		@ link register save eliminated.
+ 545:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 546:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_WRPAREA(WRPArea));
+  64              		.loc 1 546 3 view .LVU6
+ 547:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_PAGE(WRPStartOffset));
+  65              		.loc 1 547 3 view .LVU7
+ 548:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_PAGE(WRDPEndOffset));
+  66              		.loc 1 548 3 view .LVU8
+ 549:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 550:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Configure the write protected area */
+ 551:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (WRPArea != OB_WRPAREA_ZONE_A)
+  67              		.loc 1 551 3 view .LVU9
+  68              		.loc 1 551 6 is_stmt 0 view .LVU10
+  69 0000 0128     		cmp	r0, #1
+  70 0002 04D0     		beq	.L5
+ 552:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 553:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH->WRP1BR = ((WRDPEndOffset << FLASH_WRP1AR_WRP1A_END_Pos) | WRPStartOffset);
+  71              		.loc 1 553 5 is_stmt 1 view .LVU11
+  72              		.loc 1 553 37 is_stmt 0 view .LVU12
+  73 0004 1204     		lsls	r2, r2, #16
+  74              	.LVL1:
+  75              		.loc 1 553 68 view .LVU13
+  76 0006 0A43     		orrs	r2, r1
+  77              		.loc 1 553 19 view .LVU14
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 12
+
+
+  78 0008 034B     		ldr	r3, .L7
+  79 000a 1A63     		str	r2, [r3, #48]
+  80              	.L4:
+ 554:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 555:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else
+ 556:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH->WRP1AR = ((WRDPEndOffset << FLASH_WRP1BR_WRP1B_END_Pos) | WRPStartOffset);
+ 558:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 559:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+  81              		.loc 1 559 1 view .LVU15
+  82              		@ sp needed
+  83 000c 7047     		bx	lr
+  84              	.LVL2:
+  85              	.L5:
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+  86              		.loc 1 557 5 is_stmt 1 view .LVU16
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+  87              		.loc 1 557 37 is_stmt 0 view .LVU17
+  88 000e 1204     		lsls	r2, r2, #16
+  89              	.LVL3:
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+  90              		.loc 1 557 68 view .LVU18
+  91 0010 0A43     		orrs	r2, r1
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+  92              		.loc 1 557 19 view .LVU19
+  93 0012 014B     		ldr	r3, .L7
+  94 0014 DA62     		str	r2, [r3, #44]
+  95              		.loc 1 559 1 view .LVU20
+  96 0016 F9E7     		b	.L4
+  97              	.L8:
+  98              		.align	2
+  99              	.L7:
+ 100 0018 00200240 		.word	1073881088
+ 101              		.cfi_endproc
+ 102              	.LFE354:
+ 104              		.section	.text.FLASH_OB_OptrConfig,"ax",%progbits
+ 105              		.align	1
+ 106              		.syntax unified
+ 107              		.code	16
+ 108              		.thumb_func
+ 110              	FLASH_OB_OptrConfig:
+ 111              	.LVL4:
+ 112              	.LFB355:
+ 560:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 561:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 562:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Set user & RDP configuration
+ 563:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   !!! Warning : When enabling OB_RDP level 2 it is no more possible
+ 564:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         to go back to level 1 or 0 !!!
+ 565:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  UserType  The FLASH User Option Bytes to be modified.
+ 566:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be a combination of @ref FLASH_OB_USER_Type
+ 567:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  UserConfig  The FLASH User Option Bytes values.
+ 568:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be a combination of:
+ 569:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_BOR_ENABLE,
+ 570:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_BOR_LEVEL,
+ 571:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_STOP,
+ 572:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_STANDBY,
+ 573:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_SHUTDOWN,
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 13
+
+
+ 574:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_IWDG_SW,
+ 575:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_IWDG_STOP,
+ 576:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_IWDG_STANDBY,
+ 577:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_WWDG_SW,
+ 578:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_SRAM_PARITY,
+ 579:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nBOOT_SEL,
+ 580:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nBOOT1,
+ 581:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nBOOT0,
+ 582:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_INPUT_RESET_HOLDER
+ 583:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_SECURE_MUXING_EN
+ 584:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_HSE_NOT_REMAPPED (*)
+ 585:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  RDPLevel  specifies the read protection level.
+ 586:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be one of the following values:
+ 587:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_0 No protection
+ 588:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_1 Memory Read protection
+ 589:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_2 Full chip protection
+ 590:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 591:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+ 592:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   (*) available only on STM32C071xx, STM32C051xx and STM32C091/92xx devices.
+ 593:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 594:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_OptrConfig(uint32_t UserType, uint32_t UserConfig, uint32_t RDPLevel)
+ 595:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 113              		.loc 1 595 1 is_stmt 1 view -0
+ 114              		.cfi_startproc
+ 115              		@ args = 0, pretend = 0, frame = 0
+ 116              		@ frame_needed = 0, uses_anonymous_args = 0
+ 117              		.loc 1 595 1 is_stmt 0 view .LVU22
+ 118 0000 30B5     		push	{r4, r5, lr}
+ 119              	.LCFI0:
+ 120              		.cfi_def_cfa_offset 12
+ 121              		.cfi_offset 4, -12
+ 122              		.cfi_offset 5, -8
+ 123              		.cfi_offset 14, -4
+ 596:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t optr;
+ 124              		.loc 1 596 3 is_stmt 1 view .LVU23
+ 597:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 598:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 599:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_USER_TYPE(UserType));
+ 125              		.loc 1 599 3 view .LVU24
+ 600:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_USER_CONFIG(UserType, UserConfig));
+ 126              		.loc 1 600 3 view .LVU25
+ 601:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_RDP_LEVEL(RDPLevel));
+ 127              		.loc 1 601 3 view .LVU26
+ 602:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 603:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Configure the RDP level in the option bytes register */
+ 604:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   optr = FLASH->OPTR;
+ 128              		.loc 1 604 3 view .LVU27
+ 129              		.loc 1 604 8 is_stmt 0 view .LVU28
+ 130 0002 044C     		ldr	r4, .L10
+ 131 0004 236A     		ldr	r3, [r4, #32]
+ 132              	.LVL5:
+ 605:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   optr &= ~(UserType | FLASH_OPTR_RDP);
+ 133              		.loc 1 605 3 is_stmt 1 view .LVU29
+ 134              		.loc 1 605 22 is_stmt 0 view .LVU30
+ 135 0006 FF25     		movs	r5, #255
+ 136 0008 2843     		orrs	r0, r5
+ 137              	.LVL6:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 14
+
+
+ 138              		.loc 1 605 8 view .LVU31
+ 139 000a 8343     		bics	r3, r0
+ 140              	.LVL7:
+ 606:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->OPTR = (optr | UserConfig | RDPLevel);
+ 141              		.loc 1 606 3 is_stmt 1 view .LVU32
+ 142              		.loc 1 606 23 is_stmt 0 view .LVU33
+ 143 000c 0B43     		orrs	r3, r1
+ 144              	.LVL8:
+ 145              		.loc 1 606 36 view .LVU34
+ 146 000e 1343     		orrs	r3, r2
+ 147              		.loc 1 606 15 view .LVU35
+ 148 0010 2362     		str	r3, [r4, #32]
+ 607:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 149              		.loc 1 607 1 view .LVU36
+ 150              		@ sp needed
+ 151 0012 30BD     		pop	{r4, r5, pc}
+ 152              	.L11:
+ 153              		.align	2
+ 154              	.L10:
+ 155 0014 00200240 		.word	1073881088
+ 156              		.cfi_endproc
+ 157              	.LFE355:
+ 159              		.section	.text.FLASH_OB_PCROP1AConfig,"ax",%progbits
+ 160              		.align	1
+ 161              		.syntax unified
+ 162              		.code	16
+ 163              		.thumb_func
+ 165              	FLASH_OB_PCROP1AConfig:
+ 166              	.LVL9:
+ 167              	.LFB356:
+ 608:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 609:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 610:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Configure the 1A Proprietary code readout protection & erase configuration on RDP regre
+ 611:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   It is recommended to align PCROP zone with page granularity when using PCROP_RDP or avo
+ 612:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         having some executable code in a page where PCROP zone starts or ends.
+ 613:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   Minimum PCROP area size is 2 times the chosen granularity: PCROPA_STRT and PCROPA_END.
+ 614:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         So if the requirement is to be able to read-protect 1KB areas, the ROP granularity
+ 615:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         has to be set to 512 Bytes
+ 616:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROPConfig  specifies the erase configuration (OB_PCROP_RDP_NOT_ERASE or OB_PCROP_RDP_
+ 617:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         on RDP level 1 regression.
+ 618:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1AStartAddr Specifies the Zone 1A Start address of the Proprietary code readout pr
+ 619:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *          This parameter can be an address between begin and end of the flash
+ 620:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1AEndAddr Specifies the Zone 1A end address of the Proprietary code readout protec
+ 621:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *          This parameter can be an address between PCROP1AStartAddr and end of the flash
+ 622:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 623:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 624:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_PCROP1AConfig(uint32_t PCROPConfig, uint32_t PCROP1AStartAddr, uint32_t PCROP1
+ 625:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 168              		.loc 1 625 1 is_stmt 1 view -0
+ 169              		.cfi_startproc
+ 170              		@ args = 0, pretend = 0, frame = 0
+ 171              		@ frame_needed = 0, uses_anonymous_args = 0
+ 172              		.loc 1 625 1 is_stmt 0 view .LVU38
+ 173 0000 10B5     		push	{r4, lr}
+ 174              	.LCFI1:
+ 175              		.cfi_def_cfa_offset 8
+ 176              		.cfi_offset 4, -8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 15
+
+
+ 177              		.cfi_offset 14, -4
+ 626:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t startoffset;
+ 178              		.loc 1 626 3 is_stmt 1 view .LVU39
+ 627:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t endoffset;
+ 179              		.loc 1 627 3 view .LVU40
+ 628:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t pcrop1aend;
+ 180              		.loc 1 628 3 view .LVU41
+ 629:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 630:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 631:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_PCROP_CONFIG(PCROPConfig));
+ 181              		.loc 1 631 3 view .LVU42
+ 632:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_MAIN_MEM_ADDRESS(PCROP1AStartAddr));
+ 182              		.loc 1 632 3 view .LVU43
+ 633:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_MAIN_MEM_ADDRESS(PCROP1AEndAddr));
+ 183              		.loc 1 633 3 view .LVU44
+ 634:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 635:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* get pcrop 1A end register */
+ 636:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pcrop1aend = FLASH->PCROP1AER;
+ 184              		.loc 1 636 3 view .LVU45
+ 185              		.loc 1 636 14 is_stmt 0 view .LVU46
+ 186 0002 0C4B     		ldr	r3, .L17
+ 187 0004 9B6A     		ldr	r3, [r3, #40]
+ 188              	.LVL10:
+ 637:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 638:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Configure the Proprietary code readout protection offset */
+ 639:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((PCROPConfig & OB_PCROP_ZONE_A) != 0x00U)
+ 189              		.loc 1 639 3 is_stmt 1 view .LVU47
+ 190              		.loc 1 639 6 is_stmt 0 view .LVU48
+ 191 0006 C407     		lsls	r4, r0, #31
+ 192 0008 0BD5     		bpl	.L13
+ 640:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 641:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Compute offset depending on pcrop granularity */
+ 642:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     startoffset = ((PCROP1AStartAddr - FLASH_BASE) >> FLASH_PCROP_GRANULARITY_OFFSET);
+ 193              		.loc 1 642 5 is_stmt 1 view .LVU49
+ 194              		.loc 1 642 38 is_stmt 0 view .LVU50
+ 195 000a F824     		movs	r4, #248
+ 196 000c 2406     		lsls	r4, r4, #24
+ 197 000e A446     		mov	ip, r4
+ 198 0010 6144     		add	r1, r1, ip
+ 199              	.LVL11:
+ 200              		.loc 1 642 17 view .LVU51
+ 201 0012 490A     		lsrs	r1, r1, #9
+ 202              	.LVL12:
+ 643:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     endoffset = ((PCROP1AEndAddr - FLASH_BASE) >> FLASH_PCROP_GRANULARITY_OFFSET);
+ 203              		.loc 1 643 5 is_stmt 1 view .LVU52
+ 204              		.loc 1 643 34 is_stmt 0 view .LVU53
+ 205 0014 6244     		add	r2, r2, ip
+ 206              	.LVL13:
+ 207              		.loc 1 643 15 view .LVU54
+ 208 0016 520A     		lsrs	r2, r2, #9
+ 209              	.LVL14:
+ 644:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 645:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Set Zone A start offset */
+ 646:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH->PCROP1ASR = startoffset;
+ 210              		.loc 1 646 5 is_stmt 1 view .LVU55
+ 211              		.loc 1 646 22 is_stmt 0 view .LVU56
+ 212 0018 064C     		ldr	r4, .L17
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 16
+
+
+ 213 001a 6162     		str	r1, [r4, #36]
+ 647:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 648:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Set Zone A end offset */
+ 649:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     pcrop1aend &= ~FLASH_PCROP1AER_PCROP1A_END;
+ 214              		.loc 1 649 5 is_stmt 1 view .LVU57
+ 215              		.loc 1 649 16 is_stmt 0 view .LVU58
+ 216 001c 3F21     		movs	r1, #63
+ 217              	.LVL15:
+ 218              		.loc 1 649 16 view .LVU59
+ 219 001e 8B43     		bics	r3, r1
+ 220              	.LVL16:
+ 650:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     pcrop1aend |= endoffset;
+ 221              		.loc 1 650 5 is_stmt 1 view .LVU60
+ 222              		.loc 1 650 16 is_stmt 0 view .LVU61
+ 223 0020 1343     		orrs	r3, r2
+ 224              	.LVL17:
+ 225              	.L13:
+ 651:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 652:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 653:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set RDP erase protection if needed. This bit is only set & will be reset by mass erase */
+ 654:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((PCROPConfig & OB_PCROP_RDP_ERASE) != 0x00U)
+ 226              		.loc 1 654 3 is_stmt 1 view .LVU62
+ 227              		.loc 1 654 6 is_stmt 0 view .LVU63
+ 228 0022 0028     		cmp	r0, #0
+ 229 0024 02DB     		blt	.L16
+ 230              	.LVL18:
+ 231              	.L14:
+ 655:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 656:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     pcrop1aend |= FLASH_PCROP1AER_PCROP_RDP;
+ 657:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 658:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 659:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* set 1A End register */
+ 660:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->PCROP1AER = pcrop1aend;
+ 232              		.loc 1 660 3 is_stmt 1 view .LVU64
+ 233              		.loc 1 660 20 is_stmt 0 view .LVU65
+ 234 0026 034A     		ldr	r2, .L17
+ 235 0028 9362     		str	r3, [r2, #40]
+ 661:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 236              		.loc 1 661 1 view .LVU66
+ 237              		@ sp needed
+ 238 002a 10BD     		pop	{r4, pc}
+ 239              	.L16:
+ 656:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 240              		.loc 1 656 5 is_stmt 1 view .LVU67
+ 656:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 241              		.loc 1 656 16 is_stmt 0 view .LVU68
+ 242 002c 8022     		movs	r2, #128
+ 243 002e 1206     		lsls	r2, r2, #24
+ 244 0030 1343     		orrs	r3, r2
+ 245              	.LVL19:
+ 656:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 246              		.loc 1 656 16 view .LVU69
+ 247 0032 F8E7     		b	.L14
+ 248              	.L18:
+ 249              		.align	2
+ 250              	.L17:
+ 251 0034 00200240 		.word	1073881088
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 17
+
+
+ 252              		.cfi_endproc
+ 253              	.LFE356:
+ 255              		.section	.text.FLASH_OB_PCROP1BConfig,"ax",%progbits
+ 256              		.align	1
+ 257              		.syntax unified
+ 258              		.code	16
+ 259              		.thumb_func
+ 261              	FLASH_OB_PCROP1BConfig:
+ 262              	.LVL20:
+ 263              	.LFB357:
+ 662:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 663:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 664:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Configure the 1B Proprietary code readout protection.
+ 665:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   It is recommended to align PCROP zone with page granularity when using PCROP_RDP or avo
+ 666:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         having some executable code in a page where PCROP zone starts or ends.
+ 667:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   Minimum PCROP area size is 2 times the chosen granularity: PCROPA_STRT and PCROPA_END.
+ 668:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         So if the requirement is to be able to read-protect 1KB areas, the ROP granularity
+ 669:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         has to be set to 512 Bytes
+ 670:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BStartAddr  Specifies the Zone 1B Start address of the Proprietary code readout p
+ 671:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be an address between begin and end of the flash
+ 672:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BEndAddr  Specifies the Zone 1B end address of the Proprietary code readout prote
+ 673:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be an address between PCROP1BStartAddr and end of the flash
+ 674:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 675:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 676:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_PCROP1BConfig(uint32_t PCROP1BStartAddr, uint32_t PCROP1BEndAddr)
+ 677:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 264              		.loc 1 677 1 is_stmt 1 view -0
+ 265              		.cfi_startproc
+ 266              		@ args = 0, pretend = 0, frame = 0
+ 267              		@ frame_needed = 0, uses_anonymous_args = 0
+ 268              		@ link register save eliminated.
+ 678:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t startoffset;
+ 269              		.loc 1 678 3 view .LVU71
+ 679:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t endoffset;
+ 270              		.loc 1 679 3 view .LVU72
+ 680:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 681:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 682:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_MAIN_MEM_ADDRESS(PCROP1BStartAddr));
+ 271              		.loc 1 682 3 view .LVU73
+ 683:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_MAIN_MEM_ADDRESS(PCROP1BEndAddr));
+ 272              		.loc 1 683 3 view .LVU74
+ 684:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 685:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Configure the Proprietary code readout protection offset */
+ 686:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   startoffset = ((PCROP1BStartAddr - FLASH_BASE) >> FLASH_PCROP_GRANULARITY_OFFSET);
+ 273              		.loc 1 686 3 view .LVU75
+ 274              		.loc 1 686 36 is_stmt 0 view .LVU76
+ 275 0000 F823     		movs	r3, #248
+ 276 0002 1B06     		lsls	r3, r3, #24
+ 277 0004 9C46     		mov	ip, r3
+ 278 0006 6044     		add	r0, r0, ip
+ 279              	.LVL21:
+ 280              		.loc 1 686 15 view .LVU77
+ 281 0008 400A     		lsrs	r0, r0, #9
+ 282              	.LVL22:
+ 687:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   endoffset = ((PCROP1BEndAddr - FLASH_BASE) >> FLASH_PCROP_GRANULARITY_OFFSET);
+ 283              		.loc 1 687 3 is_stmt 1 view .LVU78
+ 284              		.loc 1 687 32 is_stmt 0 view .LVU79
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 18
+
+
+ 285 000a 6144     		add	r1, r1, ip
+ 286              	.LVL23:
+ 287              		.loc 1 687 13 view .LVU80
+ 288 000c 490A     		lsrs	r1, r1, #9
+ 289              	.LVL24:
+ 688:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 689:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set Zone B start offset */
+ 690:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->PCROP1BSR = startoffset;
+ 290              		.loc 1 690 3 is_stmt 1 view .LVU81
+ 291              		.loc 1 690 20 is_stmt 0 view .LVU82
+ 292 000e 024B     		ldr	r3, .L20
+ 293 0010 5863     		str	r0, [r3, #52]
+ 691:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set Zone B end offset */
+ 692:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->PCROP1BER = endoffset;
+ 294              		.loc 1 692 3 is_stmt 1 view .LVU83
+ 295              		.loc 1 692 20 is_stmt 0 view .LVU84
+ 296 0012 9963     		str	r1, [r3, #56]
+ 693:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 297              		.loc 1 693 1 view .LVU85
+ 298              		@ sp needed
+ 299 0014 7047     		bx	lr
+ 300              	.L21:
+ 301 0016 C046     		.align	2
+ 302              	.L20:
+ 303 0018 00200240 		.word	1073881088
+ 304              		.cfi_endproc
+ 305              	.LFE357:
+ 307              		.section	.text.FLASH_OB_SecMemConfig,"ax",%progbits
+ 308              		.align	1
+ 309              		.syntax unified
+ 310              		.code	16
+ 311              		.thumb_func
+ 313              	FLASH_OB_SecMemConfig:
+ 314              	.LVL25:
+ 315              	.LFB358:
+ 694:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 695:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 696:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Configure Securable Memory area feature.
+ 697:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  BootEntry  specifies if boot scheme is forced to Flash (System or user) or not
+ 698:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This parameter can be one of the following values:
+ 699:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *           @arg @ref OB_BOOT_ENTRY_FORCED_NONE No boot entry forced
+ 700:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *           @arg @ref OB_BOOT_ENTRY_FORCED_FLASH FLash selected as unique entry boot
+ 701:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  SecSize specifies number of pages to protect as securable memory area, starting from
+ 702:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         beginning of the Flash (page 0).
+ 703:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 704:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 705:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_SecMemConfig(uint32_t BootEntry, uint32_t SecSize)
+ 706:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 316              		.loc 1 706 1 is_stmt 1 view -0
+ 317              		.cfi_startproc
+ 318              		@ args = 0, pretend = 0, frame = 0
+ 319              		@ frame_needed = 0, uses_anonymous_args = 0
+ 320              		.loc 1 706 1 is_stmt 0 view .LVU87
+ 321 0000 30B5     		push	{r4, r5, lr}
+ 322              	.LCFI2:
+ 323              		.cfi_def_cfa_offset 12
+ 324              		.cfi_offset 4, -12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 19
+
+
+ 325              		.cfi_offset 5, -8
+ 326              		.cfi_offset 14, -4
+ 707:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t secmem;
+ 327              		.loc 1 707 3 is_stmt 1 view .LVU88
+ 708:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 709:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 710:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_SEC_BOOT_LOCK(BootEntry));
+ 328              		.loc 1 710 3 view .LVU89
+ 711:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_SEC_SIZE(SecSize));
+ 329              		.loc 1 711 3 view .LVU90
+ 712:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 713:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Set securable memory area configuration */
+ 714:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   secmem = (FLASH->SECR & ~(FLASH_SECR_BOOT_LOCK | FLASH_SECR_SEC_SIZE));
+ 330              		.loc 1 714 3 view .LVU91
+ 331              		.loc 1 714 18 is_stmt 0 view .LVU92
+ 332 0002 044C     		ldr	r4, .L23
+ 333 0004 8022     		movs	r2, #128
+ 334 0006 A358     		ldr	r3, [r4, r2]
+ 335              		.loc 1 714 10 view .LVU93
+ 336 0008 034D     		ldr	r5, .L23+4
+ 337 000a 2B40     		ands	r3, r5
+ 338              	.LVL26:
+ 715:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->SECR = (secmem | BootEntry | SecSize);
+ 339              		.loc 1 715 3 is_stmt 1 view .LVU94
+ 340              		.loc 1 715 25 is_stmt 0 view .LVU95
+ 341 000c 0343     		orrs	r3, r0
+ 342              	.LVL27:
+ 343              		.loc 1 715 37 view .LVU96
+ 344 000e 0B43     		orrs	r3, r1
+ 345              		.loc 1 715 15 view .LVU97
+ 346 0010 A350     		str	r3, [r4, r2]
+ 716:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 347              		.loc 1 716 1 view .LVU98
+ 348              		@ sp needed
+ 349 0012 30BD     		pop	{r4, r5, pc}
+ 350              	.L24:
+ 351              		.align	2
+ 352              	.L23:
+ 353 0014 00200240 		.word	1073881088
+ 354 0018 E0FFFEFF 		.word	-65568
+ 355              		.cfi_endproc
+ 356              	.LFE358:
+ 358              		.section	.text.FLASH_OB_GetWRP,"ax",%progbits
+ 359              		.align	1
+ 360              		.syntax unified
+ 361              		.code	16
+ 362              		.thumb_func
+ 364              	FLASH_OB_GetWRP:
+ 365              	.LVL28:
+ 366              	.LFB359:
+ 717:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 718:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 719:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH Write Protection Option Bytes value.
+ 720:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[in]  WRPArea Specifies the area to be returned.
+ 721:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *             This parameter can be one of the following values:
+ 722:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *               @arg @ref OB_WRPAREA_ZONE_A Flash Zone A
+ 723:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *               @arg @ref OB_WRPAREA_ZONE_B Flash Zone B
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 20
+
+
+ 724:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[out]  WRPStartOffset  Specifies the address where to copied the start page
+ 725:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *                         of the write protected area
+ 726:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[out]  WRDPEndOffset  Dpecifies the address where to copied the end page of
+ 727:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *                        the write protected area
+ 728:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 729:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 730:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_GetWRP(uint32_t WRPArea, uint32_t *WRPStartOffset, uint32_t *WRDPEndOffset)
+ 731:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 367              		.loc 1 731 1 is_stmt 1 view -0
+ 368              		.cfi_startproc
+ 369              		@ args = 0, pretend = 0, frame = 0
+ 370              		@ frame_needed = 0, uses_anonymous_args = 0
+ 371              		.loc 1 731 1 is_stmt 0 view .LVU100
+ 372 0000 10B5     		push	{r4, lr}
+ 373              	.LCFI3:
+ 374              		.cfi_def_cfa_offset 8
+ 375              		.cfi_offset 4, -8
+ 376              		.cfi_offset 14, -4
+ 732:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Check the parameters */
+ 733:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_OB_WRPAREA(WRPArea));
+ 377              		.loc 1 733 3 is_stmt 1 view .LVU101
+ 734:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 735:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Get the configuration of the write protected area */
+ 736:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if (WRPArea == OB_WRPAREA_ZONE_A)
+ 378              		.loc 1 736 3 view .LVU102
+ 379              		.loc 1 736 6 is_stmt 0 view .LVU103
+ 380 0002 0128     		cmp	r0, #1
+ 381 0004 09D0     		beq	.L28
+ 737:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 738:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRPStartOffset = READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_STRT);
+ 739:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_END) >> FLASH_WRP1AR_WRP1A_END_Pos
+ 740:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 741:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else
+ 742:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 743:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRPStartOffset = READ_BIT(FLASH->WRP1BR, FLASH_WRP1BR_WRP1B_STRT);
+ 382              		.loc 1 743 5 is_stmt 1 view .LVU104
+ 383              		.loc 1 743 23 is_stmt 0 view .LVU105
+ 384 0006 0A4C     		ldr	r4, .L29
+ 385 0008 206B     		ldr	r0, [r4, #48]
+ 386              	.LVL29:
+ 387              		.loc 1 743 23 view .LVU106
+ 388 000a 0F23     		movs	r3, #15
+ 389 000c 1840     		ands	r0, r3
+ 390              		.loc 1 743 21 view .LVU107
+ 391 000e 0860     		str	r0, [r1]
+ 744:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1BR, FLASH_WRP1BR_WRP1B_END) >> FLASH_WRP1BR_WRP1B_END_Pos
+ 392              		.loc 1 744 5 is_stmt 1 view .LVU108
+ 393              		.loc 1 744 23 is_stmt 0 view .LVU109
+ 394 0010 216B     		ldr	r1, [r4, #48]
+ 395              	.LVL30:
+ 396              		.loc 1 744 71 view .LVU110
+ 397 0012 090C     		lsrs	r1, r1, #16
+ 398 0014 0B40     		ands	r3, r1
+ 399              		.loc 1 744 20 view .LVU111
+ 400 0016 1360     		str	r3, [r2]
+ 401              	.L25:
+ 745:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 21
+
+
+ 746:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 402              		.loc 1 746 1 view .LVU112
+ 403              		@ sp needed
+ 404 0018 10BD     		pop	{r4, pc}
+ 405              	.LVL31:
+ 406              	.L28:
+ 738:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_END) >> FLASH_WRP1AR_WRP1A_END_Pos
+ 407              		.loc 1 738 5 is_stmt 1 view .LVU113
+ 738:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_END) >> FLASH_WRP1AR_WRP1A_END_Pos
+ 408              		.loc 1 738 23 is_stmt 0 view .LVU114
+ 409 001a 054C     		ldr	r4, .L29
+ 410 001c E06A     		ldr	r0, [r4, #44]
+ 411              	.LVL32:
+ 738:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_END) >> FLASH_WRP1AR_WRP1A_END_Pos
+ 412              		.loc 1 738 23 view .LVU115
+ 413 001e 0F23     		movs	r3, #15
+ 414 0020 1840     		ands	r0, r3
+ 738:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP1AR, FLASH_WRP1AR_WRP1A_END) >> FLASH_WRP1AR_WRP1A_END_Pos
+ 415              		.loc 1 738 21 view .LVU116
+ 416 0022 0860     		str	r0, [r1]
+ 739:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 417              		.loc 1 739 5 is_stmt 1 view .LVU117
+ 739:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 418              		.loc 1 739 23 is_stmt 0 view .LVU118
+ 419 0024 E16A     		ldr	r1, [r4, #44]
+ 420              	.LVL33:
+ 739:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 421              		.loc 1 739 71 view .LVU119
+ 422 0026 090C     		lsrs	r1, r1, #16
+ 423 0028 0B40     		ands	r3, r1
+ 739:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 424              		.loc 1 739 20 view .LVU120
+ 425 002a 1360     		str	r3, [r2]
+ 426 002c F4E7     		b	.L25
+ 427              	.L30:
+ 428 002e C046     		.align	2
+ 429              	.L29:
+ 430 0030 00200240 		.word	1073881088
+ 431              		.cfi_endproc
+ 432              	.LFE359:
+ 434              		.section	.text.FLASH_OB_GetRDP,"ax",%progbits
+ 435              		.align	1
+ 436              		.syntax unified
+ 437              		.code	16
+ 438              		.thumb_func
+ 440              	FLASH_OB_GetRDP:
+ 441              	.LFB360:
+ 747:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 748:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 749:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH Read Protection level.
+ 750:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval FLASH ReadOut Protection Status:
+ 751:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         This return value can be one of the following values:
+ 752:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_0 No protection
+ 753:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_1 Read protection of the memory
+ 754:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_2 Full chip protection
+ 755:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 756:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static uint32_t FLASH_OB_GetRDP(void)
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 22
+
+
+ 757:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 442              		.loc 1 757 1 is_stmt 1 view -0
+ 443              		.cfi_startproc
+ 444              		@ args = 0, pretend = 0, frame = 0
+ 445              		@ frame_needed = 0, uses_anonymous_args = 0
+ 446              		@ link register save eliminated.
+ 758:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t rdplvl = READ_BIT(FLASH->OPTR, FLASH_OPTR_RDP);
+ 447              		.loc 1 758 3 view .LVU122
+ 448              		.loc 1 758 21 is_stmt 0 view .LVU123
+ 449 0000 044B     		ldr	r3, .L34
+ 450 0002 1B6A     		ldr	r3, [r3, #32]
+ 451              		.loc 1 758 12 view .LVU124
+ 452 0004 FF20     		movs	r0, #255
+ 453 0006 1840     		ands	r0, r3
+ 454              	.LVL34:
+ 759:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 760:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   if ((rdplvl != OB_RDP_LEVEL_0) && (rdplvl != OB_RDP_LEVEL_2))
+ 455              		.loc 1 760 3 is_stmt 1 view .LVU125
+ 456              		.loc 1 760 6 is_stmt 0 view .LVU126
+ 457 0008 AA28     		cmp	r0, #170
+ 458 000a 02D0     		beq	.L31
+ 459              		.loc 1 760 34 discriminator 1 view .LVU127
+ 460 000c CC28     		cmp	r0, #204
+ 461 000e 00D0     		beq	.L31
+ 761:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 762:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     return (OB_RDP_LEVEL_1);
+ 462              		.loc 1 762 12 view .LVU128
+ 463 0010 BB20     		movs	r0, #187
+ 464              	.LVL35:
+ 465              	.L31:
+ 763:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 764:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   else
+ 765:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 766:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     return rdplvl;
+ 767:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 768:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 466              		.loc 1 768 1 view .LVU129
+ 467              		@ sp needed
+ 468 0012 7047     		bx	lr
+ 469              	.L35:
+ 470              		.align	2
+ 471              	.L34:
+ 472 0014 00200240 		.word	1073881088
+ 473              		.cfi_endproc
+ 474              	.LFE360:
+ 476              		.section	.text.FLASH_OB_GetUser,"ax",%progbits
+ 477              		.align	1
+ 478              		.syntax unified
+ 479              		.code	16
+ 480              		.thumb_func
+ 482              	FLASH_OB_GetUser:
+ 483              	.LFB361:
+ 769:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 770:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 771:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH User Option Byte value.
+ 772:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval The FLASH User Option Bytes values. It will be a combination of all the following value
+ 773:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_BOR_ENABLE,
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 23
+
+
+ 774:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_BOR_LEVEL,
+ 775:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nRST_STOP,
+ 776:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nRST_STANDBY,
+ 777:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nRST_SHUTDOWN,
+ 778:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_IWDG_SW,
+ 779:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_IWDG_STOP,
+ 780:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_IWDG_STANDBY,
+ 781:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_WWDG_SW,
+ 782:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_SRAM_PARITY,
+ 783:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nBOOT_SEL,
+ 784:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nBOOT1,
+ 785:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_nBOOT0,
+ 786:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_INPUT_RESET_HOLDER
+ 787:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_SECURE_MUXING_EN
+ 788:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_HSE_NOT_REMAPPED (*)
+ 789:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *
+ 790:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   (*) available only on STM32C071xx, STM32C051xx and STM32C091/92xx devices.
+ 791:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 792:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static uint32_t FLASH_OB_GetUser(void)
+ 793:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 484              		.loc 1 793 1 is_stmt 1 view -0
+ 485              		.cfi_startproc
+ 486              		@ args = 0, pretend = 0, frame = 0
+ 487              		@ frame_needed = 0, uses_anonymous_args = 0
+ 488              		@ link register save eliminated.
+ 794:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t user = ((FLASH->OPTR & ~FLASH_OPTR_RDP) & OB_USER_ALL);
+ 489              		.loc 1 794 3 view .LVU131
+ 490              		.loc 1 794 26 is_stmt 0 view .LVU132
+ 491 0000 024B     		ldr	r3, .L37
+ 492 0002 186A     		ldr	r0, [r3, #32]
+ 493              		.loc 1 794 12 view .LVU133
+ 494 0004 024B     		ldr	r3, .L37+4
+ 495 0006 1840     		ands	r0, r3
+ 496              	.LVL36:
+ 795:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return user;
+ 497              		.loc 1 795 3 is_stmt 1 view .LVU134
+ 796:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 498              		.loc 1 796 1 is_stmt 0 view .LVU135
+ 499              		@ sp needed
+ 500 0008 7047     		bx	lr
+ 501              	.L38:
+ 502 000a C046     		.align	2
+ 503              	.L37:
+ 504 000c 00200240 		.word	1073881088
+ 505 0010 00FFCF3F 		.word	1070595840
+ 506              		.cfi_endproc
+ 507              	.LFE361:
+ 509              		.section	.text.FLASH_OB_GetPCROP1A,"ax",%progbits
+ 510              		.align	1
+ 511              		.syntax unified
+ 512              		.code	16
+ 513              		.thumb_func
+ 515              	FLASH_OB_GetPCROP1A:
+ 516              	.LVL37:
+ 517              	.LFB362:
+ 797:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 798:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 24
+
+
+ 799:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH PCROP Protection Option Bytes value.
+ 800:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROPConfig [out]  specifies the configuration of PCROP_RDP option.
+ 801:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1AStartAddr [out]  Specifies the address where to copied the start address
+ 802:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         of the 1A Proprietary code readout protection
+ 803:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1AEndAddr [out]  Specifies the address where to copied the end address of
+ 804:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         the 1A Proprietary code readout protection
+ 805:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 806:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 807:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_GetPCROP1A(uint32_t *PCROPConfig, uint32_t *PCROP1AStartAddr, uint32_t *PCROP1
+ 808:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 518              		.loc 1 808 1 is_stmt 1 view -0
+ 519              		.cfi_startproc
+ 520              		@ args = 0, pretend = 0, frame = 0
+ 521              		@ frame_needed = 0, uses_anonymous_args = 0
+ 522              		.loc 1 808 1 is_stmt 0 view .LVU137
+ 523 0000 70B5     		push	{r4, r5, r6, lr}
+ 524              	.LCFI4:
+ 525              		.cfi_def_cfa_offset 16
+ 526              		.cfi_offset 4, -16
+ 527              		.cfi_offset 5, -12
+ 528              		.cfi_offset 6, -8
+ 529              		.cfi_offset 14, -4
+ 809:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t pcrop;
+ 530              		.loc 1 809 3 is_stmt 1 view .LVU138
+ 810:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 811:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pcrop = (FLASH->PCROP1ASR & FLASH_PCROP1ASR_PCROP1A_STRT);
+ 531              		.loc 1 811 3 view .LVU139
+ 532              		.loc 1 811 17 is_stmt 0 view .LVU140
+ 533 0002 0E4D     		ldr	r5, .L40
+ 534 0004 6B6A     		ldr	r3, [r5, #36]
+ 535              	.LVL38:
+ 812:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1AStartAddr = (pcrop << FLASH_PCROP_GRANULARITY_OFFSET);
+ 536              		.loc 1 812 3 is_stmt 1 view .LVU141
+ 537              		.loc 1 812 30 is_stmt 0 view .LVU142
+ 538 0006 5B02     		lsls	r3, r3, #9
+ 539              	.LVL39:
+ 540              		.loc 1 812 30 view .LVU143
+ 541 0008 FC24     		movs	r4, #252
+ 542 000a E401     		lsls	r4, r4, #7
+ 543 000c 2340     		ands	r3, r4
+ 544              		.loc 1 812 21 view .LVU144
+ 545 000e 0B60     		str	r3, [r1]
+ 813:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1AStartAddr += FLASH_BASE;
+ 546              		.loc 1 813 3 is_stmt 1 view .LVU145
+ 547              		.loc 1 813 21 is_stmt 0 view .LVU146
+ 548 0010 8026     		movs	r6, #128
+ 549 0012 3605     		lsls	r6, r6, #20
+ 550 0014 B446     		mov	ip, r6
+ 551 0016 6344     		add	r3, r3, ip
+ 552 0018 0B60     		str	r3, [r1]
+ 814:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 815:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pcrop = FLASH->PCROP1AER;
+ 553              		.loc 1 815 3 is_stmt 1 view .LVU147
+ 554              		.loc 1 815 9 is_stmt 0 view .LVU148
+ 555 001a A96A     		ldr	r1, [r5, #40]
+ 556              	.LVL40:
+ 816:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1AEndAddr = ((pcrop & FLASH_PCROP1AER_PCROP1A_END) << FLASH_PCROP_GRANULARITY_OFFSET);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 25
+
+
+ 557              		.loc 1 816 3 is_stmt 1 view .LVU149
+ 558              		.loc 1 816 60 is_stmt 0 view .LVU150
+ 559 001c 4B02     		lsls	r3, r1, #9
+ 560 001e 2340     		ands	r3, r4
+ 561              		.loc 1 816 19 view .LVU151
+ 562 0020 1360     		str	r3, [r2]
+ 817:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1AEndAddr += (FLASH_BASE + FLASH_PCROP_GRANULARITY - 1U);
+ 563              		.loc 1 817 3 is_stmt 1 view .LVU152
+ 564              		.loc 1 817 19 is_stmt 0 view .LVU153
+ 565 0022 074C     		ldr	r4, .L40+4
+ 566 0024 A446     		mov	ip, r4
+ 567 0026 6344     		add	r3, r3, ip
+ 568 0028 1360     		str	r3, [r2]
+ 818:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 819:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROPConfig &= ~OB_PCROP_RDP_ERASE;
+ 569              		.loc 1 819 3 is_stmt 1 view .LVU154
+ 570 002a 0368     		ldr	r3, [r0]
+ 571              		.loc 1 819 16 is_stmt 0 view .LVU155
+ 572 002c 5B00     		lsls	r3, r3, #1
+ 573 002e 5B08     		lsrs	r3, r3, #1
+ 574 0030 0360     		str	r3, [r0]
+ 820:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROPConfig |= (pcrop & FLASH_PCROP1AER_PCROP_RDP);
+ 575              		.loc 1 820 3 is_stmt 1 view .LVU156
+ 576              		.loc 1 820 26 is_stmt 0 view .LVU157
+ 577 0032 C90F     		lsrs	r1, r1, #31
+ 578              	.LVL41:
+ 579              		.loc 1 820 26 view .LVU158
+ 580 0034 C907     		lsls	r1, r1, #31
+ 581              		.loc 1 820 16 view .LVU159
+ 582 0036 0B43     		orrs	r3, r1
+ 583 0038 0360     		str	r3, [r0]
+ 821:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 584              		.loc 1 821 1 view .LVU160
+ 585              		@ sp needed
+ 586 003a 70BD     		pop	{r4, r5, r6, pc}
+ 587              	.L41:
+ 588              		.align	2
+ 589              	.L40:
+ 590 003c 00200240 		.word	1073881088
+ 591 0040 FF010008 		.word	134218239
+ 592              		.cfi_endproc
+ 593              	.LFE362:
+ 595              		.section	.text.FLASH_OB_GetPCROP1B,"ax",%progbits
+ 596              		.align	1
+ 597              		.syntax unified
+ 598              		.code	16
+ 599              		.thumb_func
+ 601              	FLASH_OB_GetPCROP1B:
+ 602              	.LVL42:
+ 603              	.LFB363:
+ 822:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 823:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 824:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 825:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH PCROP Protection Option Bytes value.
+ 826:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BStartAddr [out]  Specifies the address where to copied the start address
+ 827:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         of the 1B Proprietary code readout protection
+ 828:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BEndAddr [out]  Specifies the address where to copied the end address of
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 26
+
+
+ 829:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         the 1B Proprietary code readout protection
+ 830:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 831:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 832:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_GetPCROP1B(uint32_t *PCROP1BStartAddr, uint32_t *PCROP1BEndAddr)
+ 833:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 604              		.loc 1 833 1 is_stmt 1 view -0
+ 605              		.cfi_startproc
+ 606              		@ args = 0, pretend = 0, frame = 0
+ 607              		@ frame_needed = 0, uses_anonymous_args = 0
+ 608              		.loc 1 833 1 is_stmt 0 view .LVU162
+ 609 0000 30B5     		push	{r4, r5, lr}
+ 610              	.LCFI5:
+ 611              		.cfi_def_cfa_offset 12
+ 612              		.cfi_offset 4, -12
+ 613              		.cfi_offset 5, -8
+ 614              		.cfi_offset 14, -4
+ 834:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t pcrop;
+ 615              		.loc 1 834 3 is_stmt 1 view .LVU163
+ 835:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 836:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pcrop = (FLASH->PCROP1BSR & FLASH_PCROP1BSR_PCROP1B_STRT);
+ 616              		.loc 1 836 3 view .LVU164
+ 617              		.loc 1 836 17 is_stmt 0 view .LVU165
+ 618 0002 0A4C     		ldr	r4, .L43
+ 619 0004 636B     		ldr	r3, [r4, #52]
+ 620              	.LVL43:
+ 837:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1BStartAddr = (pcrop << FLASH_PCROP_GRANULARITY_OFFSET);
+ 621              		.loc 1 837 3 is_stmt 1 view .LVU166
+ 622              		.loc 1 837 30 is_stmt 0 view .LVU167
+ 623 0006 5B02     		lsls	r3, r3, #9
+ 624              	.LVL44:
+ 625              		.loc 1 837 30 view .LVU168
+ 626 0008 FC22     		movs	r2, #252
+ 627 000a D201     		lsls	r2, r2, #7
+ 628 000c 1340     		ands	r3, r2
+ 629              		.loc 1 837 21 view .LVU169
+ 630 000e 0360     		str	r3, [r0]
+ 838:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1BStartAddr += FLASH_BASE;
+ 631              		.loc 1 838 3 is_stmt 1 view .LVU170
+ 632              		.loc 1 838 21 is_stmt 0 view .LVU171
+ 633 0010 8025     		movs	r5, #128
+ 634 0012 2D05     		lsls	r5, r5, #20
+ 635 0014 AC46     		mov	ip, r5
+ 636 0016 6344     		add	r3, r3, ip
+ 637 0018 0360     		str	r3, [r0]
+ 839:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 840:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pcrop = (FLASH->PCROP1BER & FLASH_PCROP1BER_PCROP1B_END);
+ 638              		.loc 1 840 3 is_stmt 1 view .LVU172
+ 639              		.loc 1 840 17 is_stmt 0 view .LVU173
+ 640 001a A36B     		ldr	r3, [r4, #56]
+ 641              	.LVL45:
+ 841:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1BEndAddr = (pcrop << FLASH_PCROP_GRANULARITY_OFFSET);
+ 642              		.loc 1 841 3 is_stmt 1 view .LVU174
+ 643              		.loc 1 841 28 is_stmt 0 view .LVU175
+ 644 001c 5B02     		lsls	r3, r3, #9
+ 645              	.LVL46:
+ 646              		.loc 1 841 28 view .LVU176
+ 647 001e 1340     		ands	r3, r2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 27
+
+
+ 648              		.loc 1 841 19 view .LVU177
+ 649 0020 0B60     		str	r3, [r1]
+ 842:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1BEndAddr += (FLASH_BASE + FLASH_PCROP_GRANULARITY - 1U);
+ 650              		.loc 1 842 3 is_stmt 1 view .LVU178
+ 651              		.loc 1 842 19 is_stmt 0 view .LVU179
+ 652 0022 034A     		ldr	r2, .L43+4
+ 653 0024 9446     		mov	ip, r2
+ 654 0026 6344     		add	r3, r3, ip
+ 655 0028 0B60     		str	r3, [r1]
+ 843:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 656              		.loc 1 843 1 view .LVU180
+ 657              		@ sp needed
+ 658 002a 30BD     		pop	{r4, r5, pc}
+ 659              	.L44:
+ 660              		.align	2
+ 661              	.L43:
+ 662 002c 00200240 		.word	1073881088
+ 663 0030 FF010008 		.word	134218239
+ 664              		.cfi_endproc
+ 665              	.LFE363:
+ 667              		.section	.text.FLASH_OB_GetSecMem,"ax",%progbits
+ 668              		.align	1
+ 669              		.syntax unified
+ 670              		.code	16
+ 671              		.thumb_func
+ 673              	FLASH_OB_GetSecMem:
+ 674              	.LVL47:
+ 675              	.LFB364:
+ 844:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 845:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
+ 846:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH Securable memory area protection Option Bytes value.
+ 847:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  BootEntry  specifies boot scheme configuration
+ 848:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  SecSize specifies number of pages to protect as secure memory area, starting from
+ 849:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         beginning of the Flash (page 0).
+ 850:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval None
+ 851:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
+ 852:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static void FLASH_OB_GetSecMem(uint32_t *BootEntry, uint32_t *SecSize)
+ 853:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
+ 676              		.loc 1 853 1 is_stmt 1 view -0
+ 677              		.cfi_startproc
+ 678              		@ args = 0, pretend = 0, frame = 0
+ 679              		@ frame_needed = 0, uses_anonymous_args = 0
+ 680              		@ link register save eliminated.
+ 854:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t secmem = FLASH->SECR;
+ 681              		.loc 1 854 3 view .LVU182
+ 682              		.loc 1 854 12 is_stmt 0 view .LVU183
+ 683 0000 054A     		ldr	r2, .L46
+ 684 0002 8023     		movs	r3, #128
+ 685 0004 D258     		ldr	r2, [r2, r3]
+ 686              	.LVL48:
+ 855:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 856:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *BootEntry = (secmem & FLASH_SECR_BOOT_LOCK);
+ 687              		.loc 1 856 3 is_stmt 1 view .LVU184
+ 688              		.loc 1 856 24 is_stmt 0 view .LVU185
+ 689 0006 8023     		movs	r3, #128
+ 690 0008 5B02     		lsls	r3, r3, #9
+ 691 000a 1340     		ands	r3, r2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 28
+
+
+ 692              		.loc 1 856 14 view .LVU186
+ 693 000c 0360     		str	r3, [r0]
+ 857:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *SecSize = (secmem & FLASH_SECR_SEC_SIZE);
+ 694              		.loc 1 857 3 is_stmt 1 view .LVU187
+ 695              		.loc 1 857 22 is_stmt 0 view .LVU188
+ 696 000e 1F23     		movs	r3, #31
+ 697 0010 1340     		ands	r3, r2
+ 698              		.loc 1 857 12 view .LVU189
+ 699 0012 0B60     		str	r3, [r1]
+ 858:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 700              		.loc 1 858 1 view .LVU190
+ 701              		@ sp needed
+ 702 0014 7047     		bx	lr
+ 703              	.L47:
+ 704 0016 C046     		.align	2
+ 705              	.L46:
+ 706 0018 00200240 		.word	1073881088
+ 707              		.cfi_endproc
+ 708              	.LFE364:
+ 710              		.section	.text.HAL_FLASHEx_OBProgram,"ax",%progbits
+ 711              		.align	1
+ 712              		.global	HAL_FLASHEx_OBProgram
+ 713              		.syntax unified
+ 714              		.code	16
+ 715              		.thumb_func
+ 717              	HAL_FLASHEx_OBProgram:
+ 718              	.LVL49:
+ 719              	.LFB344:
+ 271:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t optr;
+ 720              		.loc 1 271 1 is_stmt 1 view -0
+ 721              		.cfi_startproc
+ 722              		@ args = 0, pretend = 0, frame = 0
+ 723              		@ frame_needed = 0, uses_anonymous_args = 0
+ 271:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t optr;
+ 724              		.loc 1 271 1 is_stmt 0 view .LVU192
+ 725 0000 10B5     		push	{r4, lr}
+ 726              	.LCFI6:
+ 727              		.cfi_def_cfa_offset 8
+ 728              		.cfi_offset 4, -8
+ 729              		.cfi_offset 14, -4
+ 730 0002 0400     		movs	r4, r0
+ 272:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 731              		.loc 1 272 3 is_stmt 1 view .LVU193
+ 273:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 732              		.loc 1 273 3 view .LVU194
+ 276:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 733              		.loc 1 276 3 view .LVU195
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 734              		.loc 1 279 3 view .LVU196
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 735              		.loc 1 279 3 view .LVU197
+ 736 0004 334B     		ldr	r3, .L71
+ 737 0006 1B78     		ldrb	r3, [r3]
+ 738 0008 012B     		cmp	r3, #1
+ 739 000a 60D0     		beq	.L58
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 740              		.loc 1 279 3 discriminator 2 view .LVU198
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 29
+
+
+ 741 000c 314B     		ldr	r3, .L71
+ 742 000e 0122     		movs	r2, #1
+ 743 0010 1A70     		strb	r2, [r3]
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 744              		.loc 1 279 3 view .LVU199
+ 281:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 745              		.loc 1 281 3 view .LVU200
+ 281:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 746              		.loc 1 281 20 is_stmt 0 view .LVU201
+ 747 0012 0021     		movs	r1, #0
+ 748 0014 5960     		str	r1, [r3, #4]
+ 284:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 749              		.loc 1 284 3 is_stmt 1 view .LVU202
+ 284:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 750              		.loc 1 284 15 is_stmt 0 view .LVU203
+ 751 0016 0368     		ldr	r3, [r0]
+ 284:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 752              		.loc 1 284 6 view .LVU204
+ 753 0018 1A42     		tst	r2, r3
+ 754 001a 1FD1     		bne	.L63
+ 755              	.LVL50:
+ 756              	.L50:
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 757              		.loc 1 291 3 is_stmt 1 view .LVU205
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 758              		.loc 1 291 15 is_stmt 0 view .LVU206
+ 759 001c 2268     		ldr	r2, [r4]
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 760              		.loc 1 291 28 view .LVU207
+ 761 001e 0623     		movs	r3, #6
+ 762 0020 1340     		ands	r3, r2
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 763              		.loc 1 291 6 view .LVU208
+ 764 0022 062B     		cmp	r3, #6
+ 765 0024 20D0     		beq	.L64
+ 296:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 766              		.loc 1 296 8 is_stmt 1 view .LVU209
+ 296:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 767              		.loc 1 296 11 is_stmt 0 view .LVU210
+ 768 0026 9307     		lsls	r3, r2, #30
+ 769 0028 24D4     		bmi	.L65
+ 302:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 770              		.loc 1 302 8 is_stmt 1 view .LVU211
+ 302:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 771              		.loc 1 302 11 is_stmt 0 view .LVU212
+ 772 002a 5207     		lsls	r2, r2, #29
+ 773 002c 29D4     		bmi	.L66
+ 774              	.L52:
+ 311:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 775              		.loc 1 311 3 is_stmt 1 view .LVU213
+ 314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 776              		.loc 1 314 3 view .LVU214
+ 314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 777              		.loc 1 314 15 is_stmt 0 view .LVU215
+ 778 002e 2368     		ldr	r3, [r4]
+ 314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 779              		.loc 1 314 6 view .LVU216
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 30
+
+
+ 780 0030 1B07     		lsls	r3, r3, #28
+ 781 0032 06D5     		bpl	.L54
+ 317:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 782              		.loc 1 317 5 is_stmt 1 view .LVU217
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 783              		.loc 1 319 5 view .LVU218
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 784              		.loc 1 319 17 is_stmt 0 view .LVU219
+ 785 0034 E069     		ldr	r0, [r4, #28]
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 786              		.loc 1 319 31 view .LVU220
+ 787 0036 284B     		ldr	r3, .L71+4
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 788              		.loc 1 319 8 view .LVU221
+ 789 0038 1842     		tst	r0, r3
+ 790 003a 2AD1     		bne	.L67
+ 791              	.L55:
+ 325:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 792              		.loc 1 325 5 is_stmt 1 view .LVU222
+ 325:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 793              		.loc 1 325 17 is_stmt 0 view .LVU223
+ 794 003c E369     		ldr	r3, [r4, #28]
+ 325:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 795              		.loc 1 325 8 view .LVU224
+ 796 003e 9B07     		lsls	r3, r3, #30
+ 797 0040 2CD4     		bmi	.L68
+ 798              	.L54:
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 799              		.loc 1 333 3 is_stmt 1 view .LVU225
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 800              		.loc 1 333 15 is_stmt 0 view .LVU226
+ 801 0042 2368     		ldr	r3, [r4]
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 802              		.loc 1 333 6 view .LVU227
+ 803 0044 DB06     		lsls	r3, r3, #27
+ 804 0046 2ED4     		bmi	.L69
+ 805              	.L56:
+ 341:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 806              		.loc 1 341 3 is_stmt 1 view .LVU228
+ 341:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 807              		.loc 1 341 12 is_stmt 0 view .LVU229
+ 808 0048 FA20     		movs	r0, #250
+ 809 004a 8000     		lsls	r0, r0, #2
+ 810 004c FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 811              	.LVL51:
+ 343:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 812              		.loc 1 343 3 is_stmt 1 view .LVU230
+ 343:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 813              		.loc 1 343 6 is_stmt 0 view .LVU231
+ 814 0050 0028     		cmp	r0, #0
+ 815 0052 2DD0     		beq	.L70
+ 816              	.LVL52:
+ 817              	.L57:
+ 356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 818              		.loc 1 356 3 is_stmt 1 view .LVU232
+ 356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 819              		.loc 1 356 3 view .LVU233
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 31
+
+
+ 820 0054 1F4B     		ldr	r3, .L71
+ 821 0056 0022     		movs	r2, #0
+ 822 0058 1A70     		strb	r2, [r3]
+ 356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 823              		.loc 1 356 3 view .LVU234
+ 359:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 824              		.loc 1 359 3 view .LVU235
+ 825              	.LVL53:
+ 826              	.L49:
+ 360:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 827              		.loc 1 360 1 is_stmt 0 view .LVU236
+ 828              		@ sp needed
+ 829 005a 10BD     		pop	{r4, pc}
+ 830              	.LVL54:
+ 831              	.L63:
+ 287:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 832              		.loc 1 287 5 is_stmt 1 view .LVU237
+ 833 005c C268     		ldr	r2, [r0, #12]
+ 834 005e 8168     		ldr	r1, [r0, #8]
+ 835 0060 4068     		ldr	r0, [r0, #4]
+ 836              	.LVL55:
+ 287:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 837              		.loc 1 287 5 is_stmt 0 view .LVU238
+ 838 0062 FFF7FEFF 		bl	FLASH_OB_WRPConfig
+ 839              	.LVL56:
+ 840 0066 D9E7     		b	.L50
+ 841              	.L64:
+ 294:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 842              		.loc 1 294 5 is_stmt 1 view .LVU239
+ 843 0068 2269     		ldr	r2, [r4, #16]
+ 844 006a A169     		ldr	r1, [r4, #24]
+ 845 006c 6069     		ldr	r0, [r4, #20]
+ 846 006e FFF7FEFF 		bl	FLASH_OB_OptrConfig
+ 847              	.LVL57:
+ 848 0072 DCE7     		b	.L52
+ 849              	.L65:
+ 299:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(optr, optr, pOBInit->RDPLevel);
+ 850              		.loc 1 299 5 view .LVU240
+ 299:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(optr, optr, pOBInit->RDPLevel);
+ 851              		.loc 1 299 12 is_stmt 0 view .LVU241
+ 852 0074 FFF7FEFF 		bl	FLASH_OB_GetUser
+ 853              	.LVL58:
+ 300:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 854              		.loc 1 300 5 is_stmt 1 view .LVU242
+ 855 0078 2269     		ldr	r2, [r4, #16]
+ 856 007a 0100     		movs	r1, r0
+ 857 007c FFF7FEFF 		bl	FLASH_OB_OptrConfig
+ 858              	.LVL59:
+ 300:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 859              		.loc 1 300 5 is_stmt 0 view .LVU243
+ 860 0080 D5E7     		b	.L52
+ 861              	.LVL60:
+ 862              	.L66:
+ 305:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(pOBInit->USERType, pOBInit->USERConfig, optr);
+ 863              		.loc 1 305 5 is_stmt 1 view .LVU244
+ 305:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(pOBInit->USERType, pOBInit->USERConfig, optr);
+ 864              		.loc 1 305 12 is_stmt 0 view .LVU245
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 32
+
+
+ 865 0082 FFF7FEFF 		bl	FLASH_OB_GetRDP
+ 866              	.LVL61:
+ 867 0086 0200     		movs	r2, r0
+ 868              	.LVL62:
+ 306:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 869              		.loc 1 306 5 is_stmt 1 view .LVU246
+ 870 0088 A169     		ldr	r1, [r4, #24]
+ 871 008a 6069     		ldr	r0, [r4, #20]
+ 872              	.LVL63:
+ 306:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 873              		.loc 1 306 5 is_stmt 0 view .LVU247
+ 874 008c FFF7FEFF 		bl	FLASH_OB_OptrConfig
+ 875              	.LVL64:
+ 306:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 876              		.loc 1 306 5 view .LVU248
+ 877 0090 CDE7     		b	.L52
+ 878              	.LVL65:
+ 879              	.L67:
+ 322:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 880              		.loc 1 322 7 is_stmt 1 view .LVU249
+ 881 0092 626A     		ldr	r2, [r4, #36]
+ 882 0094 216A     		ldr	r1, [r4, #32]
+ 883 0096 FFF7FEFF 		bl	FLASH_OB_PCROP1AConfig
+ 884              	.LVL66:
+ 885 009a CFE7     		b	.L55
+ 886              	.L68:
+ 328:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 887              		.loc 1 328 7 view .LVU250
+ 888 009c E16A     		ldr	r1, [r4, #44]
+ 889 009e A06A     		ldr	r0, [r4, #40]
+ 890 00a0 FFF7FEFF 		bl	FLASH_OB_PCROP1BConfig
+ 891              	.LVL67:
+ 892 00a4 CDE7     		b	.L54
+ 893              	.L69:
+ 336:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 894              		.loc 1 336 5 view .LVU251
+ 895 00a6 616B     		ldr	r1, [r4, #52]
+ 896 00a8 206B     		ldr	r0, [r4, #48]
+ 897 00aa FFF7FEFF 		bl	FLASH_OB_SecMemConfig
+ 898              	.LVL68:
+ 899 00ae CBE7     		b	.L56
+ 900              	.LVL69:
+ 901              	.L70:
+ 346:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 902              		.loc 1 346 5 view .LVU252
+ 903 00b0 0A4C     		ldr	r4, .L71+8
+ 904              	.LVL70:
+ 346:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 905              		.loc 1 346 5 is_stmt 0 view .LVU253
+ 906 00b2 6269     		ldr	r2, [r4, #20]
+ 907 00b4 8023     		movs	r3, #128
+ 908 00b6 9B02     		lsls	r3, r3, #10
+ 909 00b8 1343     		orrs	r3, r2
+ 910 00ba 6361     		str	r3, [r4, #20]
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 911              		.loc 1 349 5 is_stmt 1 view .LVU254
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 33
+
+
+ 912              		.loc 1 349 14 is_stmt 0 view .LVU255
+ 913 00bc FA30     		adds	r0, r0, #250
+ 914              	.LVL71:
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 915              		.loc 1 349 14 view .LVU256
+ 916 00be 8000     		lsls	r0, r0, #2
+ 917              	.LVL72:
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 918              		.loc 1 349 14 view .LVU257
+ 919 00c0 FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 920              	.LVL73:
+ 352:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 921              		.loc 1 352 5 is_stmt 1 view .LVU258
+ 922 00c4 6369     		ldr	r3, [r4, #20]
+ 923 00c6 064A     		ldr	r2, .L71+12
+ 924 00c8 1340     		ands	r3, r2
+ 925 00ca 6361     		str	r3, [r4, #20]
+ 926 00cc C2E7     		b	.L57
+ 927              	.LVL74:
+ 928              	.L58:
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 929              		.loc 1 279 3 is_stmt 0 discriminator 1 view .LVU259
+ 930 00ce 0220     		movs	r0, #2
+ 931              	.LVL75:
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 932              		.loc 1 279 3 discriminator 1 view .LVU260
+ 933 00d0 C3E7     		b	.L49
+ 934              	.L72:
+ 935 00d2 C046     		.align	2
+ 936              	.L71:
+ 937 00d4 00000000 		.word	pFlash
+ 938 00d8 01000080 		.word	-2147483647
+ 939 00dc 00200240 		.word	1073881088
+ 940 00e0 FFFFFDFF 		.word	-131073
+ 941              		.cfi_endproc
+ 942              	.LFE344:
+ 944              		.section	.text.HAL_FLASHEx_OBGetConfig,"ax",%progbits
+ 945              		.align	1
+ 946              		.global	HAL_FLASHEx_OBGetConfig
+ 947              		.syntax unified
+ 948              		.code	16
+ 949              		.thumb_func
+ 951              	HAL_FLASHEx_OBGetConfig:
+ 952              	.LVL76:
+ 953              	.LFB345:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->OptionType = OPTIONBYTE_ALL;
+ 954              		.loc 1 374 1 is_stmt 1 view -0
+ 955              		.cfi_startproc
+ 956              		@ args = 0, pretend = 0, frame = 0
+ 957              		@ frame_needed = 0, uses_anonymous_args = 0
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->OptionType = OPTIONBYTE_ALL;
+ 958              		.loc 1 374 1 is_stmt 0 view .LVU262
+ 959 0000 10B5     		push	{r4, lr}
+ 960              	.LCFI7:
+ 961              		.cfi_def_cfa_offset 8
+ 962              		.cfi_offset 4, -8
+ 963              		.cfi_offset 14, -4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 34
+
+
+ 964 0002 0400     		movs	r4, r0
+ 375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 965              		.loc 1 375 3 is_stmt 1 view .LVU263
+ 375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 966              		.loc 1 375 23 is_stmt 0 view .LVU264
+ 967 0004 0723     		movs	r3, #7
+ 968 0006 0360     		str	r3, [r0]
+ 378:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 969              		.loc 1 378 3 is_stmt 1 view .LVU265
+ 970 0008 0200     		movs	r2, r0
+ 971 000a 0C32     		adds	r2, r2, #12
+ 972 000c 0100     		movs	r1, r0
+ 973 000e 0831     		adds	r1, r1, #8
+ 974 0010 4068     		ldr	r0, [r0, #4]
+ 975              	.LVL77:
+ 378:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 976              		.loc 1 378 3 is_stmt 0 view .LVU266
+ 977 0012 FFF7FEFF 		bl	FLASH_OB_GetWRP
+ 978              	.LVL78:
+ 381:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 979              		.loc 1 381 3 is_stmt 1 view .LVU267
+ 381:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 980              		.loc 1 381 23 is_stmt 0 view .LVU268
+ 981 0016 FFF7FEFF 		bl	FLASH_OB_GetRDP
+ 982              	.LVL79:
+ 381:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 983              		.loc 1 381 21 discriminator 1 view .LVU269
+ 984 001a 2061     		str	r0, [r4, #16]
+ 384:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->USERType = OB_USER_ALL;
+ 985              		.loc 1 384 3 is_stmt 1 view .LVU270
+ 384:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->USERType = OB_USER_ALL;
+ 986              		.loc 1 384 25 is_stmt 0 view .LVU271
+ 987 001c FFF7FEFF 		bl	FLASH_OB_GetUser
+ 988              	.LVL80:
+ 384:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->USERType = OB_USER_ALL;
+ 989              		.loc 1 384 23 discriminator 1 view .LVU272
+ 990 0020 A061     		str	r0, [r4, #24]
+ 385:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 991              		.loc 1 385 3 is_stmt 1 view .LVU273
+ 385:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 992              		.loc 1 385 21 is_stmt 0 view .LVU274
+ 993 0022 0D4B     		ldr	r3, .L74
+ 994 0024 6361     		str	r3, [r4, #20]
+ 388:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH_OB_GetPCROP1B(&(pOBInit->PCROP1BStartAddr), &(pOBInit->PCROP1BEndAddr));
+ 995              		.loc 1 388 3 is_stmt 1 view .LVU275
+ 996 0026 2200     		movs	r2, r4
+ 997 0028 2432     		adds	r2, r2, #36
+ 998 002a 2100     		movs	r1, r4
+ 999 002c 2031     		adds	r1, r1, #32
+ 1000 002e 2000     		movs	r0, r4
+ 1001 0030 1C30     		adds	r0, r0, #28
+ 1002 0032 FFF7FEFF 		bl	FLASH_OB_GetPCROP1A
+ 1003              	.LVL81:
+ 389:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->PCROPConfig |= (OB_PCROP_ZONE_A | OB_PCROP_ZONE_B);
+ 1004              		.loc 1 389 3 view .LVU276
+ 1005 0036 2100     		movs	r1, r4
+ 1006 0038 2C31     		adds	r1, r1, #44
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 35
+
+
+ 1007 003a 2000     		movs	r0, r4
+ 1008 003c 2830     		adds	r0, r0, #40
+ 1009 003e FFF7FEFF 		bl	FLASH_OB_GetPCROP1B
+ 1010              	.LVL82:
+ 390:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1011              		.loc 1 390 3 view .LVU277
+ 390:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1012              		.loc 1 390 10 is_stmt 0 view .LVU278
+ 1013 0042 E369     		ldr	r3, [r4, #28]
+ 390:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1014              		.loc 1 390 24 view .LVU279
+ 1015 0044 0322     		movs	r2, #3
+ 1016 0046 1343     		orrs	r3, r2
+ 1017 0048 E361     		str	r3, [r4, #28]
+ 393:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1018              		.loc 1 393 3 is_stmt 1 view .LVU280
+ 1019 004a 2100     		movs	r1, r4
+ 1020 004c 3431     		adds	r1, r1, #52
+ 1021 004e 2000     		movs	r0, r4
+ 1022 0050 3030     		adds	r0, r0, #48
+ 1023 0052 FFF7FEFF 		bl	FLASH_OB_GetSecMem
+ 1024              	.LVL83:
+ 394:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1025              		.loc 1 394 1 is_stmt 0 view .LVU281
+ 1026              		@ sp needed
+ 1027              	.LVL84:
+ 394:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1028              		.loc 1 394 1 view .LVU282
+ 1029 0056 10BD     		pop	{r4, pc}
+ 1030              	.L75:
+ 1031              		.align	2
+ 1032              	.L74:
+ 1033 0058 00FFCF3F 		.word	1070595840
+ 1034              		.cfi_endproc
+ 1035              	.LFE345:
+ 1037              		.section	.text.HAL_FLASHEx_EnableDebugger,"ax",%progbits
+ 1038              		.align	1
+ 1039              		.global	HAL_FLASHEx_EnableDebugger
+ 1040              		.syntax unified
+ 1041              		.code	16
+ 1042              		.thumb_func
+ 1044              	HAL_FLASHEx_EnableDebugger:
+ 1045              	.LFB346:
+ 402:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR |= FLASH_ACR_DBG_SWEN;
+ 1046              		.loc 1 402 1 is_stmt 1 view -0
+ 1047              		.cfi_startproc
+ 1048              		@ args = 0, pretend = 0, frame = 0
+ 1049              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1050              		@ link register save eliminated.
+ 403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1051              		.loc 1 403 3 view .LVU284
+ 403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1052              		.loc 1 403 8 is_stmt 0 view .LVU285
+ 1053 0000 034A     		ldr	r2, .L77
+ 1054 0002 1168     		ldr	r1, [r2]
+ 403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1055              		.loc 1 403 14 view .LVU286
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 36
+
+
+ 1056 0004 8023     		movs	r3, #128
+ 1057 0006 DB02     		lsls	r3, r3, #11
+ 1058 0008 0B43     		orrs	r3, r1
+ 1059 000a 1360     		str	r3, [r2]
+ 404:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1060              		.loc 1 404 1 view .LVU287
+ 1061              		@ sp needed
+ 1062 000c 7047     		bx	lr
+ 1063              	.L78:
+ 1064 000e C046     		.align	2
+ 1065              	.L77:
+ 1066 0010 00200240 		.word	1073881088
+ 1067              		.cfi_endproc
+ 1068              	.LFE346:
+ 1070              		.section	.text.HAL_FLASHEx_DisableDebugger,"ax",%progbits
+ 1071              		.align	1
+ 1072              		.global	HAL_FLASHEx_DisableDebugger
+ 1073              		.syntax unified
+ 1074              		.code	16
+ 1075              		.thumb_func
+ 1077              	HAL_FLASHEx_DisableDebugger:
+ 1078              	.LFB347:
+ 413:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR &= ~FLASH_ACR_DBG_SWEN;
+ 1079              		.loc 1 413 1 is_stmt 1 view -0
+ 1080              		.cfi_startproc
+ 1081              		@ args = 0, pretend = 0, frame = 0
+ 1082              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1083              		@ link register save eliminated.
+ 414:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1084              		.loc 1 414 3 view .LVU289
+ 414:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1085              		.loc 1 414 8 is_stmt 0 view .LVU290
+ 1086 0000 024A     		ldr	r2, .L80
+ 1087 0002 1368     		ldr	r3, [r2]
+ 414:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1088              		.loc 1 414 14 view .LVU291
+ 1089 0004 0249     		ldr	r1, .L80+4
+ 1090 0006 0B40     		ands	r3, r1
+ 1091 0008 1360     		str	r3, [r2]
+ 415:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1092              		.loc 1 415 1 view .LVU292
+ 1093              		@ sp needed
+ 1094 000a 7047     		bx	lr
+ 1095              	.L81:
+ 1096              		.align	2
+ 1097              	.L80:
+ 1098 000c 00200240 		.word	1073881088
+ 1099 0010 FFFFFBFF 		.word	-262145
+ 1100              		.cfi_endproc
+ 1101              	.LFE347:
+ 1103              		.section	.text.HAL_FLASHEx_FlashEmptyCheck,"ax",%progbits
+ 1104              		.align	1
+ 1105              		.global	HAL_FLASHEx_FlashEmptyCheck
+ 1106              		.syntax unified
+ 1107              		.code	16
+ 1108              		.thumb_func
+ 1110              	HAL_FLASHEx_FlashEmptyCheck:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 37
+
+
+ 1111              	.LFB348:
+ 424:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   return ((FLASH->ACR & FLASH_ACR_PROGEMPTY));
+ 1112              		.loc 1 424 1 is_stmt 1 view -0
+ 1113              		.cfi_startproc
+ 1114              		@ args = 0, pretend = 0, frame = 0
+ 1115              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1116              		@ link register save eliminated.
+ 425:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1117              		.loc 1 425 3 view .LVU294
+ 425:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1118              		.loc 1 425 17 is_stmt 0 view .LVU295
+ 1119 0000 024B     		ldr	r3, .L83
+ 1120 0002 1868     		ldr	r0, [r3]
+ 425:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1121              		.loc 1 425 23 view .LVU296
+ 1122 0004 8023     		movs	r3, #128
+ 1123 0006 5B02     		lsls	r3, r3, #9
+ 1124 0008 1840     		ands	r0, r3
+ 426:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1125              		.loc 1 426 1 view .LVU297
+ 1126              		@ sp needed
+ 1127 000a 7047     		bx	lr
+ 1128              	.L84:
+ 1129              		.align	2
+ 1130              	.L83:
+ 1131 000c 00200240 		.word	1073881088
+ 1132              		.cfi_endproc
+ 1133              	.LFE348:
+ 1135              		.section	.text.HAL_FLASHEx_ForceFlashEmpty,"ax",%progbits
+ 1136              		.align	1
+ 1137              		.global	HAL_FLASHEx_ForceFlashEmpty
+ 1138              		.syntax unified
+ 1139              		.code	16
+ 1140              		.thumb_func
+ 1142              	HAL_FLASHEx_ForceFlashEmpty:
+ 1143              	.LVL85:
+ 1144              	.LFB349:
+ 438:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t acr;
+ 1145              		.loc 1 438 1 is_stmt 1 view -0
+ 1146              		.cfi_startproc
+ 1147              		@ args = 0, pretend = 0, frame = 0
+ 1148              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1149              		@ link register save eliminated.
+ 439:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_EMPTY_CHECK(FlashEmpty));
+ 1150              		.loc 1 439 3 view .LVU299
+ 440:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1151              		.loc 1 440 3 view .LVU300
+ 442:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR = (acr | FlashEmpty);
+ 1152              		.loc 1 442 3 view .LVU301
+ 442:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR = (acr | FlashEmpty);
+ 1153              		.loc 1 442 15 is_stmt 0 view .LVU302
+ 1154 0000 034A     		ldr	r2, .L86
+ 1155 0002 1368     		ldr	r3, [r2]
+ 442:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->ACR = (acr | FlashEmpty);
+ 1156              		.loc 1 442 7 view .LVU303
+ 1157 0004 0349     		ldr	r1, .L86+4
+ 1158 0006 0B40     		ands	r3, r1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 38
+
+
+ 1159              	.LVL86:
+ 443:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1160              		.loc 1 443 3 is_stmt 1 view .LVU304
+ 443:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1161              		.loc 1 443 21 is_stmt 0 view .LVU305
+ 1162 0008 0343     		orrs	r3, r0
+ 1163              	.LVL87:
+ 443:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1164              		.loc 1 443 14 view .LVU306
+ 1165 000a 1360     		str	r3, [r2]
+ 444:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1166              		.loc 1 444 1 view .LVU307
+ 1167              		@ sp needed
+ 1168 000c 7047     		bx	lr
+ 1169              	.L87:
+ 1170 000e C046     		.align	2
+ 1171              	.L86:
+ 1172 0010 00200240 		.word	1073881088
+ 1173 0014 FFFFFEFF 		.word	-65537
+ 1174              		.cfi_endproc
+ 1175              	.LFE349:
+ 1177              		.section	.text.HAL_FLASHEx_EnableSecMemProtection,"ax",%progbits
+ 1178              		.align	1
+ 1179              		.global	HAL_FLASHEx_EnableSecMemProtection
+ 1180              		.syntax unified
+ 1181              		.code	16
+ 1182              		.thumb_func
+ 1184              	HAL_FLASHEx_EnableSecMemProtection:
+ 1185              	.LVL88:
+ 1186              	.LFB350:
+ 457:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_BANK(Bank));
+ 1187              		.loc 1 457 1 is_stmt 1 view -0
+ 1188              		.cfi_startproc
+ 1189              		@ args = 0, pretend = 0, frame = 0
+ 1190              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1191              		@ link register save eliminated.
+ 458:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->CR |= FLASH_CR_SEC_PROT;
+ 1192              		.loc 1 458 3 view .LVU309
+ 459:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1193              		.loc 1 459 3 view .LVU310
+ 459:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1194              		.loc 1 459 8 is_stmt 0 view .LVU311
+ 1195 0000 034A     		ldr	r2, .L89
+ 1196 0002 5169     		ldr	r1, [r2, #20]
+ 459:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1197              		.loc 1 459 13 view .LVU312
+ 1198 0004 8023     		movs	r3, #128
+ 1199 0006 5B05     		lsls	r3, r3, #21
+ 1200 0008 0B43     		orrs	r3, r1
+ 1201 000a 5361     		str	r3, [r2, #20]
+ 460:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1202              		.loc 1 460 1 view .LVU313
+ 1203              		@ sp needed
+ 1204 000c 7047     		bx	lr
+ 1205              	.L90:
+ 1206 000e C046     		.align	2
+ 1207              	.L89:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 39
+
+
+ 1208 0010 00200240 		.word	1073881088
+ 1209              		.cfi_endproc
+ 1210              	.LFE350:
+ 1212              		.section	.text.FLASH_PageErase,"ax",%progbits
+ 1213              		.align	1
+ 1214              		.global	FLASH_PageErase
+ 1215              		.syntax unified
+ 1216              		.code	16
+ 1217              		.thumb_func
+ 1219              	FLASH_PageErase:
+ 1220              	.LVL89:
+ 1221              	.LFB352:
+ 492:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t tmp;
+ 1222              		.loc 1 492 1 is_stmt 1 view -0
+ 1223              		.cfi_startproc
+ 1224              		@ args = 0, pretend = 0, frame = 0
+ 1225              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1226              		@ link register save eliminated.
+ 493:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1227              		.loc 1 493 3 view .LVU315
+ 496:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1228              		.loc 1 496 3 view .LVU316
+ 499:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1229              		.loc 1 499 3 view .LVU317
+ 499:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1230              		.loc 1 499 15 is_stmt 0 view .LVU318
+ 1231 0000 044A     		ldr	r2, .L92
+ 1232 0002 5369     		ldr	r3, [r2, #20]
+ 499:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1233              		.loc 1 499 7 view .LVU319
+ 1234 0004 7821     		movs	r1, #120
+ 1235 0006 8B43     		bics	r3, r1
+ 1236              	.LVL90:
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1237              		.loc 1 502 3 is_stmt 1 view .LVU320
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1238              		.loc 1 502 45 is_stmt 0 view .LVU321
+ 1239 0008 C000     		lsls	r0, r0, #3
+ 1240              	.LVL91:
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1241              		.loc 1 502 20 view .LVU322
+ 1242 000a 1843     		orrs	r0, r3
+ 1243 000c 024B     		ldr	r3, .L92+4
+ 1244              	.LVL92:
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1245              		.loc 1 502 20 view .LVU323
+ 1246 000e 0343     		orrs	r3, r0
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1247              		.loc 1 502 13 view .LVU324
+ 1248 0010 5361     		str	r3, [r2, #20]
+ 503:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1249              		.loc 1 503 1 view .LVU325
+ 1250              		@ sp needed
+ 1251 0012 7047     		bx	lr
+ 1252              	.L93:
+ 1253              		.align	2
+ 1254              	.L92:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 40
+
+
+ 1255 0014 00200240 		.word	1073881088
+ 1256 0018 02000100 		.word	65538
+ 1257              		.cfi_endproc
+ 1258              	.LFE352:
+ 1260              		.section	.text.HAL_FLASHEx_Erase,"ax",%progbits
+ 1261              		.align	1
+ 1262              		.global	HAL_FLASHEx_Erase
+ 1263              		.syntax unified
+ 1264              		.code	16
+ 1265              		.thumb_func
+ 1267              	HAL_FLASHEx_Erase:
+ 1268              	.LVL93:
+ 1269              	.LFB342:
+ 140:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 1270              		.loc 1 140 1 is_stmt 1 view -0
+ 1271              		.cfi_startproc
+ 1272              		@ args = 0, pretend = 0, frame = 0
+ 1273              		@ frame_needed = 0, uses_anonymous_args = 0
+ 140:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 1274              		.loc 1 140 1 is_stmt 0 view .LVU327
+ 1275 0000 70B5     		push	{r4, r5, r6, lr}
+ 1276              	.LCFI8:
+ 1277              		.cfi_def_cfa_offset 16
+ 1278              		.cfi_offset 4, -16
+ 1279              		.cfi_offset 5, -12
+ 1280              		.cfi_offset 6, -8
+ 1281              		.cfi_offset 14, -4
+ 1282 0002 0500     		movs	r5, r0
+ 1283 0004 0E00     		movs	r6, r1
+ 141:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   uint32_t index;
+ 1284              		.loc 1 141 3 is_stmt 1 view .LVU328
+ 142:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1285              		.loc 1 142 3 view .LVU329
+ 145:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1286              		.loc 1 145 3 view .LVU330
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1287              		.loc 1 148 3 view .LVU331
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1288              		.loc 1 148 3 view .LVU332
+ 1289 0006 1C4B     		ldr	r3, .L105
+ 1290 0008 1B78     		ldrb	r3, [r3]
+ 1291 000a 012B     		cmp	r3, #1
+ 1292 000c 32D0     		beq	.L102
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1293              		.loc 1 148 3 discriminator 2 view .LVU333
+ 1294 000e 1A4B     		ldr	r3, .L105
+ 1295 0010 0122     		movs	r2, #1
+ 1296 0012 1A70     		strb	r2, [r3]
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1297              		.loc 1 148 3 view .LVU334
+ 151:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1298              		.loc 1 151 3 view .LVU335
+ 151:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1299              		.loc 1 151 20 is_stmt 0 view .LVU336
+ 1300 0014 0022     		movs	r2, #0
+ 1301 0016 5A60     		str	r2, [r3, #4]
+ 154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 41
+
+
+ 1302              		.loc 1 154 3 is_stmt 1 view .LVU337
+ 154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1303              		.loc 1 154 12 is_stmt 0 view .LVU338
+ 1304 0018 FA20     		movs	r0, #250
+ 1305              	.LVL94:
+ 154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1306              		.loc 1 154 12 view .LVU339
+ 1307 001a 8000     		lsls	r0, r0, #2
+ 1308 001c FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 1309              	.LVL95:
+ 156:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1310              		.loc 1 156 3 is_stmt 1 view .LVU340
+ 156:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1311              		.loc 1 156 6 is_stmt 0 view .LVU341
+ 1312 0020 0028     		cmp	r0, #0
+ 1313 0022 23D1     		bne	.L96
+ 158:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1314              		.loc 1 158 5 is_stmt 1 view .LVU342
+ 158:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1315              		.loc 1 158 19 is_stmt 0 view .LVU343
+ 1316 0024 2B68     		ldr	r3, [r5]
+ 158:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1317              		.loc 1 158 8 view .LVU344
+ 1318 0026 042B     		cmp	r3, #4
+ 1319 0028 13D0     		beq	.L103
+ 169:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1320              		.loc 1 169 7 is_stmt 1 view .LVU345
+ 169:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1321              		.loc 1 169 18 is_stmt 0 view .LVU346
+ 1322 002a 0123     		movs	r3, #1
+ 1323 002c 5B42     		rsbs	r3, r3, #0
+ 1324 002e 3360     		str	r3, [r6]
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1325              		.loc 1 171 7 is_stmt 1 view .LVU347
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1326              		.loc 1 171 18 is_stmt 0 view .LVU348
+ 1327 0030 6C68     		ldr	r4, [r5, #4]
+ 1328              	.LVL96:
+ 1329              	.L98:
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1330              		.loc 1 171 44 is_stmt 1 discriminator 1 view .LVU349
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1331              		.loc 1 171 57 is_stmt 0 discriminator 1 view .LVU350
+ 1332 0032 6B68     		ldr	r3, [r5, #4]
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1333              		.loc 1 171 76 discriminator 1 view .LVU351
+ 1334 0034 AA68     		ldr	r2, [r5, #8]
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1335              		.loc 1 171 64 discriminator 1 view .LVU352
+ 1336 0036 9B18     		adds	r3, r3, r2
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1337              		.loc 1 171 44 discriminator 1 view .LVU353
+ 1338 0038 A342     		cmp	r3, r4
+ 1339 003a 12D9     		bls	.L100
+ 174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1340              		.loc 1 174 9 is_stmt 1 view .LVU354
+ 1341 003c 2000     		movs	r0, r4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 42
+
+
+ 1342              	.LVL97:
+ 174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1343              		.loc 1 174 9 is_stmt 0 view .LVU355
+ 1344 003e FFF7FEFF 		bl	FLASH_PageErase
+ 1345              	.LVL98:
+ 177:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1346              		.loc 1 177 9 is_stmt 1 view .LVU356
+ 177:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1347              		.loc 1 177 18 is_stmt 0 view .LVU357
+ 1348 0042 FA20     		movs	r0, #250
+ 1349 0044 8000     		lsls	r0, r0, #2
+ 1350 0046 FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 1351              	.LVL99:
+ 179:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         {
+ 1352              		.loc 1 179 9 is_stmt 1 view .LVU358
+ 179:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         {
+ 1353              		.loc 1 179 12 is_stmt 0 view .LVU359
+ 1354 004a 0028     		cmp	r0, #0
+ 1355 004c 08D1     		bne	.L104
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1356              		.loc 1 171 93 is_stmt 1 discriminator 2 view .LVU360
+ 1357 004e 0134     		adds	r4, r4, #1
+ 1358              	.LVL100:
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       {
+ 1359              		.loc 1 171 93 is_stmt 0 discriminator 2 view .LVU361
+ 1360 0050 EFE7     		b	.L98
+ 1361              	.LVL101:
+ 1362              	.L103:
+ 161:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1363              		.loc 1 161 7 is_stmt 1 view .LVU362
+ 1364 0052 FFF7FEFF 		bl	FLASH_MassErase
+ 1365              	.LVL102:
+ 164:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1366              		.loc 1 164 7 view .LVU363
+ 164:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1367              		.loc 1 164 16 is_stmt 0 view .LVU364
+ 1368 0056 FA20     		movs	r0, #250
+ 1369 0058 8000     		lsls	r0, r0, #2
+ 1370 005a FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 1371              	.LVL103:
+ 164:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1372              		.loc 1 164 16 view .LVU365
+ 1373 005e 05E0     		b	.L96
+ 1374              	.LVL104:
+ 1375              	.L104:
+ 182:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           break;
+ 1376              		.loc 1 182 11 is_stmt 1 view .LVU366
+ 182:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****           break;
+ 1377              		.loc 1 182 22 is_stmt 0 view .LVU367
+ 1378 0060 3460     		str	r4, [r6]
+ 183:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****         }
+ 1379              		.loc 1 183 11 is_stmt 1 view .LVU368
+ 1380              	.LVL105:
+ 1381              	.L100:
+ 188:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1382              		.loc 1 188 7 view .LVU369
+ 1383 0062 064A     		ldr	r2, .L105+4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 43
+
+
+ 1384 0064 5369     		ldr	r3, [r2, #20]
+ 1385 0066 0221     		movs	r1, #2
+ 1386 0068 8B43     		bics	r3, r1
+ 1387 006a 5361     		str	r3, [r2, #20]
+ 1388              	.LVL106:
+ 1389              	.L96:
+ 193:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1390              		.loc 1 193 3 view .LVU370
+ 193:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1391              		.loc 1 193 3 view .LVU371
+ 1392 006c 024B     		ldr	r3, .L105
+ 1393 006e 0022     		movs	r2, #0
+ 1394 0070 1A70     		strb	r2, [r3]
+ 193:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1395              		.loc 1 193 3 view .LVU372
+ 196:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
+ 1396              		.loc 1 196 3 view .LVU373
+ 1397              	.LVL107:
+ 1398              	.L95:
+ 197:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1399              		.loc 1 197 1 is_stmt 0 view .LVU374
+ 1400              		@ sp needed
+ 1401              	.LVL108:
+ 1402              	.LVL109:
+ 197:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1403              		.loc 1 197 1 view .LVU375
+ 1404 0072 70BD     		pop	{r4, r5, r6, pc}
+ 1405              	.LVL110:
+ 1406              	.L102:
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1407              		.loc 1 148 3 discriminator 1 view .LVU376
+ 1408 0074 0220     		movs	r0, #2
+ 1409              	.LVL111:
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1410              		.loc 1 148 3 discriminator 1 view .LVU377
+ 1411 0076 FCE7     		b	.L95
+ 1412              	.L106:
+ 1413              		.align	2
+ 1414              	.L105:
+ 1415 0078 00000000 		.word	pFlash
+ 1416 007c 00200240 		.word	1073881088
+ 1417              		.cfi_endproc
+ 1418              	.LFE342:
+ 1420              		.section	.text.HAL_FLASHEx_Erase_IT,"ax",%progbits
+ 1421              		.align	1
+ 1422              		.global	HAL_FLASHEx_Erase_IT
+ 1423              		.syntax unified
+ 1424              		.code	16
+ 1425              		.thumb_func
+ 1427              	HAL_FLASHEx_Erase_IT:
+ 1428              	.LVL112:
+ 1429              	.LFB343:
+ 207:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 1430              		.loc 1 207 1 is_stmt 1 view -0
+ 1431              		.cfi_startproc
+ 1432              		@ args = 0, pretend = 0, frame = 0
+ 1433              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 44
+
+
+ 207:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
+ 1434              		.loc 1 207 1 is_stmt 0 view .LVU379
+ 1435 0000 70B5     		push	{r4, r5, r6, lr}
+ 1436              	.LCFI9:
+ 1437              		.cfi_def_cfa_offset 16
+ 1438              		.cfi_offset 4, -16
+ 1439              		.cfi_offset 5, -12
+ 1440              		.cfi_offset 6, -8
+ 1441              		.cfi_offset 14, -4
+ 1442 0002 0400     		movs	r4, r0
+ 208:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1443              		.loc 1 208 3 is_stmt 1 view .LVU380
+ 211:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1444              		.loc 1 211 3 view .LVU381
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1445              		.loc 1 214 3 view .LVU382
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1446              		.loc 1 214 3 view .LVU383
+ 1447 0004 174B     		ldr	r3, .L113
+ 1448 0006 1B78     		ldrb	r3, [r3]
+ 1449 0008 012B     		cmp	r3, #1
+ 1450 000a 28D0     		beq	.L111
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1451              		.loc 1 214 3 discriminator 2 view .LVU384
+ 1452 000c 154B     		ldr	r3, .L113
+ 1453 000e 0122     		movs	r2, #1
+ 1454 0010 1A70     		strb	r2, [r3]
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1455              		.loc 1 214 3 view .LVU385
+ 217:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1456              		.loc 1 217 3 view .LVU386
+ 217:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1457              		.loc 1 217 20 is_stmt 0 view .LVU387
+ 1458 0012 0022     		movs	r2, #0
+ 1459 0014 5A60     		str	r2, [r3, #4]
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1460              		.loc 1 220 3 is_stmt 1 view .LVU388
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1461              		.loc 1 220 39 is_stmt 0 view .LVU389
+ 1462 0016 0268     		ldr	r2, [r0]
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1463              		.loc 1 220 27 view .LVU390
+ 1464 0018 9A60     		str	r2, [r3, #8]
+ 223:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1465              		.loc 1 223 3 is_stmt 1 view .LVU391
+ 223:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1466              		.loc 1 223 12 is_stmt 0 view .LVU392
+ 1467 001a FA20     		movs	r0, #250
+ 1468              	.LVL113:
+ 223:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1469              		.loc 1 223 12 view .LVU393
+ 1470 001c 8000     		lsls	r0, r0, #2
+ 1471 001e FFF7FEFF 		bl	FLASH_WaitForLastOperation
+ 1472              	.LVL114:
+ 1473 0022 051E     		subs	r5, r0, #0
+ 1474              	.LVL115:
+ 225:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 45
+
+
+ 1475              		.loc 1 225 3 is_stmt 1 view .LVU394
+ 225:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1476              		.loc 1 225 6 is_stmt 0 view .LVU395
+ 1477 0024 04D0     		beq	.L109
+ 228:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 1478              		.loc 1 228 5 is_stmt 1 view .LVU396
+ 228:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 1479              		.loc 1 228 5 view .LVU397
+ 1480 0026 0F4B     		ldr	r3, .L113
+ 1481 0028 0022     		movs	r2, #0
+ 1482 002a 1A70     		strb	r2, [r3]
+ 228:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 1483              		.loc 1 228 5 view .LVU398
+ 1484              	.LVL116:
+ 1485              	.L108:
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1486              		.loc 1 256 1 is_stmt 0 view .LVU399
+ 1487 002c 2800     		movs	r0, r5
+ 1488              		@ sp needed
+ 1489              	.LVL117:
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1490              		.loc 1 256 1 view .LVU400
+ 1491 002e 70BD     		pop	{r4, r5, r6, pc}
+ 1492              	.LVL118:
+ 1493              	.L109:
+ 233:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1494              		.loc 1 233 5 is_stmt 1 view .LVU401
+ 1495 0030 0D4A     		ldr	r2, .L113+4
+ 1496 0032 5169     		ldr	r1, [r2, #20]
+ 1497 0034 C023     		movs	r3, #192
+ 1498 0036 9B04     		lsls	r3, r3, #18
+ 1499 0038 0B43     		orrs	r3, r1
+ 1500 003a 5361     		str	r3, [r2, #20]
+ 235:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1501              		.loc 1 235 5 view .LVU402
+ 235:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1502              		.loc 1 235 19 is_stmt 0 view .LVU403
+ 1503 003c 2368     		ldr	r3, [r4]
+ 235:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     {
+ 1504              		.loc 1 235 8 view .LVU404
+ 1505 003e 042B     		cmp	r3, #4
+ 1506 0040 07D0     		beq	.L112
+ 246:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.Page = pEraseInit->Page;
+ 1507              		.loc 1 246 7 is_stmt 1 view .LVU405
+ 246:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.Page = pEraseInit->Page;
+ 1508              		.loc 1 246 41 is_stmt 0 view .LVU406
+ 1509 0042 A268     		ldr	r2, [r4, #8]
+ 246:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****       pFlash.Page = pEraseInit->Page;
+ 1510              		.loc 1 246 29 view .LVU407
+ 1511 0044 074B     		ldr	r3, .L113
+ 1512 0046 5A61     		str	r2, [r3, #20]
+ 247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1513              		.loc 1 247 7 is_stmt 1 view .LVU408
+ 247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1514              		.loc 1 247 31 is_stmt 0 view .LVU409
+ 1515 0048 6068     		ldr	r0, [r4, #4]
+ 1516              	.LVL119:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 46
+
+
+ 247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1517              		.loc 1 247 19 view .LVU410
+ 1518 004a 1861     		str	r0, [r3, #16]
+ 250:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1519              		.loc 1 250 7 is_stmt 1 view .LVU411
+ 1520 004c FFF7FEFF 		bl	FLASH_PageErase
+ 1521              	.LVL120:
+ 1522 0050 ECE7     		b	.L108
+ 1523              	.LVL121:
+ 1524              	.L112:
+ 238:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1525              		.loc 1 238 7 view .LVU412
+ 238:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1526              		.loc 1 238 19 is_stmt 0 view .LVU413
+ 1527 0052 044B     		ldr	r3, .L113
+ 1528 0054 0022     		movs	r2, #0
+ 1529 0056 1A61     		str	r2, [r3, #16]
+ 241:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1530              		.loc 1 241 7 is_stmt 1 view .LVU414
+ 1531 0058 FFF7FEFF 		bl	FLASH_MassErase
+ 1532              	.LVL122:
+ 241:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
+ 1533              		.loc 1 241 7 is_stmt 0 view .LVU415
+ 1534 005c E6E7     		b	.L108
+ 1535              	.LVL123:
+ 1536              	.L111:
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1537              		.loc 1 214 3 discriminator 1 view .LVU416
+ 1538 005e 0225     		movs	r5, #2
+ 1539 0060 E4E7     		b	.L108
+ 1540              	.L114:
+ 1541 0062 C046     		.align	2
+ 1542              	.L113:
+ 1543 0064 00000000 		.word	pFlash
+ 1544 0068 00200240 		.word	1073881088
+ 1545              		.cfi_endproc
+ 1546              	.LFE343:
+ 1548              		.section	.text.FLASH_FlushCaches,"ax",%progbits
+ 1549              		.align	1
+ 1550              		.global	FLASH_FlushCaches
+ 1551              		.syntax unified
+ 1552              		.code	16
+ 1553              		.thumb_func
+ 1555              	FLASH_FlushCaches:
+ 1556              	.LFB353:
+ 510:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Flush instruction cache  */
+ 1557              		.loc 1 510 1 is_stmt 1 view -0
+ 1558              		.cfi_startproc
+ 1559              		@ args = 0, pretend = 0, frame = 0
+ 1560              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1561              		@ link register save eliminated.
+ 512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1562              		.loc 1 512 3 view .LVU418
+ 512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1563              		.loc 1 512 7 is_stmt 0 view .LVU419
+ 1564 0000 0B4B     		ldr	r3, .L118
+ 1565 0002 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 47
+
+
+ 512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
+ 1566              		.loc 1 512 6 view .LVU420
+ 1567 0004 9B05     		lsls	r3, r3, #22
+ 1568 0006 12D5     		bpl	.L115
+ 515:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Reset instruction cache */
+ 1569              		.loc 1 515 5 is_stmt 1 view .LVU421
+ 1570 0008 094B     		ldr	r3, .L118
+ 1571 000a 1A68     		ldr	r2, [r3]
+ 1572 000c 0949     		ldr	r1, .L118+4
+ 1573 000e 0A40     		ands	r2, r1
+ 1574 0010 1A60     		str	r2, [r3]
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable instruction cache */
+ 1575              		.loc 1 517 5 view .LVU422
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable instruction cache */
+ 1576              		.loc 1 517 5 view .LVU423
+ 1577 0012 1968     		ldr	r1, [r3]
+ 1578 0014 8022     		movs	r2, #128
+ 1579 0016 1201     		lsls	r2, r2, #4
+ 1580 0018 0A43     		orrs	r2, r1
+ 1581 001a 1A60     		str	r2, [r3]
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable instruction cache */
+ 1582              		.loc 1 517 5 view .LVU424
+ 1583 001c 1A68     		ldr	r2, [r3]
+ 1584 001e 0649     		ldr	r1, .L118+8
+ 1585 0020 0A40     		ands	r2, r1
+ 1586 0022 1A60     		str	r2, [r3]
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Enable instruction cache */
+ 1587              		.loc 1 517 5 view .LVU425
+ 519:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
+ 1588              		.loc 1 519 5 view .LVU426
+ 1589 0024 1968     		ldr	r1, [r3]
+ 1590 0026 8022     		movs	r2, #128
+ 1591 0028 9200     		lsls	r2, r2, #2
+ 1592 002a 0A43     		orrs	r2, r1
+ 1593 002c 1A60     		str	r2, [r3]
+ 1594              	.L115:
+ 521:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
+ 1595              		.loc 1 521 1 is_stmt 0 view .LVU427
+ 1596              		@ sp needed
+ 1597 002e 7047     		bx	lr
+ 1598              	.L119:
+ 1599              		.align	2
+ 1600              	.L118:
+ 1601 0030 00200240 		.word	1073881088
+ 1602 0034 FFFDFFFF 		.word	-513
+ 1603 0038 FFF7FFFF 		.word	-2049
+ 1604              		.cfi_endproc
+ 1605              	.LFE353:
+ 1607              		.text
+ 1608              	.Letext0:
+ 1609              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 1610              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 1611              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 1612              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 1613              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_flash.h"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 48
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32c0xx_hal_flash_ex.c
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:19     .text.FLASH_MassErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:24     .text.FLASH_MassErase:00000000 FLASH_MassErase
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:45     .text.FLASH_MassErase:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:51     .text.FLASH_OB_WRPConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:56     .text.FLASH_OB_WRPConfig:00000000 FLASH_OB_WRPConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:100    .text.FLASH_OB_WRPConfig:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:105    .text.FLASH_OB_OptrConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:110    .text.FLASH_OB_OptrConfig:00000000 FLASH_OB_OptrConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:155    .text.FLASH_OB_OptrConfig:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:160    .text.FLASH_OB_PCROP1AConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:165    .text.FLASH_OB_PCROP1AConfig:00000000 FLASH_OB_PCROP1AConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:251    .text.FLASH_OB_PCROP1AConfig:00000034 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:256    .text.FLASH_OB_PCROP1BConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:261    .text.FLASH_OB_PCROP1BConfig:00000000 FLASH_OB_PCROP1BConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:303    .text.FLASH_OB_PCROP1BConfig:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:308    .text.FLASH_OB_SecMemConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:313    .text.FLASH_OB_SecMemConfig:00000000 FLASH_OB_SecMemConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:353    .text.FLASH_OB_SecMemConfig:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:359    .text.FLASH_OB_GetWRP:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:364    .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:430    .text.FLASH_OB_GetWRP:00000030 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:435    .text.FLASH_OB_GetRDP:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:440    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:472    .text.FLASH_OB_GetRDP:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:477    .text.FLASH_OB_GetUser:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:482    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:504    .text.FLASH_OB_GetUser:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:510    .text.FLASH_OB_GetPCROP1A:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:515    .text.FLASH_OB_GetPCROP1A:00000000 FLASH_OB_GetPCROP1A
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:590    .text.FLASH_OB_GetPCROP1A:0000003c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:596    .text.FLASH_OB_GetPCROP1B:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:601    .text.FLASH_OB_GetPCROP1B:00000000 FLASH_OB_GetPCROP1B
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:662    .text.FLASH_OB_GetPCROP1B:0000002c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:668    .text.FLASH_OB_GetSecMem:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:673    .text.FLASH_OB_GetSecMem:00000000 FLASH_OB_GetSecMem
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:706    .text.FLASH_OB_GetSecMem:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:711    .text.HAL_FLASHEx_OBProgram:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:717    .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:937    .text.HAL_FLASHEx_OBProgram:000000d4 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:945    .text.HAL_FLASHEx_OBGetConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:951    .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1033   .text.HAL_FLASHEx_OBGetConfig:00000058 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1038   .text.HAL_FLASHEx_EnableDebugger:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1044   .text.HAL_FLASHEx_EnableDebugger:00000000 HAL_FLASHEx_EnableDebugger
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1066   .text.HAL_FLASHEx_EnableDebugger:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1071   .text.HAL_FLASHEx_DisableDebugger:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1077   .text.HAL_FLASHEx_DisableDebugger:00000000 HAL_FLASHEx_DisableDebugger
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1098   .text.HAL_FLASHEx_DisableDebugger:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1104   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1110   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 HAL_FLASHEx_FlashEmptyCheck
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1131   .text.HAL_FLASHEx_FlashEmptyCheck:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1136   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1142   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 HAL_FLASHEx_ForceFlashEmpty
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1172   .text.HAL_FLASHEx_ForceFlashEmpty:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1178   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 $t
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 49
+
+
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1184   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 HAL_FLASHEx_EnableSecMemProtection
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1208   .text.HAL_FLASHEx_EnableSecMemProtection:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1213   .text.FLASH_PageErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1219   .text.FLASH_PageErase:00000000 FLASH_PageErase
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1255   .text.FLASH_PageErase:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1261   .text.HAL_FLASHEx_Erase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1267   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1415   .text.HAL_FLASHEx_Erase:00000078 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1421   .text.HAL_FLASHEx_Erase_IT:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1427   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1543   .text.HAL_FLASHEx_Erase_IT:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1549   .text.FLASH_FlushCaches:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1555   .text.FLASH_FlushCaches:00000000 FLASH_FlushCaches
+C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1601   .text.FLASH_FlushCaches:00000030 $d
+
+UNDEFINED SYMBOLS
+FLASH_WaitForLastOperation
+pFlash

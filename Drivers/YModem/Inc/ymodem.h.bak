@@ -1,0 +1,60 @@
+#ifndef __YMODEM_H__
+#define __YMODEM_H__
+
+#include "main.h"
+#include <stdint.h>
+#include <stdbool.h>
+
+/* 减少缓冲区大小以节省RAM */
+#define YMODEM_PACKET_SIZE      128      /* 128字节包，而不是1024 */
+#define YMODEM_HEADER_SIZE      3
+#define YMODEM_OVERHEAD_SIZE    5
+
+/* 协议字符定义 */
+#define YMODEM_SOH              0x01
+#define YMODEM_STX              0x02
+#define YMODEM_EOT              0x04
+#define YMODEM_ACK              0x06
+#define YMODEM_NAK              0x15
+#define YMODEM_CAN              0x18
+#define YMODEM_C                0x43
+
+/* 错误代码 */
+typedef enum {
+    YMODEM_OK = 0,
+    YMODEM_ERROR,
+    YMODEM_TIMEOUT,
+    YMODEM_CANCEL,
+    YMODEM_END
+} ymodem_status_t;
+
+/* 流式Flash写回调 - 每次写入小块数据 */
+typedef int (*ymodem_flash_write_t)(uint32_t addr, const uint8_t *data, uint32_t len);
+
+/* 简化的YModem控制结构体 */
+typedef struct {
+    UART_HandleTypeDef *huart;
+    ymodem_flash_write_t flash_write;  /* Flash写回调 */
+    
+    /* 文件信息（使用较小缓冲区） */
+    char filename[64];           /* 缩短文件名缓冲区 */
+    uint32_t filesize;
+    uint32_t current_addr;        /* 当前写入地址 */
+    uint16_t bytes_received;      /* 当前包已接收字节数 */
+    uint8_t packet_number;        /* 当前包序号 */
+    bool receiving;
+    
+    /* 状态机状态 */
+    uint8_t state;
+    uint8_t expected_packet;
+    
+} ymodem_t;
+
+/* 函数声明 */
+ymodem_status_t ymodem_init(ymodem_t *ymodem, UART_HandleTypeDef *huart);
+ymodem_status_t ymodem_receive_stream(ymodem_t *ymodem, uint32_t flash_addr);
+ymodem_status_t ymodem_process_byte(ymodem_t *ymodem, uint8_t data);
+void ymodem_set_flash_handler(ymodem_t *ymodem, ymodem_flash_write_t write_func);
+void ymodem_cancel(ymodem_t *ymodem);
+
+#endif /* __YMODEM_H__ */

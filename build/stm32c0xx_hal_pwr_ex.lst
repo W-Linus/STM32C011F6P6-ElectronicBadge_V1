@@ -1,0 +1,1497 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32c0xx_hal_pwr_ex.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c"
+  18              		.section	.text.HAL_PWREx_EnableInternalWakeUpLine,"ax",%progbits
+  19              		.align	1
+  20              		.global	HAL_PWREx_EnableInternalWakeUpLine
+  21              		.syntax unified
+  22              		.code	16
+  23              		.thumb_func
+  25              	HAL_PWREx_EnableInternalWakeUpLine:
+  26              	.LFB342:
+   1:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+   2:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ******************************************************************************
+   3:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @file    stm32c0xx_hal_pwr_ex.c
+   4:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @author  MCD Application Team
+   5:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief   Extended PWR HAL module driver.
+   6:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *          This file provides firmware functions to manage the following
+   7:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *          functionalities of the Power Controller (PWR) peripheral:
+   8:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           + Extended Initialization and de-initialization functions
+   9:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           + Extended Peripheral Control functions
+  10:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+  11:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ******************************************************************************
+  12:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @attention
+  13:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+  14:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * Copyright (c) 2022 STMicroelectronics.
+  15:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * All rights reserved.
+  16:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+  17:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  18:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * in the root directory of this software component.
+  19:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  20:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+  21:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ******************************************************************************
+  22:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  23:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  24:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Includes ------------------------------------------------------------------*/
+  25:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #include "stm32c0xx_hal.h"
+  26:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  27:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup STM32C0xx_HAL_Driver
+  28:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+  29:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  30:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  31:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup PWREx
+  32:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 2
+
+
+  33:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  34:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  35:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #ifdef HAL_PWR_MODULE_ENABLED
+  36:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  37:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Private typedef -----------------------------------------------------------*/
+  38:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Private define ------------------------------------------------------------*/
+  39:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @defgroup PWR_Extended_Private_Defines PWR Extended Private Defines
+  40:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+  41:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  42:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  43:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @defgroup PWREx_Gpio_Pin_Number  PWREx Gpio Pin Number
+  44:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+  45:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  46:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #define PWR_GPIO_PIN_NB                     16u  /*!< Number of gpio pin in bank */
+  47:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+  48:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @}
+  49:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  50:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  51:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+  52:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @}
+  53:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  54:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  55:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Private macro -------------------------------------------------------------*/
+  56:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Private variables ---------------------------------------------------------*/
+  57:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Private function prototypes -----------------------------------------------*/
+  58:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /* Exported functions --------------------------------------------------------*/
+  59:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup PWREx_Exported_Functions PWR Extended Exported Functions
+  60:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+  61:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  62:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  63:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup PWREx_Exported_Functions_Group1 Extended Peripheral Control functions
+  64:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *  @brief   Extended Peripheral Control functions
+  65:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+  66:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** @verbatim
+  67:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****  ===============================================================================
+  68:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ##### Extended Peripheral Initialization and de-initialization functions #####
+  69:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****  ===============================================================================
+  70:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     [..]
+  71:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  72:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** @endverbatim
+  73:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+  74:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  75:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  76:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (PWR_PVM_SUPPORT)
+  77:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+  78:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief Enable the Power Voltage Monitoring for USB peripheral (power domain Vddio2)
+  79:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+  80:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+  81:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_EnablePVMUSB(void)
+  82:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+  83:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   SET_BIT(PWR->CR2, PWR_CR2_PVM_VDDIO2_0);
+  84:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+  85:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  86:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+  87:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief Disable the Power Voltage Monitoring for USB peripheral (power domain Vddio2)
+  88:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+  89:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 3
+
+
+  90:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisablePVMUSB(void)
+  91:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+  92:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   CLEAR_BIT(PWR->CR2, PWR_CR2_PVM_VDDIO2_0);
+  93:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+  94:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+  95:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+  96:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief Configure the Peripheral Voltage Monitoring (PVM).
+  97:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param sConfigPVM: pointer to a PWR_PVMTypeDef structure that contains the
+  98:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *        PVM configuration information.
+  99:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note The API configures a single PVM according to the information contained
+ 100:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *       in the input structure. To configure several PVMs, the API must be singly
+ 101:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *       called for each PVM used.
+ 102:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note Refer to the electrical characteristics of your device datasheet for
+ 103:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         more details about the voltage thresholds corresponding to each
+ 104:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         detection level and to each monitored supply.
+ 105:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval HAL status
+ 106:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 107:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_ConfigPVM(PWR_PVMTypeDef *sConfigPVM)
+ 108:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 109:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 110:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 111:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Check the parameters */
+ 112:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_PVM_TYPE(sConfigPVM->PVMType));
+ 113:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_PVM_MODE(sConfigPVM->Mode));
+ 114:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 115:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Configure EXTI 34 interrupts if so required:
+ 116:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****      scan through PVMType to detect which PVMx is set and
+ 117:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****      configure the corresponding EXTI line accordingly. */
+ 118:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   switch (sConfigPVM->PVMType)
+ 119:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 120:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_PVM_USB:
+ 121:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       /* Clear any previous config. Keep it clear if no event or IT mode is selected */
+ 122:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       __HAL_PWR_PVM_EXTI_DISABLE_EVENT();
+ 123:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       __HAL_PWR_PVM_EXTI_DISABLE_IT();
+ 124:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       __HAL_PWR_PVM_EXTI_DISABLE_FALLING_EDGE();
+ 125:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       __HAL_PWR_PVM_EXTI_DISABLE_RISING_EDGE();
+ 126:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 127:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       /* Configure interrupt mode */
+ 128:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       if ((sConfigPVM->Mode & PVM_MODE_IT) == PVM_MODE_IT)
+ 129:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       {
+ 130:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****         __HAL_PWR_PVM_EXTI_ENABLE_IT();
+ 131:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       }
+ 132:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 133:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       /* Configure event mode */
+ 134:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       if ((sConfigPVM->Mode & PVM_MODE_EVT) == PVM_MODE_EVT)
+ 135:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       {
+ 136:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****         __HAL_PWR_PVM_EXTI_ENABLE_EVENT();
+ 137:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       }
+ 138:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 139:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       /* Configure the edge */
+ 140:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       if ((sConfigPVM->Mode & PVM_RISING_EDGE) == PVM_RISING_EDGE)
+ 141:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       {
+ 142:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****         __HAL_PWR_PVM_EXTI_ENABLE_RISING_EDGE();
+ 143:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       }
+ 144:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 145:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       if ((sConfigPVM->Mode & PVM_FALLING_EDGE) == PVM_FALLING_EDGE)
+ 146:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 4
+
+
+ 147:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****         __HAL_PWR_PVM_EXTI_ENABLE_FALLING_EDGE();
+ 148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       }
+ 149:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 150:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 151:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     default:
+ 152:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       status = HAL_ERROR;
+ 153:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   }
+ 155:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 156:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return status;
+ 157:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 158:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* PWR_PVM_SUPPORT */
+ 159:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 160:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable Internal Wake-up Line.
+ 161:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 162:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 163:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_EnableInternalWakeUpLine(void)
+ 164:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+  27              		.loc 1 164 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		@ link register save eliminated.
+ 165:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   SET_BIT(PWR->CR3, PWR_CR3_EIWUL);
+  32              		.loc 1 165 3 view .LVU1
+  33 0000 034A     		ldr	r2, .L2
+  34 0002 9168     		ldr	r1, [r2, #8]
+  35 0004 8023     		movs	r3, #128
+  36 0006 1B02     		lsls	r3, r3, #8
+  37 0008 0B43     		orrs	r3, r1
+  38 000a 9360     		str	r3, [r2, #8]
+ 166:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+  39              		.loc 1 166 1 is_stmt 0 view .LVU2
+  40              		@ sp needed
+  41 000c 7047     		bx	lr
+  42              	.L3:
+  43 000e C046     		.align	2
+  44              	.L2:
+  45 0010 00700040 		.word	1073770496
+  46              		.cfi_endproc
+  47              	.LFE342:
+  49              		.section	.text.HAL_PWREx_DisableInternalWakeUpLine,"ax",%progbits
+  50              		.align	1
+  51              		.global	HAL_PWREx_DisableInternalWakeUpLine
+  52              		.syntax unified
+  53              		.code	16
+  54              		.thumb_func
+  56              	HAL_PWREx_DisableInternalWakeUpLine:
+  57              	.LFB343:
+ 167:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 168:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 169:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 170:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Disable Internal Wake-up Line.
+ 171:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 172:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 173:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisableInternalWakeUpLine(void)
+ 174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 5
+
+
+  58              		.loc 1 174 1 is_stmt 1 view -0
+  59              		.cfi_startproc
+  60              		@ args = 0, pretend = 0, frame = 0
+  61              		@ frame_needed = 0, uses_anonymous_args = 0
+  62              		@ link register save eliminated.
+ 175:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   CLEAR_BIT(PWR->CR3, PWR_CR3_EIWUL);
+  63              		.loc 1 175 3 view .LVU4
+  64 0000 024A     		ldr	r2, .L5
+  65 0002 9368     		ldr	r3, [r2, #8]
+  66 0004 0249     		ldr	r1, .L5+4
+  67 0006 0B40     		ands	r3, r1
+  68 0008 9360     		str	r3, [r2, #8]
+ 176:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+  69              		.loc 1 176 1 is_stmt 0 view .LVU5
+  70              		@ sp needed
+  71 000a 7047     		bx	lr
+  72              	.L6:
+  73              		.align	2
+  74              	.L5:
+  75 000c 00700040 		.word	1073770496
+  76 0010 FF7FFFFF 		.word	-32769
+  77              		.cfi_endproc
+  78              	.LFE343:
+  80              		.section	.text.HAL_PWREx_EnableGPIOPullUp,"ax",%progbits
+  81              		.align	1
+  82              		.global	HAL_PWREx_EnableGPIOPullUp
+  83              		.syntax unified
+  84              		.code	16
+  85              		.thumb_func
+  87              	HAL_PWREx_EnableGPIOPullUp:
+  88              	.LVL0:
+  89              	.LFB344:
+ 177:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 178:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 179:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 180:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable GPIO pull-up state in Standby and Shutdown modes.
+ 181:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Set the relevant PUy bit of PWR_PUCRx register to configure the I/O in
+ 182:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         pull-up state in Standby and Shutdown modes.
+ 183:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   This state is effective in Standby and Shutdown modes only if APC bit
+ 184:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         is set through HAL_PWREx_EnablePullUpPullDownConfig() API.
+ 185:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   The configuration is lost when exiting the Shutdown mode due to the
+ 186:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         power-on reset, maintained when exiting the Standby mode.
+ 187:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   To avoid any conflict at Standby and Shutdown modes exits, the corresponding
+ 188:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PDy bit of PWR_PDCRx register is cleared unless it is reserved.
+ 189:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIO Specify the IO port. This parameter can be PWR_GPIO_A, ..., PWR_GPIO_F
+ 190:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         to select the GPIO peripheral.
+ 191:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIONumber Specify the I/O pins numbers.
+ 192:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         This parameter can be one of the following values:
+ 193:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_GPIO_BIT_0, ..., PWR_GPIO_BIT_15 (except for ports where less
+ 194:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         I/O pins are available) or the logical OR of several of them to set
+ 195:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         several bits for a given port in a single API call.
+ 196:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval HAL Status
+ 197:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 198:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_EnableGPIOPullUp(uint32_t GPIO, uint32_t GPIONumber)
+ 199:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+  90              		.loc 1 199 1 is_stmt 1 view -0
+  91              		.cfi_startproc
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 6
+
+
+  92              		@ args = 0, pretend = 0, frame = 0
+  93              		@ frame_needed = 0, uses_anonymous_args = 0
+  94              		@ link register save eliminated.
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+  95              		.loc 1 200 3 view .LVU7
+ 201:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 202:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO(GPIO));
+  96              		.loc 1 202 3 view .LVU8
+ 203:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO_BIT_NUMBER(GPIONumber));
+  97              		.loc 1 203 3 view .LVU9
+ 204:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   switch (GPIO)
+  98              		.loc 1 205 3 view .LVU10
+  99 0000 0228     		cmp	r0, #2
+ 100 0002 25D0     		beq	.L8
+ 101 0004 0ED8     		bhi	.L9
+ 102 0006 0028     		cmp	r0, #0
+ 103 0008 19D0     		beq	.L10
+ 104 000a 0128     		cmp	r0, #1
+ 105 000c 08D1     		bne	.L14
+ 206:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 207:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_A:
+ 208:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PUCRA, GPIONumber);
+ 209:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRA, GPIONumber);
+ 210:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 211:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 212:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_B:
+ 213:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PUCRB, GPIONumber);
+ 106              		.loc 1 213 7 view .LVU11
+ 107 000e 154B     		ldr	r3, .L16
+ 108 0010 9A6A     		ldr	r2, [r3, #40]
+ 109 0012 0A43     		orrs	r2, r1
+ 110 0014 9A62     		str	r2, [r3, #40]
+ 214:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRB, GPIONumber);
+ 111              		.loc 1 214 7 view .LVU12
+ 112 0016 DA6A     		ldr	r2, [r3, #44]
+ 113 0018 8A43     		bics	r2, r1
+ 114 001a DA62     		str	r2, [r3, #44]
+ 215:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 115              		.loc 1 215 7 view .LVU13
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 116              		.loc 1 200 21 is_stmt 0 view .LVU14
+ 117 001c 0020     		movs	r0, #0
+ 118              	.LVL1:
+ 119              		.loc 1 215 7 view .LVU15
+ 120 001e 16E0     		b	.L12
+ 121              	.LVL2:
+ 122              	.L14:
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 123              		.loc 1 205 3 view .LVU16
+ 124 0020 0120     		movs	r0, #1
+ 125              	.LVL3:
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 126              		.loc 1 205 3 view .LVU17
+ 127 0022 14E0     		b	.L12
+ 128              	.LVL4:
+ 129              	.L9:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 7
+
+
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 130              		.loc 1 205 3 view .LVU18
+ 131 0024 0528     		cmp	r0, #5
+ 132 0026 08D1     		bne	.L15
+ 216:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 217:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_C:
+ 218:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PUCRC, GPIONumber);
+ 219:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRC, GPIONumber);
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 221:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 222:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_D:
+ 223:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PUCRD, GPIONumber);
+ 224:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRD, GPIONumber);
+ 225:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 226:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* GPIOD */
+ 227:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_F:
+ 228:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PUCRF, GPIONumber);
+ 133              		.loc 1 228 7 is_stmt 1 view .LVU19
+ 134 0028 0E4B     		ldr	r3, .L16
+ 135 002a 9A6C     		ldr	r2, [r3, #72]
+ 136 002c 0A43     		orrs	r2, r1
+ 137 002e 9A64     		str	r2, [r3, #72]
+ 229:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRF, GPIONumber);
+ 138              		.loc 1 229 7 view .LVU20
+ 139 0030 DA6C     		ldr	r2, [r3, #76]
+ 140 0032 8A43     		bics	r2, r1
+ 141 0034 DA64     		str	r2, [r3, #76]
+ 230:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 142              		.loc 1 230 7 view .LVU21
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 143              		.loc 1 200 21 is_stmt 0 view .LVU22
+ 144 0036 0020     		movs	r0, #0
+ 145              	.LVL5:
+ 146              		.loc 1 230 7 view .LVU23
+ 147 0038 09E0     		b	.L12
+ 148              	.LVL6:
+ 149              	.L15:
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 150              		.loc 1 205 3 view .LVU24
+ 151 003a 0120     		movs	r0, #1
+ 152              	.LVL7:
+ 205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 153              		.loc 1 205 3 view .LVU25
+ 154 003c 07E0     		b	.L12
+ 155              	.LVL8:
+ 156              	.L10:
+ 208:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRA, GPIONumber);
+ 157              		.loc 1 208 7 is_stmt 1 view .LVU26
+ 158 003e 094B     		ldr	r3, .L16
+ 159 0040 1A6A     		ldr	r2, [r3, #32]
+ 160 0042 0A43     		orrs	r2, r1
+ 161 0044 1A62     		str	r2, [r3, #32]
+ 209:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 162              		.loc 1 209 7 view .LVU27
+ 163 0046 5A6A     		ldr	r2, [r3, #36]
+ 164 0048 8A43     		bics	r2, r1
+ 165 004a 5A62     		str	r2, [r3, #36]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 8
+
+
+ 210:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 166              		.loc 1 210 7 view .LVU28
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 167              		.loc 1 200 21 is_stmt 0 view .LVU29
+ 168 004c 0020     		movs	r0, #0
+ 169              	.LVL9:
+ 170              	.L12:
+ 231:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 232:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     default:
+ 233:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       status = HAL_ERROR;
+ 234:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 235:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   }
+ 236:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 237:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return status;
+ 171              		.loc 1 237 3 is_stmt 1 view .LVU30
+ 238:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 172              		.loc 1 238 1 is_stmt 0 view .LVU31
+ 173              		@ sp needed
+ 174 004e 7047     		bx	lr
+ 175              	.LVL10:
+ 176              	.L8:
+ 218:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRC, GPIONumber);
+ 177              		.loc 1 218 7 is_stmt 1 view .LVU32
+ 178 0050 044B     		ldr	r3, .L16
+ 179 0052 1A6B     		ldr	r2, [r3, #48]
+ 180 0054 0A43     		orrs	r2, r1
+ 181 0056 1A63     		str	r2, [r3, #48]
+ 219:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 182              		.loc 1 219 7 view .LVU33
+ 183 0058 5A6B     		ldr	r2, [r3, #52]
+ 184 005a 8A43     		bics	r2, r1
+ 185 005c 5A63     		str	r2, [r3, #52]
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 186              		.loc 1 220 7 view .LVU34
+ 200:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 187              		.loc 1 200 21 is_stmt 0 view .LVU35
+ 188 005e 0020     		movs	r0, #0
+ 189              	.LVL11:
+ 220:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 190              		.loc 1 220 7 view .LVU36
+ 191 0060 F5E7     		b	.L12
+ 192              	.L17:
+ 193 0062 C046     		.align	2
+ 194              	.L16:
+ 195 0064 00700040 		.word	1073770496
+ 196              		.cfi_endproc
+ 197              	.LFE344:
+ 199              		.section	.text.HAL_PWREx_DisableGPIOPullUp,"ax",%progbits
+ 200              		.align	1
+ 201              		.global	HAL_PWREx_DisableGPIOPullUp
+ 202              		.syntax unified
+ 203              		.code	16
+ 204              		.thumb_func
+ 206              	HAL_PWREx_DisableGPIOPullUp:
+ 207              	.LVL12:
+ 208              	.LFB345:
+ 239:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 9
+
+
+ 240:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 241:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 242:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Disable GPIO pull-up state in Standby mode and Shutdown modes.
+ 243:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Reset the relevant PUy bit of PWR_PUCRx register used to configure the I/O
+ 244:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         in pull-up state in Standby and Shutdown modes.
+ 245:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIO Specifies the IO port. This parameter can be PWR_GPIO_A, ..., PWR_GPIO_F
+ 246:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         to select the GPIO peripheral.
+ 247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIONumber Specify the I/O pins numbers.
+ 248:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         This parameter can be one of the following values:
+ 249:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_GPIO_BIT_0, ..., PWR_GPIO_BIT_15 (except for ports where less
+ 250:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         I/O pins are available) or the logical OR of several of them to reset
+ 251:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         several bits for a given port in a single API call.
+ 252:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval HAL Status
+ 253:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 254:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_DisableGPIOPullUp(uint32_t GPIO, uint32_t GPIONumber)
+ 255:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 209              		.loc 1 255 1 is_stmt 1 view -0
+ 210              		.cfi_startproc
+ 211              		@ args = 0, pretend = 0, frame = 0
+ 212              		@ frame_needed = 0, uses_anonymous_args = 0
+ 213              		@ link register save eliminated.
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 214              		.loc 1 256 3 view .LVU38
+ 257:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 258:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO(GPIO));
+ 215              		.loc 1 258 3 view .LVU39
+ 259:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO_BIT_NUMBER(GPIONumber));
+ 216              		.loc 1 259 3 view .LVU40
+ 260:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   switch (GPIO)
+ 217              		.loc 1 261 3 view .LVU41
+ 218 0000 0228     		cmp	r0, #2
+ 219 0002 1CD0     		beq	.L19
+ 220 0004 0BD8     		bhi	.L20
+ 221 0006 0028     		cmp	r0, #0
+ 222 0008 13D0     		beq	.L21
+ 223 000a 0128     		cmp	r0, #1
+ 224 000c 05D1     		bne	.L25
+ 262:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 263:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_A:
+ 264:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRA, GPIONumber);
+ 265:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 266:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 267:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_B:
+ 268:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRB, GPIONumber);
+ 225              		.loc 1 268 7 view .LVU42
+ 226 000e 0F4A     		ldr	r2, .L27
+ 227 0010 936A     		ldr	r3, [r2, #40]
+ 228 0012 8B43     		bics	r3, r1
+ 229 0014 9362     		str	r3, [r2, #40]
+ 269:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 230              		.loc 1 269 7 view .LVU43
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 231              		.loc 1 256 21 is_stmt 0 view .LVU44
+ 232 0016 0020     		movs	r0, #0
+ 233              	.LVL13:
+ 234              		.loc 1 269 7 view .LVU45
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 10
+
+
+ 235 0018 10E0     		b	.L23
+ 236              	.LVL14:
+ 237              	.L25:
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 238              		.loc 1 261 3 view .LVU46
+ 239 001a 0120     		movs	r0, #1
+ 240              	.LVL15:
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 241              		.loc 1 261 3 view .LVU47
+ 242 001c 0EE0     		b	.L23
+ 243              	.LVL16:
+ 244              	.L20:
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 245              		.loc 1 261 3 view .LVU48
+ 246 001e 0528     		cmp	r0, #5
+ 247 0020 05D1     		bne	.L26
+ 270:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 271:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_C:
+ 272:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRC, GPIONumber);
+ 273:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 274:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 275:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_D:
+ 276:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRD, GPIONumber);
+ 277:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 278:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* GPIOD */
+ 279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_F:
+ 280:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRF, GPIONumber);
+ 248              		.loc 1 280 7 is_stmt 1 view .LVU49
+ 249 0022 0A4A     		ldr	r2, .L27
+ 250 0024 936C     		ldr	r3, [r2, #72]
+ 251 0026 8B43     		bics	r3, r1
+ 252 0028 9364     		str	r3, [r2, #72]
+ 281:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 253              		.loc 1 281 7 view .LVU50
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 254              		.loc 1 256 21 is_stmt 0 view .LVU51
+ 255 002a 0020     		movs	r0, #0
+ 256              	.LVL17:
+ 257              		.loc 1 281 7 view .LVU52
+ 258 002c 06E0     		b	.L23
+ 259              	.LVL18:
+ 260              	.L26:
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 261              		.loc 1 261 3 view .LVU53
+ 262 002e 0120     		movs	r0, #1
+ 263              	.LVL19:
+ 261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 264              		.loc 1 261 3 view .LVU54
+ 265 0030 04E0     		b	.L23
+ 266              	.LVL20:
+ 267              	.L21:
+ 264:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 268              		.loc 1 264 7 is_stmt 1 view .LVU55
+ 269 0032 064A     		ldr	r2, .L27
+ 270 0034 136A     		ldr	r3, [r2, #32]
+ 271 0036 8B43     		bics	r3, r1
+ 272 0038 1362     		str	r3, [r2, #32]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 11
+
+
+ 265:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 273              		.loc 1 265 7 view .LVU56
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 274              		.loc 1 256 21 is_stmt 0 view .LVU57
+ 275 003a 0020     		movs	r0, #0
+ 276              	.LVL21:
+ 277              	.L23:
+ 282:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 283:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     default:
+ 284:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       status = HAL_ERROR;
+ 285:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 286:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   }
+ 287:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 288:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return status;
+ 278              		.loc 1 288 3 is_stmt 1 view .LVU58
+ 289:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 279              		.loc 1 289 1 is_stmt 0 view .LVU59
+ 280              		@ sp needed
+ 281 003c 7047     		bx	lr
+ 282              	.LVL22:
+ 283              	.L19:
+ 272:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 284              		.loc 1 272 7 is_stmt 1 view .LVU60
+ 285 003e 034A     		ldr	r2, .L27
+ 286 0040 136B     		ldr	r3, [r2, #48]
+ 287 0042 8B43     		bics	r3, r1
+ 288 0044 1363     		str	r3, [r2, #48]
+ 273:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 289              		.loc 1 273 7 view .LVU61
+ 256:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 290              		.loc 1 256 21 is_stmt 0 view .LVU62
+ 291 0046 0020     		movs	r0, #0
+ 292              	.LVL23:
+ 273:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 293              		.loc 1 273 7 view .LVU63
+ 294 0048 F8E7     		b	.L23
+ 295              	.L28:
+ 296 004a C046     		.align	2
+ 297              	.L27:
+ 298 004c 00700040 		.word	1073770496
+ 299              		.cfi_endproc
+ 300              	.LFE345:
+ 302              		.section	.text.HAL_PWREx_EnableGPIOPullDown,"ax",%progbits
+ 303              		.align	1
+ 304              		.global	HAL_PWREx_EnableGPIOPullDown
+ 305              		.syntax unified
+ 306              		.code	16
+ 307              		.thumb_func
+ 309              	HAL_PWREx_EnableGPIOPullDown:
+ 310              	.LVL24:
+ 311              	.LFB346:
+ 290:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 291:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 292:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 293:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable GPIO pull-down state in Standby and Shutdown modes.
+ 294:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Set the relevant PDy bit of PWR_PDCRx register to configure the I/O in
+ 295:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         pull-down state in Standby and Shutdown modes.
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 12
+
+
+ 296:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   This state is effective in Standby and Shutdown modes only if APC bit
+ 297:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         is set through HAL_PWREx_EnablePullUpPullDownConfig() API.
+ 298:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   The configuration is lost when exiting the Shutdown mode due to the
+ 299:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         power-on reset, maintained when exiting the Standby mode.
+ 300:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   To avoid any conflict at Standby and Shutdown modes exits, the corresponding
+ 301:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PUy bit of PWR_PUCRx register is cleared unless it is reserved.
+ 302:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIO Specify the IO port. This parameter can be PWR_GPIO_A..PWR_GPIO_F
+ 303:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         to select the GPIO peripheral.
+ 304:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIONumber Specify the I/O pins numbers.
+ 305:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         This parameter can be one of the following values:
+ 306:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_GPIO_BIT_0, ..., PWR_GPIO_BIT_15 (except for ports where less
+ 307:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         I/O pins are available) or the logical OR of several of them to set
+ 308:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         several bits for a given port in a single API call.
+ 309:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval HAL Status
+ 310:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 311:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_EnableGPIOPullDown(uint32_t GPIO, uint32_t GPIONumber)
+ 312:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 312              		.loc 1 312 1 is_stmt 1 view -0
+ 313              		.cfi_startproc
+ 314              		@ args = 0, pretend = 0, frame = 0
+ 315              		@ frame_needed = 0, uses_anonymous_args = 0
+ 316              		@ link register save eliminated.
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 317              		.loc 1 313 3 view .LVU65
+ 314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 315:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO(GPIO));
+ 318              		.loc 1 315 3 view .LVU66
+ 316:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO_BIT_NUMBER(GPIONumber));
+ 319              		.loc 1 316 3 view .LVU67
+ 317:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   switch (GPIO)
+ 320              		.loc 1 318 3 view .LVU68
+ 321 0000 0228     		cmp	r0, #2
+ 322 0002 25D0     		beq	.L30
+ 323 0004 0ED8     		bhi	.L31
+ 324 0006 0028     		cmp	r0, #0
+ 325 0008 19D0     		beq	.L32
+ 326 000a 0128     		cmp	r0, #1
+ 327 000c 08D1     		bne	.L36
+ 319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 320:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_A:
+ 321:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PDCRA, GPIONumber);
+ 322:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRA, GPIONumber);
+ 323:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 324:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 325:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_B:
+ 326:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PDCRB, GPIONumber);
+ 328              		.loc 1 326 7 view .LVU69
+ 329 000e 154B     		ldr	r3, .L38
+ 330 0010 DA6A     		ldr	r2, [r3, #44]
+ 331 0012 0A43     		orrs	r2, r1
+ 332 0014 DA62     		str	r2, [r3, #44]
+ 327:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRB, GPIONumber);
+ 333              		.loc 1 327 7 view .LVU70
+ 334 0016 9A6A     		ldr	r2, [r3, #40]
+ 335 0018 8A43     		bics	r2, r1
+ 336 001a 9A62     		str	r2, [r3, #40]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 13
+
+
+ 328:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 337              		.loc 1 328 7 view .LVU71
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 338              		.loc 1 313 21 is_stmt 0 view .LVU72
+ 339 001c 0020     		movs	r0, #0
+ 340              	.LVL25:
+ 341              		.loc 1 328 7 view .LVU73
+ 342 001e 16E0     		b	.L34
+ 343              	.LVL26:
+ 344              	.L36:
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 345              		.loc 1 318 3 view .LVU74
+ 346 0020 0120     		movs	r0, #1
+ 347              	.LVL27:
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 348              		.loc 1 318 3 view .LVU75
+ 349 0022 14E0     		b	.L34
+ 350              	.LVL28:
+ 351              	.L31:
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 352              		.loc 1 318 3 view .LVU76
+ 353 0024 0528     		cmp	r0, #5
+ 354 0026 08D1     		bne	.L37
+ 329:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 330:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_C:
+ 331:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PDCRC, GPIONumber);
+ 332:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRC, GPIONumber);
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 334:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 335:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_D:
+ 336:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PDCRD, GPIONumber);
+ 337:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRD, GPIONumber);
+ 338:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 339:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* GPIOD */
+ 340:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_F:
+ 341:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       SET_BIT(PWR->PDCRF, GPIONumber);
+ 355              		.loc 1 341 7 is_stmt 1 view .LVU77
+ 356 0028 0E4B     		ldr	r3, .L38
+ 357 002a DA6C     		ldr	r2, [r3, #76]
+ 358 002c 0A43     		orrs	r2, r1
+ 359 002e DA64     		str	r2, [r3, #76]
+ 342:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRF, GPIONumber);
+ 360              		.loc 1 342 7 view .LVU78
+ 361 0030 9A6C     		ldr	r2, [r3, #72]
+ 362 0032 8A43     		bics	r2, r1
+ 363 0034 9A64     		str	r2, [r3, #72]
+ 343:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 364              		.loc 1 343 7 view .LVU79
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 365              		.loc 1 313 21 is_stmt 0 view .LVU80
+ 366 0036 0020     		movs	r0, #0
+ 367              	.LVL29:
+ 368              		.loc 1 343 7 view .LVU81
+ 369 0038 09E0     		b	.L34
+ 370              	.LVL30:
+ 371              	.L37:
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 14
+
+
+ 372              		.loc 1 318 3 view .LVU82
+ 373 003a 0120     		movs	r0, #1
+ 374              	.LVL31:
+ 318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 375              		.loc 1 318 3 view .LVU83
+ 376 003c 07E0     		b	.L34
+ 377              	.LVL32:
+ 378              	.L32:
+ 321:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRA, GPIONumber);
+ 379              		.loc 1 321 7 is_stmt 1 view .LVU84
+ 380 003e 094B     		ldr	r3, .L38
+ 381 0040 5A6A     		ldr	r2, [r3, #36]
+ 382 0042 0A43     		orrs	r2, r1
+ 383 0044 5A62     		str	r2, [r3, #36]
+ 322:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 384              		.loc 1 322 7 view .LVU85
+ 385 0046 1A6A     		ldr	r2, [r3, #32]
+ 386 0048 8A43     		bics	r2, r1
+ 387 004a 1A62     		str	r2, [r3, #32]
+ 323:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 388              		.loc 1 323 7 view .LVU86
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 389              		.loc 1 313 21 is_stmt 0 view .LVU87
+ 390 004c 0020     		movs	r0, #0
+ 391              	.LVL33:
+ 392              	.L34:
+ 344:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 345:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     default:
+ 346:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       status = HAL_ERROR;
+ 347:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 348:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   }
+ 349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 350:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return status;
+ 393              		.loc 1 350 3 is_stmt 1 view .LVU88
+ 351:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 394              		.loc 1 351 1 is_stmt 0 view .LVU89
+ 395              		@ sp needed
+ 396 004e 7047     		bx	lr
+ 397              	.LVL34:
+ 398              	.L30:
+ 331:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PUCRC, GPIONumber);
+ 399              		.loc 1 331 7 is_stmt 1 view .LVU90
+ 400 0050 044B     		ldr	r3, .L38
+ 401 0052 5A6B     		ldr	r2, [r3, #52]
+ 402 0054 0A43     		orrs	r2, r1
+ 403 0056 5A63     		str	r2, [r3, #52]
+ 332:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 404              		.loc 1 332 7 view .LVU91
+ 405 0058 1A6B     		ldr	r2, [r3, #48]
+ 406 005a 8A43     		bics	r2, r1
+ 407 005c 1A63     		str	r2, [r3, #48]
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 408              		.loc 1 333 7 view .LVU92
+ 313:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 409              		.loc 1 313 21 is_stmt 0 view .LVU93
+ 410 005e 0020     		movs	r0, #0
+ 411              	.LVL35:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 15
+
+
+ 333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 412              		.loc 1 333 7 view .LVU94
+ 413 0060 F5E7     		b	.L34
+ 414              	.L39:
+ 415 0062 C046     		.align	2
+ 416              	.L38:
+ 417 0064 00700040 		.word	1073770496
+ 418              		.cfi_endproc
+ 419              	.LFE346:
+ 421              		.section	.text.HAL_PWREx_DisableGPIOPullDown,"ax",%progbits
+ 422              		.align	1
+ 423              		.global	HAL_PWREx_DisableGPIOPullDown
+ 424              		.syntax unified
+ 425              		.code	16
+ 426              		.thumb_func
+ 428              	HAL_PWREx_DisableGPIOPullDown:
+ 429              	.LVL36:
+ 430              	.LFB347:
+ 352:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 353:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 354:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 355:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Disable GPIO pull-down state in Standby and Shutdown modes.
+ 356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Reset the relevant PDy bit of PWR_PDCRx register used to configure the I/O
+ 357:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         in pull-down state in Standby and Shutdown modes.
+ 358:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIO Specifies the IO port. This parameter can be PWR_GPIO_A..PWR_GPIO_F
+ 359:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         to select the GPIO peripheral.
+ 360:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  GPIONumber Specify the I/O pins numbers.
+ 361:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         This parameter can be one of the following values:
+ 362:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_GPIO_BIT_0, ..., PWR_GPIO_BIT_15 (except for ports where less
+ 363:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         I/O pins are available) or the logical OR of several of them to reset
+ 364:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         several bits for a given port in a single API call.
+ 365:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval HAL Status
+ 366:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 367:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_DisableGPIOPullDown(uint32_t GPIO, uint32_t GPIONumber)
+ 368:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 431              		.loc 1 368 1 is_stmt 1 view -0
+ 432              		.cfi_startproc
+ 433              		@ args = 0, pretend = 0, frame = 0
+ 434              		@ frame_needed = 0, uses_anonymous_args = 0
+ 435              		@ link register save eliminated.
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 436              		.loc 1 369 3 view .LVU96
+ 370:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 371:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO(GPIO));
+ 437              		.loc 1 371 3 view .LVU97
+ 372:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_GPIO_BIT_NUMBER(GPIONumber));
+ 438              		.loc 1 372 3 view .LVU98
+ 373:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   switch (GPIO)
+ 439              		.loc 1 374 3 view .LVU99
+ 440 0000 0228     		cmp	r0, #2
+ 441 0002 1CD0     		beq	.L41
+ 442 0004 0BD8     		bhi	.L42
+ 443 0006 0028     		cmp	r0, #0
+ 444 0008 13D0     		beq	.L43
+ 445 000a 0128     		cmp	r0, #1
+ 446 000c 05D1     		bne	.L47
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 16
+
+
+ 375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 376:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_A:
+ 377:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRA, GPIONumber);
+ 378:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 379:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 380:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_B:
+ 381:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRB, GPIONumber);
+ 447              		.loc 1 381 7 view .LVU100
+ 448 000e 0F4A     		ldr	r2, .L49
+ 449 0010 D36A     		ldr	r3, [r2, #44]
+ 450 0012 8B43     		bics	r3, r1
+ 451 0014 D362     		str	r3, [r2, #44]
+ 382:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 452              		.loc 1 382 7 view .LVU101
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 453              		.loc 1 369 21 is_stmt 0 view .LVU102
+ 454 0016 0020     		movs	r0, #0
+ 455              	.LVL37:
+ 456              		.loc 1 382 7 view .LVU103
+ 457 0018 10E0     		b	.L45
+ 458              	.LVL38:
+ 459              	.L47:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 460              		.loc 1 374 3 view .LVU104
+ 461 001a 0120     		movs	r0, #1
+ 462              	.LVL39:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 463              		.loc 1 374 3 view .LVU105
+ 464 001c 0EE0     		b	.L45
+ 465              	.LVL40:
+ 466              	.L42:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 467              		.loc 1 374 3 view .LVU106
+ 468 001e 0528     		cmp	r0, #5
+ 469 0020 05D1     		bne	.L48
+ 383:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 384:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_C:
+ 385:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRC, GPIONumber);
+ 386:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 387:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 388:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_D:
+ 389:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRD, GPIONumber);
+ 390:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 391:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* GPIOD */
+ 392:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     case PWR_GPIO_F:
+ 393:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       CLEAR_BIT(PWR->PDCRF, GPIONumber);
+ 470              		.loc 1 393 7 is_stmt 1 view .LVU107
+ 471 0022 0A4A     		ldr	r2, .L49
+ 472 0024 D36C     		ldr	r3, [r2, #76]
+ 473 0026 8B43     		bics	r3, r1
+ 474 0028 D364     		str	r3, [r2, #76]
+ 394:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 475              		.loc 1 394 7 view .LVU108
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 476              		.loc 1 369 21 is_stmt 0 view .LVU109
+ 477 002a 0020     		movs	r0, #0
+ 478              	.LVL41:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 17
+
+
+ 479              		.loc 1 394 7 view .LVU110
+ 480 002c 06E0     		b	.L45
+ 481              	.LVL42:
+ 482              	.L48:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 483              		.loc 1 374 3 view .LVU111
+ 484 002e 0120     		movs	r0, #1
+ 485              	.LVL43:
+ 374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
+ 486              		.loc 1 374 3 view .LVU112
+ 487 0030 04E0     		b	.L45
+ 488              	.LVL44:
+ 489              	.L43:
+ 377:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 490              		.loc 1 377 7 is_stmt 1 view .LVU113
+ 491 0032 064A     		ldr	r2, .L49
+ 492 0034 536A     		ldr	r3, [r2, #36]
+ 493 0036 8B43     		bics	r3, r1
+ 494 0038 5362     		str	r3, [r2, #36]
+ 378:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 495              		.loc 1 378 7 view .LVU114
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 496              		.loc 1 369 21 is_stmt 0 view .LVU115
+ 497 003a 0020     		movs	r0, #0
+ 498              	.LVL45:
+ 499              	.L45:
+ 395:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 396:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****     default:
+ 397:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       status = HAL_ERROR;
+ 398:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 399:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   }
+ 400:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 401:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return status;
+ 500              		.loc 1 401 3 is_stmt 1 view .LVU116
+ 402:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 501              		.loc 1 402 1 is_stmt 0 view .LVU117
+ 502              		@ sp needed
+ 503 003c 7047     		bx	lr
+ 504              	.LVL46:
+ 505              	.L41:
+ 385:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
+ 506              		.loc 1 385 7 is_stmt 1 view .LVU118
+ 507 003e 034A     		ldr	r2, .L49
+ 508 0040 536B     		ldr	r3, [r2, #52]
+ 509 0042 8B43     		bics	r3, r1
+ 510 0044 5363     		str	r3, [r2, #52]
+ 386:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 511              		.loc 1 386 7 view .LVU119
+ 369:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 512              		.loc 1 369 21 is_stmt 0 view .LVU120
+ 513 0046 0020     		movs	r0, #0
+ 514              	.LVL47:
+ 386:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
+ 515              		.loc 1 386 7 view .LVU121
+ 516 0048 F8E7     		b	.L45
+ 517              	.L50:
+ 518 004a C046     		.align	2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 18
+
+
+ 519              	.L49:
+ 520 004c 00700040 		.word	1073770496
+ 521              		.cfi_endproc
+ 522              	.LFE347:
+ 524              		.section	.text.HAL_PWREx_EnablePullUpPullDownConfig,"ax",%progbits
+ 525              		.align	1
+ 526              		.global	HAL_PWREx_EnablePullUpPullDownConfig
+ 527              		.syntax unified
+ 528              		.code	16
+ 529              		.thumb_func
+ 531              	HAL_PWREx_EnablePullUpPullDownConfig:
+ 532              	.LFB348:
+ 403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 404:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 405:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 406:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable pull-up and pull-down configuration.
+ 407:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   When APC bit is set, the I/O pull-up and pull-down configurations defined in
+ 408:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_PUCRx and PWR_PDCRx registers are applied in Standby and Shutdown modes.
+ 409:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Pull-up set by PUy bit of PWR_PUCRx register is not activated if the corresponding
+ 410:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PDy bit of PWR_PDCRx register is also set (pull-down configuration priority is higher).
+ 411:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         HAL_PWREx_EnableGPIOPullUp() and HAL_PWREx_EnableGPIOPullDown() APIs ensure there
+ 412:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         is no conflict when setting PUy or PDy bit.
+ 413:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 414:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 415:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_EnablePullUpPullDownConfig(void)
+ 416:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 533              		.loc 1 416 1 is_stmt 1 view -0
+ 534              		.cfi_startproc
+ 535              		@ args = 0, pretend = 0, frame = 0
+ 536              		@ frame_needed = 0, uses_anonymous_args = 0
+ 537              		@ link register save eliminated.
+ 417:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   SET_BIT(PWR->CR3, PWR_CR3_APC);
+ 538              		.loc 1 417 3 view .LVU123
+ 539 0000 034A     		ldr	r2, .L52
+ 540 0002 9168     		ldr	r1, [r2, #8]
+ 541 0004 8023     		movs	r3, #128
+ 542 0006 DB00     		lsls	r3, r3, #3
+ 543 0008 0B43     		orrs	r3, r1
+ 544 000a 9360     		str	r3, [r2, #8]
+ 418:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 545              		.loc 1 418 1 is_stmt 0 view .LVU124
+ 546              		@ sp needed
+ 547 000c 7047     		bx	lr
+ 548              	.L53:
+ 549 000e C046     		.align	2
+ 550              	.L52:
+ 551 0010 00700040 		.word	1073770496
+ 552              		.cfi_endproc
+ 553              	.LFE348:
+ 555              		.section	.text.HAL_PWREx_DisablePullUpPullDownConfig,"ax",%progbits
+ 556              		.align	1
+ 557              		.global	HAL_PWREx_DisablePullUpPullDownConfig
+ 558              		.syntax unified
+ 559              		.code	16
+ 560              		.thumb_func
+ 562              	HAL_PWREx_DisablePullUpPullDownConfig:
+ 563              	.LFB349:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 19
+
+
+ 419:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 420:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 421:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Disable pull-up and pull-down configuration.
+ 422:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   When APC bit is cleared, the I/O pull-up and pull-down configurations defined in
+ 423:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         PWR_PUCRx and PWR_PDCRx registers are not applied in Standby and Shutdown modes.
+ 424:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 425:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 426:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisablePullUpPullDownConfig(void)
+ 427:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 564              		.loc 1 427 1 is_stmt 1 view -0
+ 565              		.cfi_startproc
+ 566              		@ args = 0, pretend = 0, frame = 0
+ 567              		@ frame_needed = 0, uses_anonymous_args = 0
+ 568              		@ link register save eliminated.
+ 428:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   CLEAR_BIT(PWR->CR3, PWR_CR3_APC);
+ 569              		.loc 1 428 3 view .LVU126
+ 570 0000 024A     		ldr	r2, .L55
+ 571 0002 9368     		ldr	r3, [r2, #8]
+ 572 0004 0249     		ldr	r1, .L55+4
+ 573 0006 0B40     		ands	r3, r1
+ 574 0008 9360     		str	r3, [r2, #8]
+ 429:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 575              		.loc 1 429 1 is_stmt 0 view .LVU127
+ 576              		@ sp needed
+ 577 000a 7047     		bx	lr
+ 578              	.L56:
+ 579              		.align	2
+ 580              	.L55:
+ 581 000c 00700040 		.word	1073770496
+ 582 0010 FFFBFFFF 		.word	-1025
+ 583              		.cfi_endproc
+ 584              	.LFE349:
+ 586              		.section	.text.HAL_PWREx_EnableFlashPowerDown,"ax",%progbits
+ 587              		.align	1
+ 588              		.global	HAL_PWREx_EnableFlashPowerDown
+ 589              		.syntax unified
+ 590              		.code	16
+ 591              		.thumb_func
+ 593              	HAL_PWREx_EnableFlashPowerDown:
+ 594              	.LVL48:
+ 595              	.LFB350:
+ 430:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 431:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 432:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 433:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable Flash Power Down.
+ 434:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   This API allows to enable flash power down capabilities in sleep and stop modes.
+ 435:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  PowerMode this can be a combination of following values:
+ 436:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           @arg @ref PWR_FLASHPD_SLEEP
+ 437:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           @arg @ref PWR_FLASHPD_STOP
+ 438:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 439:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 440:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_EnableFlashPowerDown(uint32_t PowerMode)
+ 441:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 596              		.loc 1 441 1 is_stmt 1 view -0
+ 597              		.cfi_startproc
+ 598              		@ args = 0, pretend = 0, frame = 0
+ 599              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 20
+
+
+ 600              		@ link register save eliminated.
+ 442:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_FLASH_POWERDOWN(PowerMode));
+ 601              		.loc 1 442 3 view .LVU129
+ 443:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 444:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   PWR->CR1 |= PowerMode;
+ 602              		.loc 1 444 3 view .LVU130
+ 603              		.loc 1 444 6 is_stmt 0 view .LVU131
+ 604 0000 024A     		ldr	r2, .L58
+ 605 0002 1368     		ldr	r3, [r2]
+ 606              		.loc 1 444 12 view .LVU132
+ 607 0004 0343     		orrs	r3, r0
+ 608 0006 1360     		str	r3, [r2]
+ 445:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 609              		.loc 1 445 1 view .LVU133
+ 610              		@ sp needed
+ 611 0008 7047     		bx	lr
+ 612              	.L59:
+ 613 000a C046     		.align	2
+ 614              	.L58:
+ 615 000c 00700040 		.word	1073770496
+ 616              		.cfi_endproc
+ 617              	.LFE350:
+ 619              		.section	.text.HAL_PWREx_DisableFlashPowerDown,"ax",%progbits
+ 620              		.align	1
+ 621              		.global	HAL_PWREx_DisableFlashPowerDown
+ 622              		.syntax unified
+ 623              		.code	16
+ 624              		.thumb_func
+ 626              	HAL_PWREx_DisableFlashPowerDown:
+ 627              	.LVL49:
+ 628              	.LFB351:
+ 446:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 447:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 448:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 449:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Disable Flash Power Down.
+ 450:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   This API allows to disable flash power down capabilities in sleep and stop modes.
+ 451:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  PowerMode this can be a combination of following values:
+ 452:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           @arg @ref PWR_FLASHPD_SLEEP
+ 453:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *           @arg @ref PWR_FLASHPD_STOP
+ 454:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 455:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 456:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisableFlashPowerDown(uint32_t PowerMode)
+ 457:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 629              		.loc 1 457 1 is_stmt 1 view -0
+ 630              		.cfi_startproc
+ 631              		@ args = 0, pretend = 0, frame = 0
+ 632              		@ frame_needed = 0, uses_anonymous_args = 0
+ 633              		@ link register save eliminated.
+ 458:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_FLASH_POWERDOWN(PowerMode));
+ 634              		.loc 1 458 3 view .LVU135
+ 459:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 460:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   PWR->CR1 &= ~PowerMode;
+ 635              		.loc 1 460 3 view .LVU136
+ 636              		.loc 1 460 6 is_stmt 0 view .LVU137
+ 637 0000 024A     		ldr	r2, .L61
+ 638 0002 1368     		ldr	r3, [r2]
+ 639              		.loc 1 460 12 view .LVU138
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 21
+
+
+ 640 0004 8343     		bics	r3, r0
+ 641 0006 1360     		str	r3, [r2]
+ 461:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 642              		.loc 1 461 1 view .LVU139
+ 643              		@ sp needed
+ 644 0008 7047     		bx	lr
+ 645              	.L62:
+ 646 000a C046     		.align	2
+ 647              	.L61:
+ 648 000c 00700040 		.word	1073770496
+ 649              		.cfi_endproc
+ 650              	.LFE351:
+ 652              		.section	.text.HAL_PWREx_EnterSHUTDOWNMode,"ax",%progbits
+ 653              		.align	1
+ 654              		.global	HAL_PWREx_EnterSHUTDOWNMode
+ 655              		.syntax unified
+ 656              		.code	16
+ 657              		.thumb_func
+ 659              	HAL_PWREx_EnterSHUTDOWNMode:
+ 660              	.LFB352:
+ 462:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 463:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 464:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 465:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enter Shutdown mode.
+ 466:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   In Shutdown mode, the PLL, the HSI, the LSI and the HSE oscillators are switched
+ 467:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         off. The voltage regulator is disabled and Vcore domain is powered off.
+ 468:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         SRAM and registers contents are lost except for registers in the Backup domain.
+ 469:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         The BOR is not available.
+ 470:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   The I/Os can be configured either with a pull-up or pull-down or can
+ 471:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         be kept in analog state.
+ 472:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         HAL_PWREx_EnableGPIOPullUp() and HAL_PWREx_EnableGPIOPullDown()
+ 473:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         respectively enable Pull Up and PullDown state.
+ 474:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         HAL_PWREx_DisableGPIOPullUp() & HAL_PWREx_DisableGPIOPullDown()
+ 475:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         disable the same. These states are effective in Standby mode only if
+ 476:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         APC bit is set through HAL_PWREx_EnablePullUpPullDownConfig() API.
+ 477:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 478:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 479:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 480:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 481:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_EnterSHUTDOWNMode(void)
+ 482:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 661              		.loc 1 482 1 is_stmt 1 view -0
+ 662              		.cfi_startproc
+ 663              		@ args = 0, pretend = 0, frame = 0
+ 664              		@ frame_needed = 0, uses_anonymous_args = 0
+ 665              		@ link register save eliminated.
+ 483:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Set Shutdown mode */
+ 484:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   MODIFY_REG(PWR->CR1, PWR_CR1_LPMS, PWR_LOWPOWERMODE_SHUTDOWN);
+ 666              		.loc 1 484 3 view .LVU141
+ 667 0000 064A     		ldr	r2, .L64
+ 668 0002 1368     		ldr	r3, [r2]
+ 669 0004 0721     		movs	r1, #7
+ 670 0006 8B43     		bics	r3, r1
+ 671 0008 0339     		subs	r1, r1, #3
+ 672 000a 0B43     		orrs	r3, r1
+ 673 000c 1360     		str	r3, [r2]
+ 485:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 22
+
+
+ 486:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Set SLEEPDEEP bit of Cortex System Control Register */
+ 487:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   SET_BIT(SCB->SCR, ((uint32_t)SCB_SCR_SLEEPDEEP_Msk));
+ 674              		.loc 1 487 3 view .LVU142
+ 675 000e 044A     		ldr	r2, .L64+4
+ 676 0010 1369     		ldr	r3, [r2, #16]
+ 677 0012 0B43     		orrs	r3, r1
+ 678 0014 1361     		str	r3, [r2, #16]
+ 488:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 489:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* This option is used to ensure that store operations are completed */
+ 490:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined ( __CC_ARM)
+ 491:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   __force_stores();
+ 492:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #endif /* __CC_ARM */
+ 493:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 494:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Request Wait For Interrupt */
+ 495:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   __WFI();
+ 679              		.loc 1 495 3 view .LVU143
+ 680              		.syntax divided
+ 681              	@ 495 "Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c" 1
+ 682 0016 30BF     		wfi
+ 683              	@ 0 "" 2
+ 496:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 684              		.loc 1 496 1 is_stmt 0 view .LVU144
+ 685              		.thumb
+ 686              		.syntax unified
+ 687              		@ sp needed
+ 688 0018 7047     		bx	lr
+ 689              	.L65:
+ 690 001a C046     		.align	2
+ 691              	.L64:
+ 692 001c 00700040 		.word	1073770496
+ 693 0020 00ED00E0 		.word	-536810240
+ 694              		.cfi_endproc
+ 695              	.LFE352:
+ 697              		.section	.text.HAL_PWREx_BKUPWrite,"ax",%progbits
+ 698              		.align	1
+ 699              		.global	HAL_PWREx_BKUPWrite
+ 700              		.syntax unified
+ 701              		.code	16
+ 702              		.thumb_func
+ 704              	HAL_PWREx_BKUPWrite:
+ 705              	.LVL50:
+ 706              	.LFB353:
+ 497:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 498:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 499:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @}
+ 500:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 501:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 502:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup PWREx_Exported_Functions_Group2 Extended PWR Backup register functions
+ 503:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief      Extended PWR Backup register functions
+ 504:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *
+ 505:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** @verbatim
+ 506:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ===============================================================================
+ 507:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****              ##### Extended PWR Backup register functions #####
+ 508:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   ===============================================================================
+ 509:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   [..]
+ 510:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    This subsection provides functions allowing to
+ 511:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    (+) Write a data in a specified PWR Backup data register
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 23
+
+
+ 512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    (+) Read a data in a specified PWR Backup data register
+ 513:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** @endverbatim
+ 514:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
+ 515:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 516:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 517:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 518:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 519:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Write a data in a specified PWR Backup data register.
+ 520:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  BackupRegister PWR Backup data Register number.
+ 521:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *          This parameter can be PWR_BKP_DRx where x can be from 0 to PWR_BACKUP_NB
+ 522:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  Data Data to be written in the specified Backup data register.
+ 523:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
+ 524:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 525:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_BKUPWrite(uint32_t BackupRegister, uint16_t Data)
+ 526:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 707              		.loc 1 526 1 is_stmt 1 view -0
+ 708              		.cfi_startproc
+ 709              		@ args = 0, pretend = 0, frame = 0
+ 710              		@ frame_needed = 0, uses_anonymous_args = 0
+ 711              		@ link register save eliminated.
+ 527:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   uint32_t tmp;
+ 712              		.loc 1 527 3 view .LVU146
+ 528:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 529:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Check the parameters */
+ 530:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_BKP(BackupRegister));
+ 713              		.loc 1 530 3 view .LVU147
+ 531:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 532:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   tmp = (uint32_t) &(PWR->BKP0R);
+ 714              		.loc 1 532 3 view .LVU148
+ 533:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   tmp += (BackupRegister * 4U);
+ 715              		.loc 1 533 3 view .LVU149
+ 716              		.loc 1 533 26 is_stmt 0 view .LVU150
+ 717 0000 8000     		lsls	r0, r0, #2
+ 718              	.LVL51:
+ 719              		.loc 1 533 7 view .LVU151
+ 720 0002 024B     		ldr	r3, .L67
+ 721 0004 9C46     		mov	ip, r3
+ 722 0006 6044     		add	r0, r0, ip
+ 723              	.LVL52:
+ 534:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 535:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Write the specified register */
+ 536:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *(__IO uint32_t *)tmp = (uint16_t)Data;
+ 724              		.loc 1 536 3 is_stmt 1 view .LVU152
+ 725              		.loc 1 536 25 is_stmt 0 view .LVU153
+ 726 0008 0160     		str	r1, [r0]
+ 537:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 727              		.loc 1 537 1 view .LVU154
+ 728              		@ sp needed
+ 729 000a 7047     		bx	lr
+ 730              	.L68:
+ 731              		.align	2
+ 732              	.L67:
+ 733 000c 70700040 		.word	1073770608
+ 734              		.cfi_endproc
+ 735              	.LFE353:
+ 737              		.section	.text.HAL_PWREx_BKUPRead,"ax",%progbits
+ 738              		.align	1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 24
+
+
+ 739              		.global	HAL_PWREx_BKUPRead
+ 740              		.syntax unified
+ 741              		.code	16
+ 742              		.thumb_func
+ 744              	HAL_PWREx_BKUPRead:
+ 745              	.LVL53:
+ 746              	.LFB354:
+ 538:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 539:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 540:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /**
+ 541:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Reads data from the specified PWR Backup data Register.
+ 542:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @param  BackupRegister PWR Backup data Register number.
+ 543:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *          This parameter can be PWR_BKP_DRx where x can be from 0 to PWR_BACKUP_NB
+ 544:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval Read value
+ 545:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
+ 546:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** uint32_t HAL_PWREx_BKUPRead(uint32_t BackupRegister)
+ 547:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
+ 747              		.loc 1 547 1 is_stmt 1 view -0
+ 748              		.cfi_startproc
+ 749              		@ args = 0, pretend = 0, frame = 0
+ 750              		@ frame_needed = 0, uses_anonymous_args = 0
+ 751              		@ link register save eliminated.
+ 548:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   uint32_t tmp;
+ 752              		.loc 1 548 3 view .LVU156
+ 549:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 550:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Check the parameters */
+ 551:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   assert_param(IS_PWR_BKP(BackupRegister));
+ 753              		.loc 1 551 3 view .LVU157
+ 552:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 553:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   tmp = (uint32_t) &(PWR->BKP0R);
+ 754              		.loc 1 553 3 view .LVU158
+ 554:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   tmp += (BackupRegister * 4U);
+ 755              		.loc 1 554 3 view .LVU159
+ 756              		.loc 1 554 26 is_stmt 0 view .LVU160
+ 757 0000 8000     		lsls	r0, r0, #2
+ 758              	.LVL54:
+ 759              		.loc 1 554 7 view .LVU161
+ 760 0002 024B     		ldr	r3, .L70
+ 761 0004 9C46     		mov	ip, r3
+ 762 0006 6044     		add	r0, r0, ip
+ 763              	.LVL55:
+ 555:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
+ 556:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Read the specified register */
+ 557:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   return (*(__IO uint32_t *)tmp);
+ 764              		.loc 1 557 3 is_stmt 1 view .LVU162
+ 765              		.loc 1 557 11 is_stmt 0 view .LVU163
+ 766 0008 0068     		ldr	r0, [r0]
+ 767              	.LVL56:
+ 558:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** }
+ 768              		.loc 1 558 1 view .LVU164
+ 769              		@ sp needed
+ 770 000a 7047     		bx	lr
+ 771              	.L71:
+ 772              		.align	2
+ 773              	.L70:
+ 774 000c 70700040 		.word	1073770608
+ 775              		.cfi_endproc
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 25
+
+
+ 776              	.LFE354:
+ 778              		.text
+ 779              	.Letext0:
+ 780              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 781              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 782              		.file 4 "Drivers/CMSIS/Include/core_cm0plus.h"
+ 783              		.file 5 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 784              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32c0xx_hal_pwr_ex.c
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:19     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:25     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 HAL_PWREx_EnableInternalWakeUpLine
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:45     .text.HAL_PWREx_EnableInternalWakeUpLine:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:50     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:56     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 HAL_PWREx_DisableInternalWakeUpLine
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:75     .text.HAL_PWREx_DisableInternalWakeUpLine:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:81     .text.HAL_PWREx_EnableGPIOPullUp:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:87     .text.HAL_PWREx_EnableGPIOPullUp:00000000 HAL_PWREx_EnableGPIOPullUp
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:195    .text.HAL_PWREx_EnableGPIOPullUp:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:200    .text.HAL_PWREx_DisableGPIOPullUp:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:206    .text.HAL_PWREx_DisableGPIOPullUp:00000000 HAL_PWREx_DisableGPIOPullUp
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:298    .text.HAL_PWREx_DisableGPIOPullUp:0000004c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:303    .text.HAL_PWREx_EnableGPIOPullDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:309    .text.HAL_PWREx_EnableGPIOPullDown:00000000 HAL_PWREx_EnableGPIOPullDown
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:417    .text.HAL_PWREx_EnableGPIOPullDown:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:422    .text.HAL_PWREx_DisableGPIOPullDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:428    .text.HAL_PWREx_DisableGPIOPullDown:00000000 HAL_PWREx_DisableGPIOPullDown
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:520    .text.HAL_PWREx_DisableGPIOPullDown:0000004c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:525    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:531    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 HAL_PWREx_EnablePullUpPullDownConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:551    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:556    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:562    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 HAL_PWREx_DisablePullUpPullDownConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:581    .text.HAL_PWREx_DisablePullUpPullDownConfig:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:587    .text.HAL_PWREx_EnableFlashPowerDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:593    .text.HAL_PWREx_EnableFlashPowerDown:00000000 HAL_PWREx_EnableFlashPowerDown
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:615    .text.HAL_PWREx_EnableFlashPowerDown:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:620    .text.HAL_PWREx_DisableFlashPowerDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:626    .text.HAL_PWREx_DisableFlashPowerDown:00000000 HAL_PWREx_DisableFlashPowerDown
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:648    .text.HAL_PWREx_DisableFlashPowerDown:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:653    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:659    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 HAL_PWREx_EnterSHUTDOWNMode
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:692    .text.HAL_PWREx_EnterSHUTDOWNMode:0000001c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:698    .text.HAL_PWREx_BKUPWrite:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:704    .text.HAL_PWREx_BKUPWrite:00000000 HAL_PWREx_BKUPWrite
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:733    .text.HAL_PWREx_BKUPWrite:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:738    .text.HAL_PWREx_BKUPRead:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:744    .text.HAL_PWREx_BKUPRead:00000000 HAL_PWREx_BKUPRead
+C:\Users\W_Linus\AppData\Local\Temp\ccydieZf.s:774    .text.HAL_PWREx_BKUPRead:0000000c $d
+
+NO UNDEFINED SYMBOLS
