@@ -12,6 +12,23 @@ static volatile uint8_t spi_dma_done_flag = 0;
 #define W25QXX_DMA_TIMEOUT_MS 5000
 #endif
 
+// ====================== 非 DMA 实现 ======================
+
+// 发送单字节（不用 DMA）
+static inline void SPI_Tx_Blocking(uint8_t data)
+{
+    HAL_SPI_Transmit(&W25QXX_SPI_PORT, &data, 1, 100);
+}
+
+// 发送 2 字节
+static inline void SPI_Tx2_Blocking(uint16_t data)
+{
+    uint8_t tx[2];
+    tx[0] = (uint8_t)(data >> 8);
+    tx[1] = (uint8_t)(data & 0xFF);
+    HAL_SPI_Transmit(&W25QXX_SPI_PORT, tx, 2, 100);
+}
+
 // 内部 DMA 阻塞封装：TransmitReceive（全双工）
 static HAL_StatusTypeDef SPI_TxRx_DMA_Block(uint8_t *txBuf, uint8_t *rxBuf, uint16_t len, uint32_t timeout_ms)
 {
@@ -162,25 +179,8 @@ uint8_t W25QXX_ReadState(void)
 void W25QXX_WriteENABLE(void)
 {
     W25QXX_CS_L();
-    W25QXX_ReadWriteByte(0x06);//写使能
+    SPI_Tx_Blocking(0x06);//写使能
     W25QXX_CS_H();
-}
-
-// ====================== 非 DMA 擦除实现 ======================
-
-// 发送单字节（不用 DMA）
-static inline void SPI_Tx_Blocking(uint8_t data)
-{
-    HAL_SPI_Transmit(&W25QXX_SPI_PORT, &data, 1, 100);
-}
-
-// 发送 2 字节
-static inline void SPI_Tx2_Blocking(uint16_t data)
-{
-    uint8_t tx[2];
-    tx[0] = (uint8_t)(data >> 8);
-    tx[1] = (uint8_t)(data & 0xFF);
-    HAL_SPI_Transmit(&W25QXX_SPI_PORT, tx, 2, 100);
 }
 
 /*
@@ -201,6 +201,7 @@ void W25QXX_SectorErase(uint32_t addr)
     SPI_Tx_Blocking(addr & 0xFF);
 
     W25QXX_CS_H();
+
 }
 
 /*
@@ -244,7 +245,7 @@ void W25QXX_ChipErase(void)
     W25QXX_WriteENABLE();
 
     W25QXX_CS_L();
-    SPI_Tx_Blocking(0xC7);   // 全片擦除指令
+    SPI_Tx_Blocking(0x60);   // 全片擦除指令
     W25QXX_CS_H();
 
     while (W25QXX_ReadState() & W25QXX_BUSY);
@@ -383,6 +384,7 @@ void W25QXX_StepOverPageWrite(uint32_t addr,uint8_t *data,uint32_t size)
                 size：数据的数量（字节数）
     \retval：    none
 */
+
 void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
 {
     #define CHECK_BUFFER_SIZE 256
@@ -444,6 +446,7 @@ void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
     }
 }
 /*
+使用此函数，写入速度约为3KB/s
 void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
 {
     #define BUFFER_SIZE 256  // 使用256字节缓冲区

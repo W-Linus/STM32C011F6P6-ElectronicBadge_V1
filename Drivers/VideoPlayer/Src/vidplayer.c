@@ -49,18 +49,15 @@ void videoPlay(vidplayer_t *vidInfo){
 }
 
 void videoDelete(uint16_t vidWidth, uint16_t vidHeight, uint16_t FPS, uint16_t frames){
-    W25QXX_ChipErase();
-    /*
     if(frames == 0){
-        printf("Empty chip, Full chip erasing...\r\n");
+        printf("No valid data found, Full chip erasing...\r\n");
         W25QXX_ChipErase();
     }else{
         uint32_t amountToDelete = (vidHeight*vidWidth*frames*2)+32; 
         //每像素2字节，一帧大小=长*宽*2，乘以总帧数+文件头大小=总大小
-        printf("Existed video file metadata:\r\n");
+        printf("==========  Existed video file metadata ==========\r\n");
         printf("Width:%d, Height:%d, FPS:%d, Total frames:%d\r\n",vidWidth,vidHeight,FPS,frames);
         printf("%d bytes data erasing...\r\n",amountToDelete);
-        W25QXX_CustomErase(0,amountToDelete);
+        W25QXX_ChipErase();
     }
-        */
 }
