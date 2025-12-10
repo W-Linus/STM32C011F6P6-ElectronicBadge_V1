@@ -60,6 +60,8 @@ XModem_Handle_t xmodemHandle;
 uint8_t xmodemBuffer[256];
 
 vidplayer_t vidInfo;
+
+volatile uint8_t vidPlayFlag = 1;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -127,7 +129,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    if(xmodemDownloadMode){
+    //printf("xmodemDownloadMode=%d, xmodemDownloadingFlag=%d, xmodemNewPackComingFlag=%d\r\n",xmodemDownloadMode,xmodemDownloadingFlag,xmodemNewPackComingFlag);
+    if(xmodemDownloadMode == 1){
       if(xmodemDownloadingFlag == 0){
         xmodemWaitTimeOut(&xmodemHandle);
         ST7735_FillScreen(ST7735_BLACK);
@@ -136,7 +139,7 @@ int main(void)
         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
         xmodemNewPackComingFlag = 0;
       }
-    }else{
+    }else if(vidPlayFlag == 1){
        videoPlay(&vidInfo); 
     } 
 
@@ -201,6 +204,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
                 cmdCharIndex = 0;
                 if(strcmp(cmdBuffer, "download") == 0){
                     xmodemDownloadMode = 1;
+                    vidPlayFlag = 0;
                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vidInfo.targetFPS, vidInfo.totalFrames);
                 }else{
                     printf("'%s' is invalid or unknown command\r\n",cmdBuffer);

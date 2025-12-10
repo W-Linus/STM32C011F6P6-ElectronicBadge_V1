@@ -385,6 +385,67 @@ void W25QXX_StepOverPageWrite(uint32_t addr,uint8_t *data,uint32_t size)
 */
 void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
 {
+    #define CHECK_BUFFER_SIZE 256
+    static uint8_t check_buffer[CHECK_BUFFER_SIZE];
+
+    static uint32_t write_size = 0;
+    static uint32_t check_size = 0;
+    
+    uint32_t bytes_written = 0;
+    
+    while(bytes_written < size) {
+        uint32_t sector_addr = addr - (addr % W25QXX_SECTOR_SIZE);
+        uint32_t sector_offset = addr % W25QXX_SECTOR_SIZE;
+        uint32_t remaining_in_sector = W25QXX_SECTOR_SIZE - sector_offset;
+        if((size - bytes_written) < remaining_in_sector){
+            write_size = size -bytes_written;
+        }else{
+            write_size = remaining_in_sector;
+        }
+        
+        // 优化1：批量读取检查，而不是逐字节
+        uint8_t need_erase = 0;
+        uint32_t bytes_checked = 0;
+        
+        while(bytes_checked < write_size && !need_erase) {
+            if(CHECK_BUFFER_SIZE < (write_size - bytes_checked)){
+                check_size = CHECK_BUFFER_SIZE;
+            }else{
+                check_size = (write_size - bytes_checked);
+            }
+            
+            // 批量读取检查
+            W25QXX_ReadData(addr + bytes_checked, check_buffer, check_size);
+            
+            for(uint32_t i = 0; i < check_size; i++) {
+                if(check_buffer[i] != 0xFF && 
+                   check_buffer[i] != data[bytes_written + bytes_checked + i]) {
+                    need_erase = 1;
+                    break;
+                }
+            }
+            bytes_checked += check_size;
+        }
+        
+        if(need_erase) {
+            // 优化2：减少不必要的读取
+            // 直接擦除并写入需要的数据，跳过读取整个扇区
+            W25QXX_SectorErase(sector_addr);
+            
+            // 只写入需要的数据，其他部分保持0xFF
+            W25QXX_StepOverPageWrite(addr, data + bytes_written, write_size);
+        } else {
+            // 不需要擦除，直接写入
+            W25QXX_StepOverPageWrite(addr, data + bytes_written, write_size);
+        }
+        
+        addr += write_size;
+        bytes_written += write_size;
+    }
+}
+/*
+void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
+{
     #define BUFFER_SIZE 256  // 使用256字节缓冲区
     static uint8_t buffer[BUFFER_SIZE];  // 只用一个缓冲区
 
@@ -447,3 +508,4 @@ void W25QXX_WriteData(uint32_t addr, uint8_t *data, uint32_t size)
         bytes_processed += chunk_size;
     }
 }
+*/

@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -25,7 +25,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   21      6C6F6164 
   21      00
   22 0009 000000   		.align	2
-  23              	.LC11:
+  23              	.LC12:
   24 000c 27257327 		.ascii	"'%s' is invalid or unknown command\015\012\000"
   24      20697320 
   24      696E7661 
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   16:Core/Src/main.c ****   ******************************************************************************
   17:Core/Src/main.c ****   */
   18:Core/Src/main.c **** /* USER CODE END Header */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 2
 
 
   19:Core/Src/main.c **** /* Includes ------------------------------------------------------------------*/
@@ -105,147 +105,150 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   60:Core/Src/main.c **** uint8_t xmodemBuffer[256];
   61:Core/Src/main.c **** 
   62:Core/Src/main.c **** vidplayer_t vidInfo;
-  63:Core/Src/main.c **** /* USER CODE END PV */
-  64:Core/Src/main.c **** 
-  65:Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
-  66:Core/Src/main.c **** void SystemClock_Config(void);
-  67:Core/Src/main.c **** /* USER CODE BEGIN PFP */
-  68:Core/Src/main.c **** 
-  69:Core/Src/main.c **** /* USER CODE END PFP */
+  63:Core/Src/main.c **** 
+  64:Core/Src/main.c **** volatile uint8_t vidPlayFlag = 1;
+  65:Core/Src/main.c **** /* USER CODE END PV */
+  66:Core/Src/main.c **** 
+  67:Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
+  68:Core/Src/main.c **** void SystemClock_Config(void);
+  69:Core/Src/main.c **** /* USER CODE BEGIN PFP */
   70:Core/Src/main.c **** 
-  71:Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
-  72:Core/Src/main.c **** /* USER CODE BEGIN 0 */
-  73:Core/Src/main.c **** 
-  74:Core/Src/main.c **** /* USER CODE END 0 */
+  71:Core/Src/main.c **** /* USER CODE END PFP */
+  72:Core/Src/main.c **** 
+  73:Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
+  74:Core/Src/main.c **** /* USER CODE BEGIN 0 */
   75:Core/Src/main.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 3
 
 
-  76:Core/Src/main.c **** /**
-  77:Core/Src/main.c ****   * @brief  The application entry point.
-  78:Core/Src/main.c ****   * @retval int
-  79:Core/Src/main.c ****   */
-  80:Core/Src/main.c **** int main(void)
-  81:Core/Src/main.c **** {
-  82:Core/Src/main.c **** 
-  83:Core/Src/main.c ****   /* USER CODE BEGIN 1 */
+  76:Core/Src/main.c **** /* USER CODE END 0 */
+  77:Core/Src/main.c **** 
+  78:Core/Src/main.c **** /**
+  79:Core/Src/main.c ****   * @brief  The application entry point.
+  80:Core/Src/main.c ****   * @retval int
+  81:Core/Src/main.c ****   */
+  82:Core/Src/main.c **** int main(void)
+  83:Core/Src/main.c **** {
   84:Core/Src/main.c **** 
-  85:Core/Src/main.c ****   /* USER CODE END 1 */
+  85:Core/Src/main.c ****   /* USER CODE BEGIN 1 */
   86:Core/Src/main.c **** 
-  87:Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
+  87:Core/Src/main.c ****   /* USER CODE END 1 */
   88:Core/Src/main.c **** 
-  89:Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  90:Core/Src/main.c ****   HAL_Init();
-  91:Core/Src/main.c **** 
-  92:Core/Src/main.c ****   /* USER CODE BEGIN Init */
+  89:Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
+  90:Core/Src/main.c **** 
+  91:Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  92:Core/Src/main.c ****   HAL_Init();
   93:Core/Src/main.c **** 
-  94:Core/Src/main.c ****   /* USER CODE END Init */
+  94:Core/Src/main.c ****   /* USER CODE BEGIN Init */
   95:Core/Src/main.c **** 
-  96:Core/Src/main.c ****   /* Configure the system clock */
-  97:Core/Src/main.c ****   SystemClock_Config();
-  98:Core/Src/main.c **** 
-  99:Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+  96:Core/Src/main.c ****   /* USER CODE END Init */
+  97:Core/Src/main.c **** 
+  98:Core/Src/main.c ****   /* Configure the system clock */
+  99:Core/Src/main.c ****   SystemClock_Config();
  100:Core/Src/main.c **** 
- 101:Core/Src/main.c ****   /* USER CODE END SysInit */
+ 101:Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
  102:Core/Src/main.c **** 
- 103:Core/Src/main.c ****   /* Initialize all configured peripherals */
- 104:Core/Src/main.c ****   MX_GPIO_Init();
- 105:Core/Src/main.c ****   MX_DMA_Init();
- 106:Core/Src/main.c ****   MX_SPI1_Init();
- 107:Core/Src/main.c ****   MX_USART1_UART_Init();
- 108:Core/Src/main.c ****   MX_ADC1_Init();
- 109:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
- 110:Core/Src/main.c **** 
- 111:Core/Src/main.c ****   W25QXX_InitConfig();
- 112:Core/Src/main.c ****   ST7735_BackLight_OFF();
- 113:Core/Src/main.c ****   ST7735_Init();
- 114:Core/Src/main.c ****   ST7735_FillScreen(ST7735_BLUE);
- 115:Core/Src/main.c ****   ST7735_BackLight_ON();
- 116:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
- 117:Core/Src/main.c **** 
- 118:Core/Src/main.c ****   //ST7735_BackLight_ON();
- 119:Core/Src/main.c ****   videoInit(&vidInfo);
- 120:Core/Src/main.c **** 
- 121:Core/Src/main.c ****   HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
+ 103:Core/Src/main.c ****   /* USER CODE END SysInit */
+ 104:Core/Src/main.c **** 
+ 105:Core/Src/main.c ****   /* Initialize all configured peripherals */
+ 106:Core/Src/main.c ****   MX_GPIO_Init();
+ 107:Core/Src/main.c ****   MX_DMA_Init();
+ 108:Core/Src/main.c ****   MX_SPI1_Init();
+ 109:Core/Src/main.c ****   MX_USART1_UART_Init();
+ 110:Core/Src/main.c ****   MX_ADC1_Init();
+ 111:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 112:Core/Src/main.c **** 
+ 113:Core/Src/main.c ****   W25QXX_InitConfig();
+ 114:Core/Src/main.c ****   ST7735_BackLight_OFF();
+ 115:Core/Src/main.c ****   ST7735_Init();
+ 116:Core/Src/main.c ****   ST7735_FillScreen(ST7735_BLUE);
+ 117:Core/Src/main.c ****   ST7735_BackLight_ON();
+ 118:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
+ 119:Core/Src/main.c **** 
+ 120:Core/Src/main.c ****   //ST7735_BackLight_ON();
+ 121:Core/Src/main.c ****   videoInit(&vidInfo);
  122:Core/Src/main.c **** 
- 123:Core/Src/main.c ****     
- 124:Core/Src/main.c ****   /* USER CODE END 2 */
- 125:Core/Src/main.c **** 
- 126:Core/Src/main.c ****   /* Infinite loop */
- 127:Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
- 128:Core/Src/main.c ****   while (1)
- 129:Core/Src/main.c ****   {
- 130:Core/Src/main.c ****     if(xmodemDownloadMode){
- 131:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
- 132:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 4
+ 123:Core/Src/main.c ****   HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
+ 124:Core/Src/main.c **** 
+ 125:Core/Src/main.c ****     
+ 126:Core/Src/main.c ****   /* USER CODE END 2 */
+ 127:Core/Src/main.c **** 
+ 128:Core/Src/main.c ****   /* Infinite loop */
+ 129:Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
+ 130:Core/Src/main.c ****   while (1)
+ 131:Core/Src/main.c ****   {
+ 132:Core/Src/main.c ****     //printf("xmodemDownloadMode=%d, xmodemDownloadingFlag=%d, xmodemNewPackComingFlag=%d\r\n",xmod
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 4
 
 
- 133:Core/Src/main.c ****         ST7735_FillScreen(ST7735_BLACK);
- 134:Core/Src/main.c ****         ST7735_WriteString(0,0,"Download Mode...",Font_7x10,ST7735_WHITE,ST7735_BLACK);
- 135:Core/Src/main.c ****       }else if(xmodemDownloadingFlag == 1 && xmodemNewPackComingFlag == 1){
- 136:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 137:Core/Src/main.c ****         xmodemNewPackComingFlag = 0;
- 138:Core/Src/main.c ****       }
- 139:Core/Src/main.c ****     }else{
- 140:Core/Src/main.c ****        videoPlay(&vidInfo); 
- 141:Core/Src/main.c ****     } 
- 142:Core/Src/main.c **** 
- 143:Core/Src/main.c ****     /* USER CODE END WHILE */
- 144:Core/Src/main.c **** 
- 145:Core/Src/main.c ****     /* USER CODE BEGIN 3 */
- 146:Core/Src/main.c ****   }
- 147:Core/Src/main.c ****   /* USER CODE END 3 */
- 148:Core/Src/main.c **** }
- 149:Core/Src/main.c **** 
- 150:Core/Src/main.c **** /**
- 151:Core/Src/main.c ****   * @brief System Clock Configuration
- 152:Core/Src/main.c ****   * @retval None
- 153:Core/Src/main.c ****   */
- 154:Core/Src/main.c **** void SystemClock_Config(void)
- 155:Core/Src/main.c **** {
- 156:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 157:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 158:Core/Src/main.c **** 
- 159:Core/Src/main.c ****   __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_1);
- 160:Core/Src/main.c **** 
- 161:Core/Src/main.c ****   /** Initializes the RCC Oscillators according to the specified parameters
- 162:Core/Src/main.c ****   * in the RCC_OscInitTypeDef structure.
- 163:Core/Src/main.c ****   */
- 164:Core/Src/main.c ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
- 165:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 166:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
- 167:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 168:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 169:Core/Src/main.c ****   {
- 170:Core/Src/main.c ****     Error_Handler();
- 171:Core/Src/main.c ****   }
- 172:Core/Src/main.c **** 
- 173:Core/Src/main.c ****   /** Initializes the CPU, AHB and APB buses clocks
- 174:Core/Src/main.c ****   */
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
- 176:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
- 177:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
- 178:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
- 179:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
- 180:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
- 181:Core/Src/main.c **** 
- 182:Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
- 183:Core/Src/main.c ****   {
- 184:Core/Src/main.c ****     Error_Handler();
- 185:Core/Src/main.c ****   }
- 186:Core/Src/main.c **** }
- 187:Core/Src/main.c **** 
- 188:Core/Src/main.c **** /* USER CODE BEGIN 4 */
- 189:Core/Src/main.c **** void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 5
+ 133:Core/Src/main.c ****     if(xmodemDownloadMode == 1){
+ 134:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
+ 135:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
+ 136:Core/Src/main.c ****         ST7735_FillScreen(ST7735_BLACK);
+ 137:Core/Src/main.c ****         ST7735_WriteString(0,0,"Download Mode...",Font_7x10,ST7735_WHITE,ST7735_BLACK);
+ 138:Core/Src/main.c ****       }else if(xmodemDownloadingFlag == 1 && xmodemNewPackComingFlag == 1){
+ 139:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 140:Core/Src/main.c ****         xmodemNewPackComingFlag = 0;
+ 141:Core/Src/main.c ****       }
+ 142:Core/Src/main.c ****     }else if(vidPlayFlag == 1){
+ 143:Core/Src/main.c ****        videoPlay(&vidInfo); 
+ 144:Core/Src/main.c ****     } 
+ 145:Core/Src/main.c **** 
+ 146:Core/Src/main.c ****     /* USER CODE END WHILE */
+ 147:Core/Src/main.c **** 
+ 148:Core/Src/main.c ****     /* USER CODE BEGIN 3 */
+ 149:Core/Src/main.c ****   }
+ 150:Core/Src/main.c ****   /* USER CODE END 3 */
+ 151:Core/Src/main.c **** }
+ 152:Core/Src/main.c **** 
+ 153:Core/Src/main.c **** /**
+ 154:Core/Src/main.c ****   * @brief System Clock Configuration
+ 155:Core/Src/main.c ****   * @retval None
+ 156:Core/Src/main.c ****   */
+ 157:Core/Src/main.c **** void SystemClock_Config(void)
+ 158:Core/Src/main.c **** {
+ 159:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 160:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 161:Core/Src/main.c **** 
+ 162:Core/Src/main.c ****   __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_1);
+ 163:Core/Src/main.c **** 
+ 164:Core/Src/main.c ****   /** Initializes the RCC Oscillators according to the specified parameters
+ 165:Core/Src/main.c ****   * in the RCC_OscInitTypeDef structure.
+ 166:Core/Src/main.c ****   */
+ 167:Core/Src/main.c ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+ 168:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 169:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
+ 170:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 171:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 172:Core/Src/main.c ****   {
+ 173:Core/Src/main.c ****     Error_Handler();
+ 174:Core/Src/main.c ****   }
+ 175:Core/Src/main.c **** 
+ 176:Core/Src/main.c ****   /** Initializes the CPU, AHB and APB buses clocks
+ 177:Core/Src/main.c ****   */
+ 178:Core/Src/main.c ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+ 179:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
+ 180:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+ 181:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+ 182:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
+ 183:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
+ 184:Core/Src/main.c **** 
+ 185:Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
+ 186:Core/Src/main.c ****   {
+ 187:Core/Src/main.c ****     Error_Handler();
+ 188:Core/Src/main.c ****   }
+ 189:Core/Src/main.c **** }
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 5
 
 
-  35              		.loc 1 189 56 view -0
+ 190:Core/Src/main.c **** 
+ 191:Core/Src/main.c **** /* USER CODE BEGIN 4 */
+ 192:Core/Src/main.c **** void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
+  35              		.loc 1 192 56 view -0
   36              		.cfi_startproc
   37              		@ args = 0, pretend = 0, frame = 0
   38              		@ frame_needed = 0, uses_anonymous_args = 0
-  39              		.loc 1 189 56 is_stmt 0 view .LVU1
+  39              		.loc 1 192 56 is_stmt 0 view .LVU1
   40 0000 30B5     		push	{r4, r5, lr}
   41              	.LCFI0:
   42              		.cfi_def_cfa_offset 12
@@ -255,260 +258,269 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   46 0002 83B0     		sub	sp, sp, #12
   47              	.LCFI1:
   48              		.cfi_def_cfa_offset 24
- 190:Core/Src/main.c ****     static uint8_t cmdBuffer[10] = {0};
-  49              		.loc 1 190 5 is_stmt 1 view .LVU2
- 191:Core/Src/main.c ****     static uint8_t cmdCharIndex = 0;
-  50              		.loc 1 191 5 view .LVU3
- 192:Core/Src/main.c ****     if(huart->Instance == USART1){
-  51              		.loc 1 192 5 view .LVU4
-  52              		.loc 1 192 13 is_stmt 0 view .LVU5
+ 193:Core/Src/main.c ****     static uint8_t cmdBuffer[10] = {0};
+  49              		.loc 1 193 5 is_stmt 1 view .LVU2
+ 194:Core/Src/main.c ****     static uint8_t cmdCharIndex = 0;
+  50              		.loc 1 194 5 view .LVU3
+ 195:Core/Src/main.c ****     if(huart->Instance == USART1){
+  51              		.loc 1 195 5 view .LVU4
+  52              		.loc 1 195 13 is_stmt 0 view .LVU5
   53 0004 0268     		ldr	r2, [r0]
-  54              		.loc 1 192 7 view .LVU6
-  55 0006 234B     		ldr	r3, .L10
+  54              		.loc 1 195 7 view .LVU6
+  55 0006 244B     		ldr	r3, .L10
   56 0008 9A42     		cmp	r2, r3
   57 000a 01D0     		beq	.L8
   58              	.LVL1:
   59              	.L1:
- 193:Core/Src/main.c ****         uint8_t rxByte = 0;
- 194:Core/Src/main.c ****         if(xmodemDownloadMode == 1){
- 195:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
- 196:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
- 197:Core/Src/main.c ****         }else{
- 198:Core/Src/main.c ****             rxByte = uart_rx_byte;
- 199:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
- 200:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
- 201:Core/Src/main.c ****                 cmdCharIndex = 0;
- 202:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
- 203:Core/Src/main.c ****                     xmodemDownloadMode = 1;
- 204:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
- 205:Core/Src/main.c ****                 }else{
- 206:Core/Src/main.c ****                     printf("'%s' is invalid or unknown command\r\n",cmdBuffer);
- 207:Core/Src/main.c ****                     memset(cmdBuffer, 0, sizeof(cmdBuffer));
- 208:Core/Src/main.c ****                 }
- 209:Core/Src/main.c ****             }else{
- 210:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = rxByte;
- 211:Core/Src/main.c ****                 cmdCharIndex++;
- 212:Core/Src/main.c ****             }
- 213:Core/Src/main.c ****             HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
- 214:Core/Src/main.c ****         }
- 215:Core/Src/main.c ****     }
- 216:Core/Src/main.c **** }
-  60              		.loc 1 216 1 view .LVU7
+ 196:Core/Src/main.c ****         uint8_t rxByte = 0;
+ 197:Core/Src/main.c ****         if(xmodemDownloadMode == 1){
+ 198:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
+ 199:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
+ 200:Core/Src/main.c ****         }else{
+ 201:Core/Src/main.c ****             rxByte = uart_rx_byte;
+ 202:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
+ 203:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
+ 204:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 205:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
+ 206:Core/Src/main.c ****                     xmodemDownloadMode = 1;
+ 207:Core/Src/main.c ****                     vidPlayFlag = 0;
+ 208:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
+ 209:Core/Src/main.c ****                 }else{
+ 210:Core/Src/main.c ****                     printf("'%s' is invalid or unknown command\r\n",cmdBuffer);
+ 211:Core/Src/main.c ****                     memset(cmdBuffer, 0, sizeof(cmdBuffer));
+ 212:Core/Src/main.c ****                 }
+ 213:Core/Src/main.c ****             }else{
+ 214:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = rxByte;
+ 215:Core/Src/main.c ****                 cmdCharIndex++;
+ 216:Core/Src/main.c ****             }
+ 217:Core/Src/main.c ****             HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
+ 218:Core/Src/main.c ****         }
+ 219:Core/Src/main.c ****     }
+ 220:Core/Src/main.c **** }
+  60              		.loc 1 220 1 view .LVU7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 6
+
+
   61 000c 03B0     		add	sp, sp, #12
   62              		@ sp needed
   63 000e 30BD     		pop	{r4, r5, pc}
   64              	.LVL2:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 6
-
-
   65              	.L8:
   66              	.LBB4:
- 193:Core/Src/main.c ****         uint8_t rxByte = 0;
-  67              		.loc 1 193 9 is_stmt 1 view .LVU8
- 194:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
-  68              		.loc 1 194 9 view .LVU9
- 194:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
-  69              		.loc 1 194 31 is_stmt 0 view .LVU10
-  70 0010 214B     		ldr	r3, .L10+4
+ 196:Core/Src/main.c ****         uint8_t rxByte = 0;
+  67              		.loc 1 196 9 is_stmt 1 view .LVU8
+ 197:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
+  68              		.loc 1 197 9 view .LVU9
+ 197:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
+  69              		.loc 1 197 31 is_stmt 0 view .LVU10
+  70 0010 224B     		ldr	r3, .L10+4
   71 0012 1B78     		ldrb	r3, [r3]
- 194:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
-  72              		.loc 1 194 11 view .LVU11
+ 197:Core/Src/main.c ****           xmodemDownloadingFlag = 1;
+  72              		.loc 1 197 11 view .LVU11
   73 0014 012B     		cmp	r3, #1
   74 0016 11D0     		beq	.L9
- 198:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
-  75              		.loc 1 198 13 is_stmt 1 view .LVU12
- 198:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
-  76              		.loc 1 198 20 is_stmt 0 view .LVU13
-  77 0018 204B     		ldr	r3, .L10+8
+ 201:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
+  75              		.loc 1 201 13 is_stmt 1 view .LVU12
+ 201:Core/Src/main.c ****             if(rxByte == '\n' || rxByte == '\r'){
+  76              		.loc 1 201 20 is_stmt 0 view .LVU13
+  77 0018 214B     		ldr	r3, .L10+8
   78 001a 1B78     		ldrb	r3, [r3]
   79              	.LVL3:
- 199:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
-  80              		.loc 1 199 13 is_stmt 1 view .LVU14
- 199:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
-  81              		.loc 1 199 15 is_stmt 0 view .LVU15
+ 202:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
+  80              		.loc 1 202 13 is_stmt 1 view .LVU14
+ 202:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
+  81              		.loc 1 202 15 is_stmt 0 view .LVU15
   82 001c 0A2B     		cmp	r3, #10
   83 001e 13D0     		beq	.L4
- 199:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
-  84              		.loc 1 199 31 discriminator 1 view .LVU16
+ 202:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = '\0';
+  84              		.loc 1 202 31 discriminator 1 view .LVU16
   85 0020 0D2B     		cmp	r3, #13
   86 0022 11D0     		beq	.L4
- 210:Core/Src/main.c ****                 cmdCharIndex++;
-  87              		.loc 1 210 17 is_stmt 1 view .LVU17
- 210:Core/Src/main.c ****                 cmdCharIndex++;
-  88              		.loc 1 210 26 is_stmt 0 view .LVU18
-  89 0024 1E49     		ldr	r1, .L10+12
+ 214:Core/Src/main.c ****                 cmdCharIndex++;
+  87              		.loc 1 214 17 is_stmt 1 view .LVU17
+ 214:Core/Src/main.c ****                 cmdCharIndex++;
+  88              		.loc 1 214 26 is_stmt 0 view .LVU18
+  89 0024 1F49     		ldr	r1, .L10+12
   90 0026 0A78     		ldrb	r2, [r1]
- 210:Core/Src/main.c ****                 cmdCharIndex++;
-  91              		.loc 1 210 41 view .LVU19
-  92 0028 1E48     		ldr	r0, .L10+16
+ 214:Core/Src/main.c ****                 cmdCharIndex++;
+  91              		.loc 1 214 41 view .LVU19
+  92 0028 1F48     		ldr	r0, .L10+16
   93              	.LVL4:
- 210:Core/Src/main.c ****                 cmdCharIndex++;
-  94              		.loc 1 210 41 view .LVU20
+ 214:Core/Src/main.c ****                 cmdCharIndex++;
+  94              		.loc 1 214 41 view .LVU20
   95 002a 8354     		strb	r3, [r0, r2]
- 211:Core/Src/main.c ****             }
-  96              		.loc 1 211 17 is_stmt 1 view .LVU21
- 211:Core/Src/main.c ****             }
-  97              		.loc 1 211 29 is_stmt 0 view .LVU22
+ 215:Core/Src/main.c ****             }
+  96              		.loc 1 215 17 is_stmt 1 view .LVU21
+ 215:Core/Src/main.c ****             }
+  97              		.loc 1 215 29 is_stmt 0 view .LVU22
   98 002c 0132     		adds	r2, r2, #1
   99 002e 0A70     		strb	r2, [r1]
  100              	.LVL5:
  101              	.L7:
- 213:Core/Src/main.c ****         }
- 102              		.loc 1 213 13 is_stmt 1 view .LVU23
- 103 0030 1A49     		ldr	r1, .L10+8
- 104 0032 1D48     		ldr	r0, .L10+20
+ 217:Core/Src/main.c ****         }
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 7
+
+
+ 102              		.loc 1 217 13 is_stmt 1 view .LVU23
+ 103 0030 1B49     		ldr	r1, .L10+8
+ 104 0032 1E48     		ldr	r0, .L10+20
  105 0034 0122     		movs	r2, #1
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 7
-
-
  106 0036 FFF7FEFF 		bl	HAL_UART_Receive_IT
  107              	.LVL6:
  108              	.LBE4:
- 109              		.loc 1 216 1 is_stmt 0 view .LVU24
+ 109              		.loc 1 220 1 is_stmt 0 view .LVU24
  110 003a E7E7     		b	.L1
  111              	.LVL7:
  112              	.L9:
  113              	.LBB5:
- 195:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
- 114              		.loc 1 195 11 is_stmt 1 view .LVU25
- 195:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
- 115              		.loc 1 195 33 is_stmt 0 view .LVU26
- 116 003c 1B4B     		ldr	r3, .L10+24
+ 198:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
+ 114              		.loc 1 198 11 is_stmt 1 view .LVU25
+ 198:Core/Src/main.c ****           xmodemNewPackComingFlag = 1;
+ 115              		.loc 1 198 33 is_stmt 0 view .LVU26
+ 116 003c 1C4B     		ldr	r3, .L10+24
  117 003e 0122     		movs	r2, #1
  118 0040 1A70     		strb	r2, [r3]
- 196:Core/Src/main.c ****         }else{
- 119              		.loc 1 196 11 is_stmt 1 view .LVU27
- 196:Core/Src/main.c ****         }else{
- 120              		.loc 1 196 35 is_stmt 0 view .LVU28
- 121 0042 1B4B     		ldr	r3, .L10+28
+ 199:Core/Src/main.c ****         }else{
+ 119              		.loc 1 199 11 is_stmt 1 view .LVU27
+ 199:Core/Src/main.c ****         }else{
+ 120              		.loc 1 199 35 is_stmt 0 view .LVU28
+ 121 0042 1C4B     		ldr	r3, .L10+28
  122 0044 1A70     		strb	r2, [r3]
  123 0046 E1E7     		b	.L1
  124              	.LVL8:
  125              	.L4:
- 200:Core/Src/main.c ****                 cmdCharIndex = 0;
- 126              		.loc 1 200 17 is_stmt 1 view .LVU29
- 200:Core/Src/main.c ****                 cmdCharIndex = 0;
- 127              		.loc 1 200 26 is_stmt 0 view .LVU30
- 128 0048 154B     		ldr	r3, .L10+12
+ 203:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 126              		.loc 1 203 17 is_stmt 1 view .LVU29
+ 203:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 127              		.loc 1 203 26 is_stmt 0 view .LVU30
+ 128 0048 164B     		ldr	r3, .L10+12
  129              	.LVL9:
- 200:Core/Src/main.c ****                 cmdCharIndex = 0;
- 130              		.loc 1 200 26 view .LVU31
+ 203:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 130              		.loc 1 203 26 view .LVU31
  131 004a 1978     		ldrb	r1, [r3]
- 200:Core/Src/main.c ****                 cmdCharIndex = 0;
- 132              		.loc 1 200 41 view .LVU32
- 133 004c 1548     		ldr	r0, .L10+16
+ 203:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 132              		.loc 1 203 41 view .LVU32
+ 133 004c 1648     		ldr	r0, .L10+16
  134              	.LVL10:
- 200:Core/Src/main.c ****                 cmdCharIndex = 0;
- 135              		.loc 1 200 41 view .LVU33
+ 203:Core/Src/main.c ****                 cmdCharIndex = 0;
+ 135              		.loc 1 203 41 view .LVU33
  136 004e 0022     		movs	r2, #0
  137 0050 4254     		strb	r2, [r0, r1]
- 201:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
- 138              		.loc 1 201 17 is_stmt 1 view .LVU34
- 201:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
- 139              		.loc 1 201 30 is_stmt 0 view .LVU35
+ 204:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
+ 138              		.loc 1 204 17 is_stmt 1 view .LVU34
+ 204:Core/Src/main.c ****                 if(strcmp(cmdBuffer, "download") == 0){
+ 139              		.loc 1 204 30 is_stmt 0 view .LVU35
  140 0052 1A70     		strb	r2, [r3]
- 202:Core/Src/main.c ****                     xmodemDownloadMode = 1;
- 141              		.loc 1 202 17 is_stmt 1 view .LVU36
- 202:Core/Src/main.c ****                     xmodemDownloadMode = 1;
- 142              		.loc 1 202 20 is_stmt 0 view .LVU37
- 143 0054 1749     		ldr	r1, .L10+32
+ 205:Core/Src/main.c ****                     xmodemDownloadMode = 1;
+ 141              		.loc 1 205 17 is_stmt 1 view .LVU36
+ 205:Core/Src/main.c ****                     xmodemDownloadMode = 1;
+ 142              		.loc 1 205 20 is_stmt 0 view .LVU37
+ 143 0054 1849     		ldr	r1, .L10+32
  144 0056 FFF7FEFF 		bl	strcmp
  145              	.LVL11:
- 202:Core/Src/main.c ****                     xmodemDownloadMode = 1;
- 146              		.loc 1 202 19 discriminator 1 view .LVU38
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 8
+
+
+ 205:Core/Src/main.c ****                     xmodemDownloadMode = 1;
+ 146              		.loc 1 205 19 discriminator 1 view .LVU38
  147 005a 0028     		cmp	r0, #0
- 148 005c 0ED1     		bne	.L6
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 8
-
-
- 203:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
- 149              		.loc 1 203 21 is_stmt 1 view .LVU39
- 203:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
- 150              		.loc 1 203 40 is_stmt 0 view .LVU40
- 151 005e 0E4B     		ldr	r3, .L10+4
+ 148 005c 11D1     		bne	.L6
+ 206:Core/Src/main.c ****                     vidPlayFlag = 0;
+ 149              		.loc 1 206 21 is_stmt 1 view .LVU39
+ 206:Core/Src/main.c ****                     vidPlayFlag = 0;
+ 150              		.loc 1 206 40 is_stmt 0 view .LVU40
+ 151 005e 0F4B     		ldr	r3, .L10+4
  152 0060 0122     		movs	r2, #1
  153 0062 1A70     		strb	r2, [r3]
- 204:Core/Src/main.c ****                 }else{
- 154              		.loc 1 204 21 is_stmt 1 view .LVU41
- 155 0064 144C     		ldr	r4, .L10+36
- 156 0066 A389     		ldrh	r3, [r4, #12]
- 157 0068 6289     		ldrh	r2, [r4, #10]
- 158 006a 1449     		ldr	r1, .L10+40
- 159 006c 1448     		ldr	r0, .L10+44
- 160 006e 258A     		ldrh	r5, [r4, #16]
- 161 0070 0195     		str	r5, [sp, #4]
- 162 0072 E489     		ldrh	r4, [r4, #14]
- 163 0074 0094     		str	r4, [sp]
- 164 0076 FFF7FEFF 		bl	xmodemInit
- 165              	.LVL12:
- 166 007a D9E7     		b	.L7
- 167              	.L6:
- 206:Core/Src/main.c ****                     memset(cmdBuffer, 0, sizeof(cmdBuffer));
- 168              		.loc 1 206 21 view .LVU42
- 169 007c 094C     		ldr	r4, .L10+16
- 170 007e 1148     		ldr	r0, .L10+48
- 171 0080 2100     		movs	r1, r4
- 172 0082 FFF7FEFF 		bl	printf
- 173              	.LVL13:
- 207:Core/Src/main.c ****                 }
- 174              		.loc 1 207 21 view .LVU43
- 175 0086 0A22     		movs	r2, #10
- 176 0088 0021     		movs	r1, #0
- 177 008a 2000     		movs	r0, r4
- 178 008c FFF7FEFF 		bl	memset
- 179              	.LVL14:
- 180 0090 CEE7     		b	.L7
- 181              	.L11:
- 182 0092 C046     		.align	2
- 183              	.L10:
- 184 0094 00380140 		.word	1073821696
- 185 0098 00000000 		.word	xmodemDownloadMode
- 186 009c 00000000 		.word	uart_rx_byte
- 187 00a0 00000000 		.word	cmdCharIndex.1
- 188 00a4 00000000 		.word	cmdBuffer.0
- 189 00a8 00000000 		.word	huart1
- 190 00ac 00000000 		.word	xmodemDownloadingFlag
- 191 00b0 00000000 		.word	xmodemNewPackComingFlag
- 192 00b4 00000000 		.word	.LC6
- 193 00b8 00000000 		.word	vidInfo
- 194 00bc 00000000 		.word	xmodemBuffer
- 195 00c0 00000000 		.word	xmodemHandle
- 196 00c4 0C000000 		.word	.LC11
- 197              	.LBE5:
- 198              		.cfi_endproc
- 199              	.LFE347:
- 201              		.section	.text.Error_Handler,"ax",%progbits
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 9
+ 207:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
+ 154              		.loc 1 207 21 is_stmt 1 view .LVU41
+ 207:Core/Src/main.c ****                     xmodemInit(&xmodemHandle, xmodemBuffer, vidInfo.vidWidth, vidInfo.vidHeight, vi
+ 155              		.loc 1 207 33 is_stmt 0 view .LVU42
+ 156 0064 154B     		ldr	r3, .L10+36
+ 157 0066 0022     		movs	r2, #0
+ 158 0068 1A70     		strb	r2, [r3]
+ 208:Core/Src/main.c ****                 }else{
+ 159              		.loc 1 208 21 is_stmt 1 view .LVU43
+ 160 006a 154C     		ldr	r4, .L10+40
+ 161 006c A389     		ldrh	r3, [r4, #12]
+ 162 006e 6289     		ldrh	r2, [r4, #10]
+ 163 0070 1449     		ldr	r1, .L10+44
+ 164 0072 1548     		ldr	r0, .L10+48
+ 165 0074 258A     		ldrh	r5, [r4, #16]
+ 166 0076 0195     		str	r5, [sp, #4]
+ 167 0078 E489     		ldrh	r4, [r4, #14]
+ 168 007a 0094     		str	r4, [sp]
+ 169 007c FFF7FEFF 		bl	xmodemInit
+ 170              	.LVL12:
+ 171 0080 D6E7     		b	.L7
+ 172              	.L6:
+ 210:Core/Src/main.c ****                     memset(cmdBuffer, 0, sizeof(cmdBuffer));
+ 173              		.loc 1 210 21 view .LVU44
+ 174 0082 094C     		ldr	r4, .L10+16
+ 175 0084 1148     		ldr	r0, .L10+52
+ 176 0086 2100     		movs	r1, r4
+ 177 0088 FFF7FEFF 		bl	printf
+ 178              	.LVL13:
+ 211:Core/Src/main.c ****                 }
+ 179              		.loc 1 211 21 view .LVU45
+ 180 008c 0A22     		movs	r2, #10
+ 181 008e 0021     		movs	r1, #0
+ 182 0090 2000     		movs	r0, r4
+ 183 0092 FFF7FEFF 		bl	memset
+ 184              	.LVL14:
+ 185 0096 CBE7     		b	.L7
+ 186              	.L11:
+ 187              		.align	2
+ 188              	.L10:
+ 189 0098 00380140 		.word	1073821696
+ 190 009c 00000000 		.word	xmodemDownloadMode
+ 191 00a0 00000000 		.word	uart_rx_byte
+ 192 00a4 00000000 		.word	cmdCharIndex.1
+ 193 00a8 00000000 		.word	cmdBuffer.0
+ 194 00ac 00000000 		.word	huart1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 9
 
 
- 202              		.align	1
- 203              		.global	Error_Handler
- 204              		.syntax unified
- 205              		.code	16
- 206              		.thumb_func
- 208              	Error_Handler:
- 209              	.LFB348:
- 217:Core/Src/main.c **** /* USER CODE END 4 */
- 218:Core/Src/main.c **** 
- 219:Core/Src/main.c **** /**
- 220:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
- 221:Core/Src/main.c ****   * @retval None
- 222:Core/Src/main.c ****   */
- 223:Core/Src/main.c **** void Error_Handler(void)
- 224:Core/Src/main.c **** {
- 210              		.loc 1 224 1 view -0
- 211              		.cfi_startproc
- 212              		@ Volatile: function does not return.
- 213              		@ args = 0, pretend = 0, frame = 0
- 214              		@ frame_needed = 0, uses_anonymous_args = 0
- 215              		@ link register save eliminated.
- 225:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
- 226:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
- 227:Core/Src/main.c ****   __disable_irq();
- 216              		.loc 1 227 3 view .LVU45
- 217              	.LBB6:
- 218              	.LBI6:
- 219              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
+ 195 00b0 00000000 		.word	xmodemDownloadingFlag
+ 196 00b4 00000000 		.word	xmodemNewPackComingFlag
+ 197 00b8 00000000 		.word	.LC6
+ 198 00bc 00000000 		.word	vidPlayFlag
+ 199 00c0 00000000 		.word	vidInfo
+ 200 00c4 00000000 		.word	xmodemBuffer
+ 201 00c8 00000000 		.word	xmodemHandle
+ 202 00cc 0C000000 		.word	.LC12
+ 203              	.LBE5:
+ 204              		.cfi_endproc
+ 205              	.LFE347:
+ 207              		.section	.text.Error_Handler,"ax",%progbits
+ 208              		.align	1
+ 209              		.global	Error_Handler
+ 210              		.syntax unified
+ 211              		.code	16
+ 212              		.thumb_func
+ 214              	Error_Handler:
+ 215              	.LFB348:
+ 221:Core/Src/main.c **** /* USER CODE END 4 */
+ 222:Core/Src/main.c **** 
+ 223:Core/Src/main.c **** /**
+ 224:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 225:Core/Src/main.c ****   * @retval None
+ 226:Core/Src/main.c ****   */
+ 227:Core/Src/main.c **** void Error_Handler(void)
+ 228:Core/Src/main.c **** {
+ 216              		.loc 1 228 1 view -0
+ 217              		.cfi_startproc
+ 218              		@ Volatile: function does not return.
+ 219              		@ args = 0, pretend = 0, frame = 0
+ 220              		@ frame_needed = 0, uses_anonymous_args = 0
+ 221              		@ link register save eliminated.
+ 229:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 230:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 231:Core/Src/main.c ****   __disable_irq();
+ 222              		.loc 1 231 3 view .LVU47
+ 223              	.LBB6:
+ 224              	.LBI6:
+ 225              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
    1:Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
    2:Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
    3:Drivers/CMSIS/Include/cmsis_gcc.h ****  * @brief    CMSIS compiler GCC header file
@@ -526,6 +538,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   15:Drivers/CMSIS/Include/cmsis_gcc.h ****  *
   16:Drivers/CMSIS/Include/cmsis_gcc.h ****  * www.apache.org/licenses/LICENSE-2.0
   17:Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 10
+
+
   18:Drivers/CMSIS/Include/cmsis_gcc.h ****  * Unless required by applicable law or agreed to in writing, software
   19:Drivers/CMSIS/Include/cmsis_gcc.h ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
   20:Drivers/CMSIS/Include/cmsis_gcc.h ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -538,9 +553,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   27:Drivers/CMSIS/Include/cmsis_gcc.h **** 
   28:Drivers/CMSIS/Include/cmsis_gcc.h **** /* ignore some GCC warnings */
   29:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic push
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 10
-
-
   30:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wsign-conversion"
   31:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
   32:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
@@ -586,6 +598,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   72:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
   73:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
   74:Drivers/CMSIS/Include/cmsis_gcc.h ****   struct __attribute__((packed)) T_UINT32 { uint32_t v; };
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 11
+
+
   75:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
   76:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32(x)                  (((struct T_UINT32 *)(x))->v)
   77:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
@@ -598,9 +613,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
   84:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_WRITE(addr, val)    (void)((((struct T_UINT16_WRITE *)(void *)(addr))-
   85:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   86:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_READ
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 11
-
-
   87:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
   88:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
   89:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
@@ -646,6 +658,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  129:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  130:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  131:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE __NO_RETURN void __cmsis_start(void)
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 12
+
+
  132:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  133:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern void _start(void) __NO_RETURN;
  134:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -658,9 +673,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  141:Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
  142:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
  143:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 12
-
-
  144:Drivers/CMSIS/Include/cmsis_gcc.h ****   } __zero_table_t;
  145:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  146:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_start__;
@@ -706,6 +718,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  186:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __STACK_SEAL
  187:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __STACK_SEAL              __StackSeal
  188:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 13
+
+
  189:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  190:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __TZ_STACK_SEAL_SIZE
  191:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __TZ_STACK_SEAL_SIZE      8U
@@ -718,9 +733,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  198:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  199:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __TZ_set_STACKSEAL_S (uint32_t* stackTop) {
  200:Drivers/CMSIS/Include/cmsis_gcc.h ****   *((uint64_t *)stackTop) = __TZ_STACK_SEAL_VALUE;
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 13
-
-
  201:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  202:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  203:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -766,6 +778,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  243:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  244:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  245:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 14
+
+
  246:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Send Event
  247:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Send Event is a hint instruction. It causes an event to be signaled to the CPU.
  248:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -778,9 +793,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  255:Drivers/CMSIS/Include/cmsis_gcc.h ****            so that all instructions following the ISB are fetched from cache or memory,
  256:Drivers/CMSIS/Include/cmsis_gcc.h ****            after the instruction has been completed.
  257:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 14
-
-
  258:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __ISB(void)
  259:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  260:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("isb 0xF":::"memory");
@@ -826,6 +838,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  300:Drivers/CMSIS/Include/cmsis_gcc.h ****   return result;
  301:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  302:Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 15
+
+
  303:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  304:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  305:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -838,9 +853,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  312:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  313:Drivers/CMSIS/Include/cmsis_gcc.h ****   uint32_t result;
  314:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 15
-
-
  315:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM ("rev16 %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
  316:Drivers/CMSIS/Include/cmsis_gcc.h ****   return result;
  317:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -886,6 +898,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  357:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  358:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Breakpoint
  359:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Causes the processor to enter Debug state.
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 16
+
+
  360:Drivers/CMSIS/Include/cmsis_gcc.h ****            Debug tools can use this to investigate system state when the instruction at a particula
  361:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    value  is ignored by the processor.
  362:Drivers/CMSIS/Include/cmsis_gcc.h ****                  If required, a debugger can use it to store additional information about the break
@@ -898,9 +913,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  369:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Reverses the bit order of the given value.
  370:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    value  Value to reverse
  371:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Reversed value
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 16
-
-
  372:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  373:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value)
  374:Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -946,6 +958,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  414:Drivers/CMSIS/Include/cmsis_gcc.h ****   if (value == 0U)
  415:Drivers/CMSIS/Include/cmsis_gcc.h ****   {
  416:Drivers/CMSIS/Include/cmsis_gcc.h ****     return 32U;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 17
+
+
  417:Drivers/CMSIS/Include/cmsis_gcc.h ****   }
  418:Drivers/CMSIS/Include/cmsis_gcc.h ****   return __builtin_clz(value);
  419:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -958,9 +973,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  426:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  427:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   LDR Exclusive (8 bit)
  428:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive LDR instruction for 8 bit value.
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 17
-
-
  429:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  430:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             value of type uint8_t at (*ptr)
  431:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1006,6 +1018,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  471:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   LDR Exclusive (32 bit)
  472:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive LDR instruction for 32 bit values.
  473:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 18
+
+
  474:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint32_t at (*ptr)
  475:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  476:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __LDREXW(volatile uint32_t *addr)
@@ -1018,9 +1033,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  483:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  484:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  485:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 18
-
-
  486:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   STR Exclusive (8 bit)
  487:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive STR instruction for 8 bit values.
  488:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
@@ -1066,6 +1078,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  528:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  529:Drivers/CMSIS/Include/cmsis_gcc.h ****    uint32_t result;
  530:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 19
+
+
  531:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("strex %0, %2, %1" : "=&r" (result), "=Q" (*addr) : "r" (value) );
  532:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  533:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -1078,9 +1093,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  540:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __CLREX(void)
  541:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  542:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("clrex" ::: "memory");
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 19
-
-
  543:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  544:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  545:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif /* ((defined (__ARM_ARCH_7M__      ) && (__ARM_ARCH_7M__      == 1)) || \
@@ -1126,6 +1138,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  585:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  586:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  587:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Rotate Right with Extend (32 bit)
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 20
+
+
  588:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Moves each bit of a bitstring right by one bit.
  589:Drivers/CMSIS/Include/cmsis_gcc.h ****            The carry input is shifted in at the left end of the bitstring.
  590:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    value  Value to rotate
@@ -1138,9 +1153,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  597:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("rrx %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
  598:Drivers/CMSIS/Include/cmsis_gcc.h ****   return(result);
  599:Drivers/CMSIS/Include/cmsis_gcc.h **** }
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 20
-
-
  600:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  601:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  602:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1186,6 +1198,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  642:Drivers/CMSIS/Include/cmsis_gcc.h ****    return ((uint16_t) result);    /* Add explicit type cast here */
  643:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  644:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 21
+
+
  645:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  646:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  647:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   LDRT Unprivileged (32 bit)
@@ -1198,9 +1213,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  654:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
  655:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  656:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrt %0, %1" : "=r" (result) : "Q" (*ptr) );
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 21
-
-
  657:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  658:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  659:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1246,6 +1258,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  699:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  700:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  701:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Signed Saturate
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 22
+
+
  702:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates a signed value.
  703:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to be saturated
  704:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    sat  Bit position to saturate to (1..32)
@@ -1258,9 +1273,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  711:Drivers/CMSIS/Include/cmsis_gcc.h ****     const int32_t max = (int32_t)((1U << (sat - 1U)) - 1U);
  712:Drivers/CMSIS/Include/cmsis_gcc.h ****     const int32_t min = -1 - max ;
  713:Drivers/CMSIS/Include/cmsis_gcc.h ****     if (val > max)
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 22
-
-
  714:Drivers/CMSIS/Include/cmsis_gcc.h ****     {
  715:Drivers/CMSIS/Include/cmsis_gcc.h ****       return max;
  716:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
@@ -1306,6 +1318,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  756:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  757:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire (8 bit)
  758:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDAB instruction for 8 bit value.
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 23
+
+
  759:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  760:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             value of type uint8_t at (*ptr)
  761:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1318,9 +1333,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  768:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  769:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  770:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 23
-
-
  771:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  772:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire (16 bit)
  773:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDAH instruction for 16 bit values.
@@ -1366,6 +1378,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  813:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  814:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Store-Release (16 bit)
  815:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STLH instruction for 16 bit values.
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 24
+
+
  816:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  817:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
  818:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1378,9 +1393,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  825:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  826:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Store-Release (32 bit)
  827:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STL instruction for 32 bit values.
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 24
-
-
  828:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  829:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
  830:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1426,6 +1438,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  870:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  871:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint32_t at (*ptr)
  872:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 25
+
+
  873:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __LDAEX(volatile uint32_t *ptr)
  874:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  875:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
@@ -1438,9 +1453,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  882:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  883:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Store-Release Exclusive (8 bit)
  884:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STLB exclusive instruction for 8 bit values.
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 25
-
-
  885:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  886:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
  887:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return          0  Function succeeded
@@ -1486,6 +1498,9 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  927:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  928:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("stlex %0, %2, %1" : "=&r" (result), "=Q" (*ptr) : "r" ((uint32_t)value) : "memo
  929:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 26
+
+
  930:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  931:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  932:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif /* ((defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || \
@@ -1498,9 +1513,6 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  939:Drivers/CMSIS/Include/cmsis_gcc.h **** /** \ingroup  CMSIS_Core_FunctionInterface
  940:Drivers/CMSIS/Include/cmsis_gcc.h ****     \defgroup CMSIS_Core_RegAccFunctions CMSIS Core Register Access Functions
  941:Drivers/CMSIS/Include/cmsis_gcc.h ****   @{
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 26
-
-
  942:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  943:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  944:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1520,519 +1532,535 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 1
  958:Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
  959:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  960:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
- 220              		.loc 2 960 27 view .LVU46
- 221              	.LBB7:
+ 226              		.loc 2 960 27 view .LVU48
+ 227              	.LBB7:
  961:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  962:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
- 222              		.loc 2 962 3 view .LVU47
- 223              		.syntax divided
- 224              	@ 962 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
- 225 0000 72B6     		cpsid i
- 226              	@ 0 "" 2
- 227              		.thumb
- 228              		.syntax unified
- 229              	.L13:
- 230              	.LBE7:
- 231              	.LBE6:
- 228:Core/Src/main.c ****   while (1)
- 232              		.loc 1 228 3 view .LVU48
- 229:Core/Src/main.c ****   {
- 230:Core/Src/main.c ****   }
- 233              		.loc 1 230 3 view .LVU49
- 228:Core/Src/main.c ****   while (1)
- 234              		.loc 1 228 9 view .LVU50
- 235 0002 FEE7     		b	.L13
- 236              		.cfi_endproc
- 237              	.LFE348:
- 239              		.section	.text.SystemClock_Config,"ax",%progbits
- 240              		.align	1
- 241              		.global	SystemClock_Config
- 242              		.syntax unified
- 243              		.code	16
- 244              		.thumb_func
- 246              	SystemClock_Config:
- 247              	.LFB346:
- 155:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 248              		.loc 1 155 1 view -0
- 249              		.cfi_startproc
- 250              		@ args = 0, pretend = 0, frame = 48
- 251              		@ frame_needed = 0, uses_anonymous_args = 0
- 252 0000 10B5     		push	{r4, lr}
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 27
+ 228              		.loc 2 962 3 view .LVU49
+ 229              		.syntax divided
+ 230              	@ 962 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 231 0000 72B6     		cpsid i
+ 232              	@ 0 "" 2
+ 233              		.thumb
+ 234              		.syntax unified
+ 235              	.L13:
+ 236              	.LBE7:
+ 237              	.LBE6:
+ 232:Core/Src/main.c ****   while (1)
+ 238              		.loc 1 232 3 view .LVU50
+ 233:Core/Src/main.c ****   {
+ 234:Core/Src/main.c ****   }
+ 239              		.loc 1 234 3 view .LVU51
+ 232:Core/Src/main.c ****   while (1)
+ 240              		.loc 1 232 9 view .LVU52
+ 241 0002 FEE7     		b	.L13
+ 242              		.cfi_endproc
+ 243              	.LFE348:
+ 245              		.section	.text.SystemClock_Config,"ax",%progbits
+ 246              		.align	1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 27
 
 
- 253              	.LCFI2:
- 254              		.cfi_def_cfa_offset 8
- 255              		.cfi_offset 4, -8
- 256              		.cfi_offset 14, -4
- 257 0002 8CB0     		sub	sp, sp, #48
- 258              	.LCFI3:
- 259              		.cfi_def_cfa_offset 56
- 156:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 260              		.loc 1 156 3 view .LVU52
- 156:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 261              		.loc 1 156 22 is_stmt 0 view .LVU53
- 262 0004 05AC     		add	r4, sp, #20
- 263 0006 1C22     		movs	r2, #28
- 264 0008 0021     		movs	r1, #0
- 265 000a 2000     		movs	r0, r4
- 266 000c FFF7FEFF 		bl	memset
- 267              	.LVL15:
- 157:Core/Src/main.c **** 
- 268              		.loc 1 157 3 is_stmt 1 view .LVU54
- 157:Core/Src/main.c **** 
- 269              		.loc 1 157 22 is_stmt 0 view .LVU55
- 270 0010 1422     		movs	r2, #20
- 271 0012 0021     		movs	r1, #0
- 272 0014 6846     		mov	r0, sp
- 273 0016 FFF7FEFF 		bl	memset
- 274              	.LVL16:
- 159:Core/Src/main.c **** 
- 275              		.loc 1 159 3 is_stmt 1 view .LVU56
- 276 001a 134A     		ldr	r2, .L19
- 277 001c 1368     		ldr	r3, [r2]
- 278 001e 0721     		movs	r1, #7
- 279 0020 8B43     		bics	r3, r1
- 280 0022 0639     		subs	r1, r1, #6
- 281 0024 0B43     		orrs	r3, r1
- 282 0026 1360     		str	r3, [r2]
- 164:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 283              		.loc 1 164 3 view .LVU57
- 164:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 284              		.loc 1 164 36 is_stmt 0 view .LVU58
- 285 0028 0223     		movs	r3, #2
- 286 002a 0593     		str	r3, [sp, #20]
- 165:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
- 287              		.loc 1 165 3 is_stmt 1 view .LVU59
- 165:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
- 288              		.loc 1 165 30 is_stmt 0 view .LVU60
- 289 002c FE33     		adds	r3, r3, #254
- 290 002e 0893     		str	r3, [sp, #32]
- 166:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 291              		.loc 1 166 3 is_stmt 1 view .LVU61
- 166:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 292              		.loc 1 166 28 is_stmt 0 view .LVU62
- 293 0030 0023     		movs	r3, #0
- 294 0032 0993     		str	r3, [sp, #36]
- 167:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 295              		.loc 1 167 3 is_stmt 1 view .LVU63
- 167:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 296              		.loc 1 167 41 is_stmt 0 view .LVU64
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 28
+ 247              		.global	SystemClock_Config
+ 248              		.syntax unified
+ 249              		.code	16
+ 250              		.thumb_func
+ 252              	SystemClock_Config:
+ 253              	.LFB346:
+ 158:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 254              		.loc 1 158 1 view -0
+ 255              		.cfi_startproc
+ 256              		@ args = 0, pretend = 0, frame = 48
+ 257              		@ frame_needed = 0, uses_anonymous_args = 0
+ 258 0000 10B5     		push	{r4, lr}
+ 259              	.LCFI2:
+ 260              		.cfi_def_cfa_offset 8
+ 261              		.cfi_offset 4, -8
+ 262              		.cfi_offset 14, -4
+ 263 0002 8CB0     		sub	sp, sp, #48
+ 264              	.LCFI3:
+ 265              		.cfi_def_cfa_offset 56
+ 159:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 266              		.loc 1 159 3 view .LVU54
+ 159:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 267              		.loc 1 159 22 is_stmt 0 view .LVU55
+ 268 0004 05AC     		add	r4, sp, #20
+ 269 0006 1C22     		movs	r2, #28
+ 270 0008 0021     		movs	r1, #0
+ 271 000a 2000     		movs	r0, r4
+ 272 000c FFF7FEFF 		bl	memset
+ 273              	.LVL15:
+ 160:Core/Src/main.c **** 
+ 274              		.loc 1 160 3 is_stmt 1 view .LVU56
+ 160:Core/Src/main.c **** 
+ 275              		.loc 1 160 22 is_stmt 0 view .LVU57
+ 276 0010 1422     		movs	r2, #20
+ 277 0012 0021     		movs	r1, #0
+ 278 0014 6846     		mov	r0, sp
+ 279 0016 FFF7FEFF 		bl	memset
+ 280              	.LVL16:
+ 162:Core/Src/main.c **** 
+ 281              		.loc 1 162 3 is_stmt 1 view .LVU58
+ 282 001a 134A     		ldr	r2, .L19
+ 283 001c 1368     		ldr	r3, [r2]
+ 284 001e 0721     		movs	r1, #7
+ 285 0020 8B43     		bics	r3, r1
+ 286 0022 0639     		subs	r1, r1, #6
+ 287 0024 0B43     		orrs	r3, r1
+ 288 0026 1360     		str	r3, [r2]
+ 167:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 289              		.loc 1 167 3 view .LVU59
+ 167:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 290              		.loc 1 167 36 is_stmt 0 view .LVU60
+ 291 0028 0223     		movs	r3, #2
+ 292 002a 0593     		str	r3, [sp, #20]
+ 168:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
+ 293              		.loc 1 168 3 is_stmt 1 view .LVU61
+ 168:Core/Src/main.c ****   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
+ 294              		.loc 1 168 30 is_stmt 0 view .LVU62
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 28
 
 
- 297 0034 4033     		adds	r3, r3, #64
- 298 0036 0A93     		str	r3, [sp, #40]
- 168:Core/Src/main.c ****   {
- 299              		.loc 1 168 3 is_stmt 1 view .LVU65
- 168:Core/Src/main.c ****   {
- 300              		.loc 1 168 7 is_stmt 0 view .LVU66
- 301 0038 2000     		movs	r0, r4
- 302 003a FFF7FEFF 		bl	HAL_RCC_OscConfig
- 303              	.LVL17:
- 168:Core/Src/main.c ****   {
- 304              		.loc 1 168 6 discriminator 1 view .LVU67
- 305 003e 0028     		cmp	r0, #0
- 306 0040 0ED1     		bne	.L17
- 175:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
- 307              		.loc 1 175 3 is_stmt 1 view .LVU68
- 175:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
- 308              		.loc 1 175 31 is_stmt 0 view .LVU69
- 309 0042 6846     		mov	r0, sp
- 310 0044 0723     		movs	r3, #7
- 311 0046 0093     		str	r3, [sp]
- 177:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
- 312              		.loc 1 177 3 is_stmt 1 view .LVU70
- 177:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
- 313              		.loc 1 177 34 is_stmt 0 view .LVU71
- 314 0048 0023     		movs	r3, #0
- 315 004a 0193     		str	r3, [sp, #4]
- 178:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
- 316              		.loc 1 178 3 is_stmt 1 view .LVU72
- 178:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
- 317              		.loc 1 178 35 is_stmt 0 view .LVU73
- 318 004c 0293     		str	r3, [sp, #8]
- 179:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
- 319              		.loc 1 179 3 is_stmt 1 view .LVU74
- 179:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
- 320              		.loc 1 179 35 is_stmt 0 view .LVU75
- 321 004e 0393     		str	r3, [sp, #12]
- 180:Core/Src/main.c **** 
- 322              		.loc 1 180 3 is_stmt 1 view .LVU76
- 180:Core/Src/main.c **** 
- 323              		.loc 1 180 36 is_stmt 0 view .LVU77
- 324 0050 0493     		str	r3, [sp, #16]
- 182:Core/Src/main.c ****   {
- 325              		.loc 1 182 3 is_stmt 1 view .LVU78
- 182:Core/Src/main.c ****   {
- 326              		.loc 1 182 7 is_stmt 0 view .LVU79
- 327 0052 0121     		movs	r1, #1
- 328 0054 FFF7FEFF 		bl	HAL_RCC_ClockConfig
- 329              	.LVL18:
- 182:Core/Src/main.c ****   {
- 330              		.loc 1 182 6 discriminator 1 view .LVU80
- 331 0058 0028     		cmp	r0, #0
- 332 005a 03D1     		bne	.L18
- 186:Core/Src/main.c **** 
- 333              		.loc 1 186 1 view .LVU81
- 334 005c 0CB0     		add	sp, sp, #48
- 335              		@ sp needed
- 336 005e 10BD     		pop	{r4, pc}
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 29
+ 295 002c FE33     		adds	r3, r3, #254
+ 296 002e 0893     		str	r3, [sp, #32]
+ 169:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 297              		.loc 1 169 3 is_stmt 1 view .LVU63
+ 169:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 298              		.loc 1 169 28 is_stmt 0 view .LVU64
+ 299 0030 0023     		movs	r3, #0
+ 300 0032 0993     		str	r3, [sp, #36]
+ 170:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 301              		.loc 1 170 3 is_stmt 1 view .LVU65
+ 170:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 302              		.loc 1 170 41 is_stmt 0 view .LVU66
+ 303 0034 4033     		adds	r3, r3, #64
+ 304 0036 0A93     		str	r3, [sp, #40]
+ 171:Core/Src/main.c ****   {
+ 305              		.loc 1 171 3 is_stmt 1 view .LVU67
+ 171:Core/Src/main.c ****   {
+ 306              		.loc 1 171 7 is_stmt 0 view .LVU68
+ 307 0038 2000     		movs	r0, r4
+ 308 003a FFF7FEFF 		bl	HAL_RCC_OscConfig
+ 309              	.LVL17:
+ 171:Core/Src/main.c ****   {
+ 310              		.loc 1 171 6 discriminator 1 view .LVU69
+ 311 003e 0028     		cmp	r0, #0
+ 312 0040 0ED1     		bne	.L17
+ 178:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
+ 313              		.loc 1 178 3 is_stmt 1 view .LVU70
+ 178:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
+ 314              		.loc 1 178 31 is_stmt 0 view .LVU71
+ 315 0042 6846     		mov	r0, sp
+ 316 0044 0723     		movs	r3, #7
+ 317 0046 0093     		str	r3, [sp]
+ 180:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+ 318              		.loc 1 180 3 is_stmt 1 view .LVU72
+ 180:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+ 319              		.loc 1 180 34 is_stmt 0 view .LVU73
+ 320 0048 0023     		movs	r3, #0
+ 321 004a 0193     		str	r3, [sp, #4]
+ 181:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
+ 322              		.loc 1 181 3 is_stmt 1 view .LVU74
+ 181:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
+ 323              		.loc 1 181 35 is_stmt 0 view .LVU75
+ 324 004c 0293     		str	r3, [sp, #8]
+ 182:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
+ 325              		.loc 1 182 3 is_stmt 1 view .LVU76
+ 182:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
+ 326              		.loc 1 182 35 is_stmt 0 view .LVU77
+ 327 004e 0393     		str	r3, [sp, #12]
+ 183:Core/Src/main.c **** 
+ 328              		.loc 1 183 3 is_stmt 1 view .LVU78
+ 183:Core/Src/main.c **** 
+ 329              		.loc 1 183 36 is_stmt 0 view .LVU79
+ 330 0050 0493     		str	r3, [sp, #16]
+ 185:Core/Src/main.c ****   {
+ 331              		.loc 1 185 3 is_stmt 1 view .LVU80
+ 185:Core/Src/main.c ****   {
+ 332              		.loc 1 185 7 is_stmt 0 view .LVU81
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 29
 
 
- 337              	.L17:
- 170:Core/Src/main.c ****   }
- 338              		.loc 1 170 5 is_stmt 1 view .LVU82
- 339 0060 FFF7FEFF 		bl	Error_Handler
- 340              	.LVL19:
- 341              	.L18:
- 184:Core/Src/main.c ****   }
- 342              		.loc 1 184 5 view .LVU83
- 343 0064 FFF7FEFF 		bl	Error_Handler
- 344              	.LVL20:
- 345              	.L20:
- 346              		.align	2
- 347              	.L19:
- 348 0068 00200240 		.word	1073881088
- 349              		.cfi_endproc
- 350              	.LFE346:
- 352              		.section	.rodata.main.str1.4,"aMS",%progbits,1
- 353              		.align	2
- 354              	.LC21:
- 355 0000 446F776E 		.ascii	"Download Mode...\000"
- 355      6C6F6164 
- 355      204D6F64 
- 355      652E2E2E 
- 355      00
- 356              		.section	.text.main,"ax",%progbits
- 357              		.align	1
- 358              		.global	main
- 359              		.syntax unified
- 360              		.code	16
- 361              		.thumb_func
- 363              	main:
- 364              	.LFB345:
-  81:Core/Src/main.c **** 
- 365              		.loc 1 81 1 view -0
- 366              		.cfi_startproc
- 367              		@ Volatile: function does not return.
- 368              		@ args = 0, pretend = 0, frame = 0
- 369              		@ frame_needed = 0, uses_anonymous_args = 0
- 370 0000 00B5     		push	{lr}
- 371              	.LCFI4:
- 372              		.cfi_def_cfa_offset 4
- 373              		.cfi_offset 14, -4
- 374 0002 85B0     		sub	sp, sp, #20
- 375              	.LCFI5:
- 376              		.cfi_def_cfa_offset 24
-  90:Core/Src/main.c **** 
- 377              		.loc 1 90 3 view .LVU85
- 378 0004 FFF7FEFF 		bl	HAL_Init
- 379              	.LVL21:
-  97:Core/Src/main.c **** 
- 380              		.loc 1 97 3 view .LVU86
- 381 0008 FFF7FEFF 		bl	SystemClock_Config
- 382              	.LVL22:
- 104:Core/Src/main.c ****   MX_DMA_Init();
- 383              		.loc 1 104 3 view .LVU87
- 384 000c FFF7FEFF 		bl	MX_GPIO_Init
- 385              	.LVL23:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 30
+ 333 0052 0121     		movs	r1, #1
+ 334 0054 FFF7FEFF 		bl	HAL_RCC_ClockConfig
+ 335              	.LVL18:
+ 185:Core/Src/main.c ****   {
+ 336              		.loc 1 185 6 discriminator 1 view .LVU82
+ 337 0058 0028     		cmp	r0, #0
+ 338 005a 03D1     		bne	.L18
+ 189:Core/Src/main.c **** 
+ 339              		.loc 1 189 1 view .LVU83
+ 340 005c 0CB0     		add	sp, sp, #48
+ 341              		@ sp needed
+ 342 005e 10BD     		pop	{r4, pc}
+ 343              	.L17:
+ 173:Core/Src/main.c ****   }
+ 344              		.loc 1 173 5 is_stmt 1 view .LVU84
+ 345 0060 FFF7FEFF 		bl	Error_Handler
+ 346              	.LVL19:
+ 347              	.L18:
+ 187:Core/Src/main.c ****   }
+ 348              		.loc 1 187 5 view .LVU85
+ 349 0064 FFF7FEFF 		bl	Error_Handler
+ 350              	.LVL20:
+ 351              	.L20:
+ 352              		.align	2
+ 353              	.L19:
+ 354 0068 00200240 		.word	1073881088
+ 355              		.cfi_endproc
+ 356              	.LFE346:
+ 358              		.section	.rodata.main.str1.4,"aMS",%progbits,1
+ 359              		.align	2
+ 360              	.LC22:
+ 361 0000 446F776E 		.ascii	"Download Mode...\000"
+ 361      6C6F6164 
+ 361      204D6F64 
+ 361      652E2E2E 
+ 361      00
+ 362              		.section	.text.main,"ax",%progbits
+ 363              		.align	1
+ 364              		.global	main
+ 365              		.syntax unified
+ 366              		.code	16
+ 367              		.thumb_func
+ 369              	main:
+ 370              	.LFB345:
+  83:Core/Src/main.c **** 
+ 371              		.loc 1 83 1 view -0
+ 372              		.cfi_startproc
+ 373              		@ Volatile: function does not return.
+ 374              		@ args = 0, pretend = 0, frame = 0
+ 375              		@ frame_needed = 0, uses_anonymous_args = 0
+ 376 0000 00B5     		push	{lr}
+ 377              	.LCFI4:
+ 378              		.cfi_def_cfa_offset 4
+ 379              		.cfi_offset 14, -4
+ 380 0002 85B0     		sub	sp, sp, #20
+ 381              	.LCFI5:
+ 382              		.cfi_def_cfa_offset 24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 30
 
 
- 105:Core/Src/main.c ****   MX_SPI1_Init();
- 386              		.loc 1 105 3 view .LVU88
- 387 0010 FFF7FEFF 		bl	MX_DMA_Init
- 388              	.LVL24:
- 106:Core/Src/main.c ****   MX_USART1_UART_Init();
+  92:Core/Src/main.c **** 
+ 383              		.loc 1 92 3 view .LVU87
+ 384 0004 FFF7FEFF 		bl	HAL_Init
+ 385              	.LVL21:
+  99:Core/Src/main.c **** 
+ 386              		.loc 1 99 3 view .LVU88
+ 387 0008 FFF7FEFF 		bl	SystemClock_Config
+ 388              	.LVL22:
+ 106:Core/Src/main.c ****   MX_DMA_Init();
  389              		.loc 1 106 3 view .LVU89
- 390 0014 FFF7FEFF 		bl	MX_SPI1_Init
- 391              	.LVL25:
- 107:Core/Src/main.c ****   MX_ADC1_Init();
+ 390 000c FFF7FEFF 		bl	MX_GPIO_Init
+ 391              	.LVL23:
+ 107:Core/Src/main.c ****   MX_SPI1_Init();
  392              		.loc 1 107 3 view .LVU90
- 393 0018 FFF7FEFF 		bl	MX_USART1_UART_Init
- 394              	.LVL26:
- 108:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 393 0010 FFF7FEFF 		bl	MX_DMA_Init
+ 394              	.LVL24:
+ 108:Core/Src/main.c ****   MX_USART1_UART_Init();
  395              		.loc 1 108 3 view .LVU91
- 396 001c FFF7FEFF 		bl	MX_ADC1_Init
- 397              	.LVL27:
- 111:Core/Src/main.c ****   ST7735_BackLight_OFF();
- 398              		.loc 1 111 3 view .LVU92
- 399 0020 FFF7FEFF 		bl	W25QXX_InitConfig
- 400              	.LVL28:
- 112:Core/Src/main.c ****   ST7735_Init();
- 401              		.loc 1 112 3 view .LVU93
- 402 0024 FFF7FEFF 		bl	ST7735_BackLight_OFF
- 403              	.LVL29:
- 113:Core/Src/main.c ****   ST7735_FillScreen(ST7735_BLUE);
+ 396 0014 FFF7FEFF 		bl	MX_SPI1_Init
+ 397              	.LVL25:
+ 109:Core/Src/main.c ****   MX_ADC1_Init();
+ 398              		.loc 1 109 3 view .LVU92
+ 399 0018 FFF7FEFF 		bl	MX_USART1_UART_Init
+ 400              	.LVL26:
+ 110:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 401              		.loc 1 110 3 view .LVU93
+ 402 001c FFF7FEFF 		bl	MX_ADC1_Init
+ 403              	.LVL27:
+ 113:Core/Src/main.c ****   ST7735_BackLight_OFF();
  404              		.loc 1 113 3 view .LVU94
- 405 0028 FFF7FEFF 		bl	ST7735_Init
- 406              	.LVL30:
- 114:Core/Src/main.c ****   ST7735_BackLight_ON();
+ 405 0020 FFF7FEFF 		bl	W25QXX_InitConfig
+ 406              	.LVL28:
+ 114:Core/Src/main.c ****   ST7735_Init();
  407              		.loc 1 114 3 view .LVU95
- 408 002c 1F20     		movs	r0, #31
- 409 002e FFF7FEFF 		bl	ST7735_FillScreen
- 410              	.LVL31:
- 115:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
- 411              		.loc 1 115 3 view .LVU96
- 412 0032 FFF7FEFF 		bl	ST7735_BackLight_ON
- 413              	.LVL32:
- 116:Core/Src/main.c **** 
- 414              		.loc 1 116 3 view .LVU97
- 415 0036 0122     		movs	r2, #1
- 416 0038 8021     		movs	r1, #128
- 417 003a 1D48     		ldr	r0, .L26
- 418 003c FFF7FEFF 		bl	HAL_GPIO_WritePin
- 419              	.LVL33:
- 119:Core/Src/main.c **** 
- 420              		.loc 1 119 3 view .LVU98
- 421 0040 1C48     		ldr	r0, .L26+4
- 422 0042 FFF7FEFF 		bl	videoInit
- 423              	.LVL34:
+ 408 0024 FFF7FEFF 		bl	ST7735_BackLight_OFF
+ 409              	.LVL29:
+ 115:Core/Src/main.c ****   ST7735_FillScreen(ST7735_BLUE);
+ 410              		.loc 1 115 3 view .LVU96
+ 411 0028 FFF7FEFF 		bl	ST7735_Init
+ 412              	.LVL30:
+ 116:Core/Src/main.c ****   ST7735_BackLight_ON();
+ 413              		.loc 1 116 3 view .LVU97
+ 414 002c 1F20     		movs	r0, #31
+ 415 002e FFF7FEFF 		bl	ST7735_FillScreen
+ 416              	.LVL31:
+ 117:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
+ 417              		.loc 1 117 3 view .LVU98
+ 418 0032 FFF7FEFF 		bl	ST7735_BackLight_ON
+ 419              	.LVL32:
+ 118:Core/Src/main.c **** 
+ 420              		.loc 1 118 3 view .LVU99
+ 421 0036 0122     		movs	r2, #1
+ 422 0038 8021     		movs	r1, #128
+ 423 003a 1F48     		ldr	r0, .L27
+ 424 003c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 425              	.LVL33:
  121:Core/Src/main.c **** 
- 424              		.loc 1 121 3 view .LVU99
- 425 0046 1C49     		ldr	r1, .L26+8
- 426 0048 1C48     		ldr	r0, .L26+12
- 427 004a 0122     		movs	r2, #1
- 428 004c FFF7FEFF 		bl	HAL_UART_Receive_IT
- 429              	.LVL35:
- 430 0050 12E0     		b	.L22
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 31
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 31
 
 
- 431              	.L24:
- 135:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 432              		.loc 1 135 13 view .LVU100
- 135:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 433              		.loc 1 135 38 is_stmt 0 view .LVU101
- 434 0052 1B4B     		ldr	r3, .L26+16
- 435 0054 1B78     		ldrb	r3, [r3]
- 135:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 436              		.loc 1 135 15 view .LVU102
- 437 0056 012B     		cmp	r3, #1
- 438 0058 0ED1     		bne	.L22
- 135:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 439              		.loc 1 135 70 discriminator 1 view .LVU103
- 440 005a 1A4B     		ldr	r3, .L26+20
- 441 005c 1B78     		ldrb	r3, [r3]
- 135:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
- 442              		.loc 1 135 43 discriminator 1 view .LVU104
- 443 005e 012B     		cmp	r3, #1
- 444 0060 0AD1     		bne	.L22
- 136:Core/Src/main.c ****         xmodemNewPackComingFlag = 0;
- 445              		.loc 1 136 9 is_stmt 1 view .LVU105
- 446 0062 1949     		ldr	r1, .L26+24
- 447 0064 1948     		ldr	r0, .L26+28
- 448 0066 FFF7FEFF 		bl	xmodemProcessData
- 449              	.LVL36:
- 137:Core/Src/main.c ****       }
- 450              		.loc 1 137 9 view .LVU106
- 137:Core/Src/main.c ****       }
- 451              		.loc 1 137 33 is_stmt 0 view .LVU107
- 452 006a 164B     		ldr	r3, .L26+20
- 453 006c 0022     		movs	r2, #0
- 454 006e 1A70     		strb	r2, [r3]
- 455 0070 02E0     		b	.L22
- 456              	.L23:
- 140:Core/Src/main.c ****     } 
- 457              		.loc 1 140 8 is_stmt 1 view .LVU108
- 458 0072 1048     		ldr	r0, .L26+4
- 459 0074 FFF7FEFF 		bl	videoPlay
- 460              	.LVL37:
- 461              	.L22:
- 128:Core/Src/main.c ****   {
- 462              		.loc 1 128 3 view .LVU109
- 130:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
- 463              		.loc 1 130 5 view .LVU110
- 130:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
- 464              		.loc 1 130 8 is_stmt 0 view .LVU111
- 465 0078 154B     		ldr	r3, .L26+32
- 466 007a 1B78     		ldrb	r3, [r3]
- 130:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
- 467              		.loc 1 130 7 view .LVU112
- 468 007c 002B     		cmp	r3, #0
- 469 007e F8D0     		beq	.L23
- 131:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
- 470              		.loc 1 131 7 is_stmt 1 view .LVU113
- 131:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
- 471              		.loc 1 131 32 is_stmt 0 view .LVU114
- 472 0080 0F4B     		ldr	r3, .L26+16
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 32
+ 426              		.loc 1 121 3 view .LVU100
+ 427 0040 1E48     		ldr	r0, .L27+4
+ 428 0042 FFF7FEFF 		bl	videoInit
+ 429              	.LVL34:
+ 123:Core/Src/main.c **** 
+ 430              		.loc 1 123 3 view .LVU101
+ 431 0046 1E49     		ldr	r1, .L27+8
+ 432 0048 1E48     		ldr	r0, .L27+12
+ 433 004a 0122     		movs	r2, #1
+ 434 004c FFF7FEFF 		bl	HAL_UART_Receive_IT
+ 435              	.LVL35:
+ 436 0050 16E0     		b	.L22
+ 437              	.L26:
+ 134:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
+ 438              		.loc 1 134 7 view .LVU102
+ 134:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
+ 439              		.loc 1 134 32 is_stmt 0 view .LVU103
+ 440 0052 1D4B     		ldr	r3, .L27+16
+ 441 0054 1B78     		ldrb	r3, [r3]
+ 134:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
+ 442              		.loc 1 134 9 view .LVU104
+ 443 0056 002B     		cmp	r3, #0
+ 444 0058 1ED1     		bne	.L24
+ 135:Core/Src/main.c ****         ST7735_FillScreen(ST7735_BLACK);
+ 445              		.loc 1 135 9 is_stmt 1 view .LVU105
+ 446 005a 1C48     		ldr	r0, .L27+20
+ 447 005c FFF7FEFF 		bl	xmodemWaitTimeOut
+ 448              	.LVL36:
+ 136:Core/Src/main.c ****         ST7735_WriteString(0,0,"Download Mode...",Font_7x10,ST7735_WHITE,ST7735_BLACK);
+ 449              		.loc 1 136 9 view .LVU106
+ 450 0060 0020     		movs	r0, #0
+ 451 0062 FFF7FEFF 		bl	ST7735_FillScreen
+ 452              	.LVL37:
+ 137:Core/Src/main.c ****       }else if(xmodemDownloadingFlag == 1 && xmodemNewPackComingFlag == 1){
+ 453              		.loc 1 137 9 view .LVU107
+ 454 0066 1A4B     		ldr	r3, .L27+24
+ 455 0068 1A4A     		ldr	r2, .L27+28
+ 456 006a 0021     		movs	r1, #0
+ 457 006c 0291     		str	r1, [sp, #8]
+ 458 006e 1A49     		ldr	r1, .L27+32
+ 459 0070 0191     		str	r1, [sp, #4]
+ 460 0072 5968     		ldr	r1, [r3, #4]
+ 461 0074 0091     		str	r1, [sp]
+ 462 0076 1B68     		ldr	r3, [r3]
+ 463 0078 0021     		movs	r1, #0
+ 464 007a 0020     		movs	r0, #0
+ 465 007c FFF7FEFF 		bl	ST7735_WriteString
+ 466              	.LVL38:
+ 467              	.L22:
+ 130:Core/Src/main.c ****   {
+ 468              		.loc 1 130 3 view .LVU108
+ 133:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
+ 469              		.loc 1 133 5 view .LVU109
+ 133:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
+ 470              		.loc 1 133 27 is_stmt 0 view .LVU110
+ 471 0080 164B     		ldr	r3, .L27+36
+ 472 0082 1B78     		ldrb	r3, [r3]
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 32
 
 
- 473 0082 1B78     		ldrb	r3, [r3]
- 131:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
- 474              		.loc 1 131 9 view .LVU115
- 475 0084 002B     		cmp	r3, #0
- 476 0086 E4D1     		bne	.L24
- 132:Core/Src/main.c ****         ST7735_FillScreen(ST7735_BLACK);
- 477              		.loc 1 132 9 is_stmt 1 view .LVU116
- 478 0088 1048     		ldr	r0, .L26+28
- 479 008a FFF7FEFF 		bl	xmodemWaitTimeOut
- 480              	.LVL38:
- 133:Core/Src/main.c ****         ST7735_WriteString(0,0,"Download Mode...",Font_7x10,ST7735_WHITE,ST7735_BLACK);
- 481              		.loc 1 133 9 view .LVU117
- 482 008e 0020     		movs	r0, #0
- 483 0090 FFF7FEFF 		bl	ST7735_FillScreen
- 484              	.LVL39:
- 134:Core/Src/main.c ****       }else if(xmodemDownloadingFlag == 1 && xmodemNewPackComingFlag == 1){
- 485              		.loc 1 134 9 view .LVU118
- 486 0094 0F4B     		ldr	r3, .L26+36
- 487 0096 104A     		ldr	r2, .L26+40
- 488 0098 0021     		movs	r1, #0
- 489 009a 0291     		str	r1, [sp, #8]
- 490 009c 0F49     		ldr	r1, .L26+44
- 491 009e 0191     		str	r1, [sp, #4]
- 492 00a0 5968     		ldr	r1, [r3, #4]
- 493 00a2 0091     		str	r1, [sp]
- 494 00a4 1B68     		ldr	r3, [r3]
- 495 00a6 0021     		movs	r1, #0
- 496 00a8 0020     		movs	r0, #0
- 497 00aa FFF7FEFF 		bl	ST7735_WriteString
- 498              	.LVL40:
- 499 00ae E3E7     		b	.L22
- 500              	.L27:
- 501              		.align	2
- 502              	.L26:
- 503 00b0 00040050 		.word	1342178304
- 504 00b4 00000000 		.word	vidInfo
- 505 00b8 00000000 		.word	uart_rx_byte
- 506 00bc 00000000 		.word	huart1
- 507 00c0 00000000 		.word	xmodemDownloadingFlag
- 508 00c4 00000000 		.word	xmodemNewPackComingFlag
- 509 00c8 00000000 		.word	xmodemBuffer
- 510 00cc 00000000 		.word	xmodemHandle
- 511 00d0 00000000 		.word	xmodemDownloadMode
- 512 00d4 00000000 		.word	Font_7x10
- 513 00d8 00000000 		.word	.LC21
- 514 00dc FFFF0000 		.word	65535
- 515              		.cfi_endproc
- 516              	.LFE345:
- 518              		.section	.bss.cmdBuffer.0,"aw",%nobits
- 519              		.align	2
- 522              	cmdBuffer.0:
- 523 0000 00000000 		.space	10
- 523      00000000 
- 523      0000
- 524              		.section	.bss.cmdCharIndex.1,"aw",%nobits
- 527              	cmdCharIndex.1:
- 528 0000 00       		.space	1
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 33
+ 133:Core/Src/main.c ****       if(xmodemDownloadingFlag == 0){
+ 473              		.loc 1 133 7 view .LVU111
+ 474 0084 012B     		cmp	r3, #1
+ 475 0086 E4D0     		beq	.L26
+ 142:Core/Src/main.c ****        videoPlay(&vidInfo); 
+ 476              		.loc 1 142 11 is_stmt 1 view .LVU112
+ 142:Core/Src/main.c ****        videoPlay(&vidInfo); 
+ 477              		.loc 1 142 26 is_stmt 0 view .LVU113
+ 478 0088 154B     		ldr	r3, .L27+40
+ 479 008a 1B78     		ldrb	r3, [r3]
+ 142:Core/Src/main.c ****        videoPlay(&vidInfo); 
+ 480              		.loc 1 142 13 view .LVU114
+ 481 008c 012B     		cmp	r3, #1
+ 482 008e F7D1     		bne	.L22
+ 143:Core/Src/main.c ****     } 
+ 483              		.loc 1 143 8 is_stmt 1 view .LVU115
+ 484 0090 0A48     		ldr	r0, .L27+4
+ 485 0092 FFF7FEFF 		bl	videoPlay
+ 486              	.LVL39:
+ 487 0096 F3E7     		b	.L22
+ 488              	.L24:
+ 138:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 489              		.loc 1 138 13 view .LVU116
+ 138:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 490              		.loc 1 138 38 is_stmt 0 view .LVU117
+ 491 0098 0B4B     		ldr	r3, .L27+16
+ 492 009a 1B78     		ldrb	r3, [r3]
+ 138:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 493              		.loc 1 138 15 view .LVU118
+ 494 009c 012B     		cmp	r3, #1
+ 495 009e EFD1     		bne	.L22
+ 138:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 496              		.loc 1 138 70 discriminator 1 view .LVU119
+ 497 00a0 104B     		ldr	r3, .L27+44
+ 498 00a2 1B78     		ldrb	r3, [r3]
+ 138:Core/Src/main.c ****         xmodemProcessData(&xmodemHandle, xmodemBuffer);   
+ 499              		.loc 1 138 43 discriminator 1 view .LVU120
+ 500 00a4 012B     		cmp	r3, #1
+ 501 00a6 EBD1     		bne	.L22
+ 139:Core/Src/main.c ****         xmodemNewPackComingFlag = 0;
+ 502              		.loc 1 139 9 is_stmt 1 view .LVU121
+ 503 00a8 0F49     		ldr	r1, .L27+48
+ 504 00aa 0848     		ldr	r0, .L27+20
+ 505 00ac FFF7FEFF 		bl	xmodemProcessData
+ 506              	.LVL40:
+ 140:Core/Src/main.c ****       }
+ 507              		.loc 1 140 9 view .LVU122
+ 140:Core/Src/main.c ****       }
+ 508              		.loc 1 140 33 is_stmt 0 view .LVU123
+ 509 00b0 0C4B     		ldr	r3, .L27+44
+ 510 00b2 0022     		movs	r2, #0
+ 511 00b4 1A70     		strb	r2, [r3]
+ 512 00b6 E3E7     		b	.L22
+ 513              	.L28:
+ 514              		.align	2
+ 515              	.L27:
+ 516 00b8 00040050 		.word	1342178304
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 33
 
 
- 529              		.global	vidInfo
- 530              		.section	.bss.vidInfo,"aw",%nobits
- 531              		.align	2
- 534              	vidInfo:
- 535 0000 00000000 		.space	18
- 535      00000000 
- 535      00000000 
- 535      00000000 
- 535      0000
- 536              		.global	xmodemBuffer
- 537              		.section	.bss.xmodemBuffer,"aw",%nobits
- 538              		.align	2
- 541              	xmodemBuffer:
- 542 0000 00000000 		.space	256
- 542      00000000 
- 542      00000000 
- 542      00000000 
- 542      00000000 
- 543              		.global	xmodemHandle
- 544              		.section	.bss.xmodemHandle,"aw",%nobits
- 545              		.align	2
- 548              	xmodemHandle:
- 549 0000 00000000 		.space	48
- 549      00000000 
- 549      00000000 
- 549      00000000 
- 549      00000000 
- 550              		.global	rx_byte
- 551              		.section	.bss.rx_byte,"aw",%nobits
- 554              	rx_byte:
- 555 0000 00       		.space	1
- 556              		.global	uart_rx_byte
- 557              		.section	.bss.uart_rx_byte,"aw",%nobits
- 560              	uart_rx_byte:
- 561 0000 00       		.space	1
- 562              		.global	readTemp
- 563              		.section	.bss.readTemp,"aw",%nobits
- 564              		.align	2
- 567              	readTemp:
- 568 0000 00000000 		.space	256
- 568      00000000 
- 568      00000000 
- 568      00000000 
- 568      00000000 
- 569              		.global	FlashChipID
- 570              		.section	.bss.FlashChipID,"aw",%nobits
- 571              		.align	1
- 574              	FlashChipID:
- 575 0000 0000     		.space	2
- 576              		.text
- 577              	.Letext0:
- 578              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
- 579              		.file 4 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
- 580              		.file 5 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
- 581              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
- 582              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_rcc.h"
- 583              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 34
+ 517 00bc 00000000 		.word	vidInfo
+ 518 00c0 00000000 		.word	uart_rx_byte
+ 519 00c4 00000000 		.word	huart1
+ 520 00c8 00000000 		.word	xmodemDownloadingFlag
+ 521 00cc 00000000 		.word	xmodemHandle
+ 522 00d0 00000000 		.word	Font_7x10
+ 523 00d4 00000000 		.word	.LC22
+ 524 00d8 FFFF0000 		.word	65535
+ 525 00dc 00000000 		.word	xmodemDownloadMode
+ 526 00e0 00000000 		.word	vidPlayFlag
+ 527 00e4 00000000 		.word	xmodemNewPackComingFlag
+ 528 00e8 00000000 		.word	xmodemBuffer
+ 529              		.cfi_endproc
+ 530              	.LFE345:
+ 532              		.section	.bss.cmdBuffer.0,"aw",%nobits
+ 533              		.align	2
+ 536              	cmdBuffer.0:
+ 537 0000 00000000 		.space	10
+ 537      00000000 
+ 537      0000
+ 538              		.section	.bss.cmdCharIndex.1,"aw",%nobits
+ 541              	cmdCharIndex.1:
+ 542 0000 00       		.space	1
+ 543              		.global	vidPlayFlag
+ 544              		.section	.data.vidPlayFlag,"aw"
+ 547              	vidPlayFlag:
+ 548 0000 01       		.byte	1
+ 549              		.global	vidInfo
+ 550              		.section	.bss.vidInfo,"aw",%nobits
+ 551              		.align	2
+ 554              	vidInfo:
+ 555 0000 00000000 		.space	18
+ 555      00000000 
+ 555      00000000 
+ 555      00000000 
+ 555      0000
+ 556              		.global	xmodemBuffer
+ 557              		.section	.bss.xmodemBuffer,"aw",%nobits
+ 558              		.align	2
+ 561              	xmodemBuffer:
+ 562 0000 00000000 		.space	256
+ 562      00000000 
+ 562      00000000 
+ 562      00000000 
+ 562      00000000 
+ 563              		.global	xmodemHandle
+ 564              		.section	.bss.xmodemHandle,"aw",%nobits
+ 565              		.align	2
+ 568              	xmodemHandle:
+ 569 0000 00000000 		.space	48
+ 569      00000000 
+ 569      00000000 
+ 569      00000000 
+ 569      00000000 
+ 570              		.global	rx_byte
+ 571              		.section	.bss.rx_byte,"aw",%nobits
+ 574              	rx_byte:
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 34
 
 
- 584              		.file 9 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
- 585              		.file 10 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h"
- 586              		.file 11 "Drivers/VideoPlayer/Inc/vidplayer.h"
- 587              		.file 12 "Drivers/ST7735/Inc/fonts.h"
- 588              		.file 13 "Drivers/XModem/Inc/xmodem.h"
- 589              		.file 14 "Core/Inc/usart.h"
- 590              		.file 15 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
- 591              		.file 16 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/stdio.h"
- 592              		.file 17 "Drivers/ST7735/Inc/st7735.h"
- 593              		.file 18 "Drivers/SPI_Flash/Inc/flash.h"
- 594              		.file 19 "Core/Inc/adc.h"
- 595              		.file 20 "Core/Inc/spi.h"
- 596              		.file 21 "Core/Inc/dma.h"
- 597              		.file 22 "Core/Inc/gpio.h"
- 598              		.file 23 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
- 599              		.file 24 "<built-in>"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 35
+ 575 0000 00       		.space	1
+ 576              		.global	uart_rx_byte
+ 577              		.section	.bss.uart_rx_byte,"aw",%nobits
+ 580              	uart_rx_byte:
+ 581 0000 00       		.space	1
+ 582              		.global	readTemp
+ 583              		.section	.bss.readTemp,"aw",%nobits
+ 584              		.align	2
+ 587              	readTemp:
+ 588 0000 00000000 		.space	256
+ 588      00000000 
+ 588      00000000 
+ 588      00000000 
+ 588      00000000 
+ 589              		.global	FlashChipID
+ 590              		.section	.bss.FlashChipID,"aw",%nobits
+ 591              		.align	1
+ 594              	FlashChipID:
+ 595 0000 0000     		.space	2
+ 596              		.text
+ 597              	.Letext0:
+ 598              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 599              		.file 4 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 600              		.file 5 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 601              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 602              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_rcc.h"
+ 603              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
+ 604              		.file 9 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
+ 605              		.file 10 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h"
+ 606              		.file 11 "Drivers/VideoPlayer/Inc/vidplayer.h"
+ 607              		.file 12 "Drivers/ST7735/Inc/fonts.h"
+ 608              		.file 13 "Drivers/XModem/Inc/xmodem.h"
+ 609              		.file 14 "Core/Inc/usart.h"
+ 610              		.file 15 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
+ 611              		.file 16 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/stdio.h"
+ 612              		.file 17 "Drivers/ST7735/Inc/st7735.h"
+ 613              		.file 18 "Drivers/SPI_Flash/Inc/flash.h"
+ 614              		.file 19 "Core/Inc/adc.h"
+ 615              		.file 20 "Core/Inc/spi.h"
+ 616              		.file 21 "Core/Inc/dma.h"
+ 617              		.file 22 "Core/Inc/gpio.h"
+ 618              		.file 23 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
+ 619              		.file 24 "<built-in>"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 35
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:19     .rodata.HAL_UART_RxCpltCallback.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:26     .text.HAL_UART_RxCpltCallback:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:32     .text.HAL_UART_RxCpltCallback:00000000 HAL_UART_RxCpltCallback
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:184    .text.HAL_UART_RxCpltCallback:00000094 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:560    .bss.uart_rx_byte:00000000 uart_rx_byte
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:527    .bss.cmdCharIndex.1:00000000 cmdCharIndex.1
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:522    .bss.cmdBuffer.0:00000000 cmdBuffer.0
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:534    .bss.vidInfo:00000000 vidInfo
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:541    .bss.xmodemBuffer:00000000 xmodemBuffer
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:548    .bss.xmodemHandle:00000000 xmodemHandle
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:202    .text.Error_Handler:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:208    .text.Error_Handler:00000000 Error_Handler
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:240    .text.SystemClock_Config:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:246    .text.SystemClock_Config:00000000 SystemClock_Config
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:348    .text.SystemClock_Config:00000068 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:353    .rodata.main.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:357    .text.main:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:363    .text.main:00000000 main
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:503    .text.main:000000b0 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:519    .bss.cmdBuffer.0:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:528    .bss.cmdCharIndex.1:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:531    .bss.vidInfo:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:538    .bss.xmodemBuffer:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:545    .bss.xmodemHandle:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:554    .bss.rx_byte:00000000 rx_byte
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:555    .bss.rx_byte:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:561    .bss.uart_rx_byte:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:567    .bss.readTemp:00000000 readTemp
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:564    .bss.readTemp:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:574    .bss.FlashChipID:00000000 FlashChipID
-C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s:571    .bss.FlashChipID:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:19     .rodata.HAL_UART_RxCpltCallback.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:26     .text.HAL_UART_RxCpltCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:32     .text.HAL_UART_RxCpltCallback:00000000 HAL_UART_RxCpltCallback
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:189    .text.HAL_UART_RxCpltCallback:00000098 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:580    .bss.uart_rx_byte:00000000 uart_rx_byte
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:541    .bss.cmdCharIndex.1:00000000 cmdCharIndex.1
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:536    .bss.cmdBuffer.0:00000000 cmdBuffer.0
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:547    .data.vidPlayFlag:00000000 vidPlayFlag
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:554    .bss.vidInfo:00000000 vidInfo
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:561    .bss.xmodemBuffer:00000000 xmodemBuffer
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:568    .bss.xmodemHandle:00000000 xmodemHandle
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:208    .text.Error_Handler:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:214    .text.Error_Handler:00000000 Error_Handler
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:246    .text.SystemClock_Config:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:252    .text.SystemClock_Config:00000000 SystemClock_Config
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:354    .text.SystemClock_Config:00000068 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:359    .rodata.main.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:363    .text.main:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:369    .text.main:00000000 main
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:516    .text.main:000000b8 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:533    .bss.cmdBuffer.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:542    .bss.cmdCharIndex.1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:551    .bss.vidInfo:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:558    .bss.xmodemBuffer:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:565    .bss.xmodemHandle:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:574    .bss.rx_byte:00000000 rx_byte
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:575    .bss.rx_byte:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:581    .bss.uart_rx_byte:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:587    .bss.readTemp:00000000 readTemp
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:584    .bss.readTemp:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:594    .bss.FlashChipID:00000000 FlashChipID
+C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s:591    .bss.FlashChipID:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_UART_Receive_IT
@@ -2056,14 +2084,14 @@ W25QXX_InitConfig
 ST7735_BackLight_OFF
 ST7735_Init
 ST7735_FillScreen
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc3dFH2B.s 			page 36
+
+
 ST7735_BackLight_ON
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc6YDLBF.s 			page 36
-
-
 HAL_GPIO_WritePin
 videoInit
-xmodemProcessData
-videoPlay
 xmodemWaitTimeOut
 ST7735_WriteString
+videoPlay
+xmodemProcessData
 Font_7x10

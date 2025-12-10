@@ -203,8 +203,6 @@ void xmodemInit(XModem_Handle_t *hmodem, uint8_t *data, uint16_t vidWidth, uint1
     // 启动DMA接收（保持接收133字节的数据包缓冲）
     HAL_UART_Receive_DMA(&XMODEM_UART, data, 133);
 
-    xmodemDownloadMode = 1;
-
     // 发送 'C' 启动 CRC-mode 传输（等待第一个包）
     xmodemSendResponse(XMODEM_CRC);
 }

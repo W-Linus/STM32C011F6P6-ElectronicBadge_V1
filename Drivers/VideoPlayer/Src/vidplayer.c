@@ -32,7 +32,7 @@ void videoPlay(vidplayer_t *vidInfo){
 
     frameIntervalMs = 1000/(vidInfo->targetFPS);
 
-    for(uint8_t frame = 0; frame < (vidInfo->totalFrames); frame++){
+    for(uint16_t frame = 0; frame < (vidInfo->totalFrames); frame++){
         //循环放映每一帧
         currentTick = HAL_GetTick(); //获取本帧开始放映的时间
         ST7735_DrawImage_FromFlash(0, 0, 160, 80, 32+(frame*25600/*每一帧大小=160*80*2=25600（RGB565）*/), 0, 5);
@@ -40,13 +40,11 @@ void videoPlay(vidplayer_t *vidInfo){
         while((HAL_GetTick() - currentTick) < frameIntervalMs){
             /*空转，等下一帧播放时机到来*/
         }
-
         if((HAL_GetTick()-fpsTimerPrev)>=1000){
             printf("FPS:%d\r\n",fpsCounter+1);
             fpsCounter = 0;
             fpsTimerPrev = HAL_GetTick();
         }
-
     }
 }
 
