@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
   30:Core/Src/usart.c **** /* USART1 init function */
   31:Core/Src/usart.c **** 
   32:Core/Src/usart.c **** void MX_USART1_UART_Init(void)
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 2
 
 
   33:Core/Src/usart.c **** {
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
   64              		.loc 1 49 28 is_stmt 0 view .LVU16
   65 001c C361     		str	r3, [r0, #28]
   50:Core/Src/usart.c ****   huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 3
 
 
   66              		.loc 1 50 3 is_stmt 1 view .LVU17
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  105 0044 0848     		ldr	r0, .L10
  106 0046 FFF7FEFF 		bl	HAL_UARTEx_DisableFifoMode
  107              	.LVL3:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 4
 
 
  108              		.loc 1 65 6 discriminator 1 view .LVU34
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  152              	.LVL8:
  153              	.LFB346:
   74:Core/Src/usart.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 5
 
 
   75:Core/Src/usart.c **** void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
   90:Core/Src/usart.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
   91:Core/Src/usart.c ****     {
   92:Core/Src/usart.c ****       Error_Handler();
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 6
 
 
   93:Core/Src/usart.c ****     }
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  202              		.loc 1 88 40 is_stmt 0 view .LVU54
  203 0026 0123     		movs	r3, #1
  204 0028 0293     		str	r3, [sp, #8]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 7
 
 
   89:Core/Src/usart.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
   98:Core/Src/usart.c ****     /**USART1 GPIO Configuration
  245              		.loc 1 98 5 view .LVU69
  246 0056 019B     		ldr	r3, [sp, #4]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 8
 
 
  247              	.LBE3:
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  114:Core/Src/usart.c ****     hdma_usart1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
  284              		.loc 1 114 35 is_stmt 0 view .LVU87
  285 007e 8560     		str	r5, [r0, #8]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 9
 
 
  115:Core/Src/usart.c ****     hdma_usart1_rx.Init.MemInc = DMA_MINC_ENABLE;
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  129:Core/Src/usart.c ****     HAL_NVIC_EnableIRQ(USART1_IRQn);
  321              		.loc 1 129 5 view .LVU107
  322 009e 0022     		movs	r2, #0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 10
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 10
 
 
  323 00a0 0021     		movs	r1, #0
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  373 0002 0400     		movs	r4, r0
  139:Core/Src/usart.c **** 
  140:Core/Src/usart.c ****   if(uartHandle->Instance==USART1)
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 11
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 11
 
 
  374              		.loc 1 140 3 is_stmt 1 view .LVU114
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  402 001e C005     		lsls	r0, r0, #23
  403 0020 FFF7FEFF 		bl	HAL_GPIO_DeInit
  404              	.LVL26:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 12
 
 
  155:Core/Src/usart.c **** 
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  453              		.loc 1 169 3 view .LVU129
  454 000a 5B42     		rsbs	r3, r3, #0
  455 000c FFF7FEFF 		bl	HAL_UART_Transmit
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 13
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 13
 
 
  456              	.LVL32:
@@ -770,27 +770,27 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 1
  497              		.file 12 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart_ex.h"
  498              		.file 13 "Core/Inc/main.h"
  499              		.file 14 "<built-in>"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s 			page 14
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s 			page 14
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usart.c
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:19     .text.MX_USART1_UART_Init:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:25     .text.MX_USART1_UART_Init:00000000 MX_USART1_UART_Init
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:139    .text.MX_USART1_UART_Init:00000068 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:483    .bss.huart1:00000000 huart1
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:145    .text.HAL_UART_MspInit:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:151    .text.HAL_UART_MspInit:00000000 HAL_UART_MspInit
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:346    .text.HAL_UART_MspInit:000000bc $d
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:476    .bss.hdma_usart1_rx:00000000 hdma_usart1_rx
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:354    .text.HAL_UART_MspDeInit:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:360    .text.HAL_UART_MspDeInit:00000000 HAL_UART_MspDeInit
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:419    .text.HAL_UART_MspDeInit:00000034 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:426    .text._write:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:432    .text._write:00000000 _write
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:467    .text._write:00000014 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:473    .bss.hdma_usart1_rx:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccE4QD4M.s:480    .bss.huart1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:19     .text.MX_USART1_UART_Init:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:25     .text.MX_USART1_UART_Init:00000000 MX_USART1_UART_Init
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:139    .text.MX_USART1_UART_Init:00000068 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:483    .bss.huart1:00000000 huart1
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:145    .text.HAL_UART_MspInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:151    .text.HAL_UART_MspInit:00000000 HAL_UART_MspInit
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:346    .text.HAL_UART_MspInit:000000bc $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:476    .bss.hdma_usart1_rx:00000000 hdma_usart1_rx
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:354    .text.HAL_UART_MspDeInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:360    .text.HAL_UART_MspDeInit:00000000 HAL_UART_MspDeInit
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:419    .text.HAL_UART_MspDeInit:00000034 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:426    .text._write:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:432    .text._write:00000000 _write
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:467    .text._write:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:473    .bss.hdma_usart1_rx:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdoPKyv.s:480    .bss.huart1:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_UART_Init

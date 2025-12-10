@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
   52 0000 53544D33 		.ascii	"STM32VID\000"
   52      32564944 
   52      00
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 2
 
 
   53              		.section	.text.videoInit,"ax",%progbits
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  102              	.LVL7:
   12:Drivers/VideoPlayer/Src/vidplayer.c ****     if(strcmp(vidInfo->fileHeader, "STM32VID") != 0){
  103              		.loc 1 12 5 view .LVU12
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 3
 
 
  104              		.loc 1 12 8 is_stmt 0 view .LVU13
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  138              		.loc 1 16 89 view .LVU25
  139 0050 A87A     		ldrb	r0, [r5, #10]
   16:Drivers/VideoPlayer/Src/vidplayer.c ****         vidInfo->targetFPS = (((uint16_t)fileHeaderBuf[13]<<8) | (uint16_t)fileHeaderBuf[12]);
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 4
 
 
  140              		.loc 1 16 64 view .LVU26
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  180 0082 C046     		.align	2
  181              	.L6:
  182 0084 00000000 		.word	.LC0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 5
 
 
  183              		.cfi_endproc
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  228 000c FFF7FEFF 		bl	__aeabi_idiv
  229              	.LVL14:
  230              		.loc 1 33 21 view .LVU51
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 6
 
 
  231 0010 214B     		ldr	r3, .L14
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  280 0044 0021     		movs	r1, #0
  281 0046 0020     		movs	r0, #0
  282 0048 FFF7FEFF 		bl	ST7735_DrawImage_FromFlash
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 7
 
 
  283              	.LVL20:
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  326              		.loc 1 45 13 view .LVU81
  327              		.loc 1 45 24 is_stmt 0 view .LVU82
  328 0084 0023     		movs	r3, #0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 8
 
 
  329 0086 3370     		strb	r3, [r6]
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  368      3A25642C 
  369 008e 00       		.ascii	"\000"
  370 008f 00       		.align	2
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 9
 
 
  371              	.LC14:
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
   56:Drivers/VideoPlayer/Src/vidplayer.c ****         uint32_t amountToDelete = (vidHeight*vidWidth*frames*2)+32; 
   57:Drivers/VideoPlayer/Src/vidplayer.c ****         //每像素2字节，一帧大小=长*宽*2，乘以总帧数+文件头大小=总大小
   58:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("==========  Existed video file metadata ==========\r\n");
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 10
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 10
 
 
   59:Drivers/VideoPlayer/Src/vidplayer.c ****         printf("Width:%d, Height:%d, FPS:%d, Total frames:%d\r\n",vidWidth,vidHeight,FPS,frames);
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  456              		.loc 1 61 9 view .LVU105
  457 0042 FFF7FEFF 		bl	W25QXX_ChipErase
  458              	.LVL40:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 11
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 11
 
 
  459              	.LBE3:
@@ -639,33 +639,33 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 1
  503              		.file 8 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/string.h"
  504              		.file 9 "<built-in>"
  505              		.file 10 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s 			page 12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s 			page 12
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 vidplayer.c
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:19     .text.vidFlashRead:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:24     .text.vidFlashRead:00000000 vidFlashRead
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:50     .rodata.videoInit.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:54     .text.videoInit:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:60     .text.videoInit:00000000 videoInit
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:182    .text.videoInit:00000084 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:187    .rodata.videoPlay.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:191    .text.videoPlay:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:197    .text.videoPlay:00000000 videoPlay
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:350    .text.videoPlay:00000098 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:493    .bss.frameIntervalMs.3:00000000 frameIntervalMs.3
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:487    .bss.currentTick.2:00000000 currentTick.2
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:481    .bss.fpsCounter.1:00000000 fpsCounter.1
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:476    .bss.fpsTimerPrev.0:00000000 fpsTimerPrev.0
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:359    .rodata.videoDelete.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:374    .text.videoDelete:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:380    .text.videoDelete:00000000 videoDelete
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:465    .text.videoDelete:00000048 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:473    .bss.fpsTimerPrev.0:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:482    .bss.fpsCounter.1:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:484    .bss.currentTick.2:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccaN9kWk.s:490    .bss.frameIntervalMs.3:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:19     .text.vidFlashRead:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:24     .text.vidFlashRead:00000000 vidFlashRead
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:50     .rodata.videoInit.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:54     .text.videoInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:60     .text.videoInit:00000000 videoInit
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:182    .text.videoInit:00000084 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:187    .rodata.videoPlay.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:191    .text.videoPlay:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:197    .text.videoPlay:00000000 videoPlay
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:350    .text.videoPlay:00000098 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:493    .bss.frameIntervalMs.3:00000000 frameIntervalMs.3
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:487    .bss.currentTick.2:00000000 currentTick.2
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:481    .bss.fpsCounter.1:00000000 fpsCounter.1
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:476    .bss.fpsTimerPrev.0:00000000 fpsTimerPrev.0
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:359    .rodata.videoDelete.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:374    .text.videoDelete:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:380    .text.videoDelete:00000000 videoDelete
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:465    .text.videoDelete:00000048 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:473    .bss.fpsTimerPrev.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:482    .bss.fpsCounter.1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:484    .bss.currentTick.2:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEvV2kA.s:490    .bss.frameIntervalMs.3:00000000 $d
 
 UNDEFINED SYMBOLS
 W25QXX_ReadData

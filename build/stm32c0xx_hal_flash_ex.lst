@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
   31:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        (+) Single bank memory organization
   32:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****        (+) PCROP protection
   33:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 2
 
 
   34:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****                         ##### How to use this driver #####
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
   88:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private macro -------------------------------------------------------------*/
   89:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private variables ---------------------------------------------------------*/
   90:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /* Private function prototypes -----------------------------------------------*/
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 3
 
 
   91:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /** @defgroup FLASHEx_Private_Functions FLASHEx Private Functions
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  145:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   assert_param(IS_FLASH_TYPEERASE(pEraseInit->TypeErase));
  146:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  147:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   /* Process Locked */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 4
 
 
  148:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   __HAL_LOCK(&pFlash);
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  202:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  pEraseInit Pointer to an @ref FLASH_EraseInitTypeDef structure that
  203:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         contains the configuration information for the erasing.
  204:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval HAL Status
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 5
 
 
  205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  259:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Program Option bytes.
  260:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  pOBInit Pointer to an @ref FLASH_OBProgramInitTypeDef structure that
  261:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         contains the configuration information for the programming.
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 6
 
 
  262:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   To configure any option bytes, the option lock bit OPTLOCK must be
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  316:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Check the parameters */
  317:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     assert_param(IS_OB_PCROP_CONFIG(pOBInit->PCROPConfig));
  318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 7
 
 
  319:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     if ((pOBInit->PCROPConfig & (OB_PCROP_ZONE_A | OB_PCROP_RDP_ERASE)) != 0x00U)
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  373:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** void HAL_FLASHEx_OBGetConfig(FLASH_OBProgramInitTypeDef *pOBInit)
  374:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
  375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   pOBInit->OptionType = OPTIONBYTE_ALL;
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 8
 
 
  376:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  430:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Force Empty check value.
  431:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @note   Allows to modify program empty check value in order to force this
  432:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         infrmation in Flash Interface, for all next reset that do not launch
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 9
 
 
  433:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         Option Byte Loader.
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  482:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   FLASH->CR |= (FLASH_CR_STRT | FLASH_CR_MER1);
   31              		.loc 1 482 3 view .LVU1
   32              		.loc 1 482 8 is_stmt 0 view .LVU2
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 10
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 10
 
 
   33 0000 024A     		ldr	r2, .L2
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  513:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
  514:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Disable instruction cache  */
  515:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     __HAL_FLASH_INSTRUCTION_CACHE_DISABLE();
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 11
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 11
 
 
  516:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     /* Reset instruction cache */
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
   75              		.loc 1 553 68 view .LVU13
   76 0006 0A43     		orrs	r2, r1
   77              		.loc 1 553 19 view .LVU14
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 12
 
 
   78 0008 034B     		ldr	r3, .L7
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  571:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_STOP,
  572:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_STANDBY,
  573:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_nRST_SHUTDOWN,
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 13
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 13
 
 
  574:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_IWDG_SW,
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  135 0006 FF25     		movs	r5, #255
  136 0008 2843     		orrs	r0, r5
  137              	.LVL6:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 14
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 14
 
 
  138              		.loc 1 605 8 view .LVU31
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  174              	.LCFI1:
  175              		.cfi_def_cfa_offset 8
  176              		.cfi_offset 4, -8
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 15
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 15
 
 
  177              		.cfi_offset 14, -4
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  210              		.loc 1 646 5 is_stmt 1 view .LVU55
  211              		.loc 1 646 22 is_stmt 0 view .LVU56
  212 0018 064C     		ldr	r4, .L17
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 16
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 16
 
 
  213 001a 6162     		str	r1, [r4, #36]
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  249              		.align	2
  250              	.L17:
  251 0034 00200240 		.word	1073881088
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 17
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 17
 
 
  252              		.cfi_endproc
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  687:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   endoffset = ((PCROP1BEndAddr - FLASH_BASE) >> FLASH_PCROP_GRANULARITY_OFFSET);
  283              		.loc 1 687 3 is_stmt 1 view .LVU78
  284              		.loc 1 687 32 is_stmt 0 view .LVU79
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 18
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 18
 
 
  285 000a 6144     		add	r1, r1, ip
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  322              	.LCFI2:
  323              		.cfi_def_cfa_offset 12
  324              		.cfi_offset 4, -12
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 19
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 19
 
 
  325              		.cfi_offset 5, -8
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  721:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *             This parameter can be one of the following values:
  722:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *               @arg @ref OB_WRPAREA_ZONE_A Flash Zone A
  723:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *               @arg @ref OB_WRPAREA_ZONE_B Flash Zone B
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 20
 
 
  724:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param[out]  WRPStartOffset  Specifies the address where to copied the start page
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  400 0016 1360     		str	r3, [r2]
  401              	.L25:
  745:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   }
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 21
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 21
 
 
  746:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  754:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *            @arg @ref OB_RDP_LEVEL_2 Full chip protection
  755:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   */
  756:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** static uint32_t FLASH_OB_GetRDP(void)
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 22
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 22
 
 
  757:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** {
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  771:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH User Option Byte value.
  772:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @retval The FLASH User Option Bytes values. It will be a combination of all the following value
  773:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @arg @ref OB_USER_BOR_ENABLE,
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 23
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 23
 
 
  774:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         @ref OB_USER_BOR_LEVEL,
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  517              	.LFB362:
  797:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  798:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** /**
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 24
 
 
  799:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @brief  Return the FLASH PCROP Protection Option Bytes value.
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  555 001a A96A     		ldr	r1, [r5, #40]
  556              	.LVL40:
  816:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *PCROP1AEndAddr = ((pcrop & FLASH_PCROP1AER_PCROP1A_END) << FLASH_PCROP_GRANULARITY_OFFSET);
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 25
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 25
 
 
  557              		.loc 1 816 3 is_stmt 1 view .LVU149
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  826:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BStartAddr [out]  Specifies the address where to copied the start address
  827:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         of the 1B Proprietary code readout protection
  828:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   * @param  PCROP1BEndAddr [out]  Specifies the address where to copied the end address of
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 26
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 26
 
 
  829:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   *         the 1B Proprietary code readout protection
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  645              	.LVL46:
  646              		.loc 1 841 28 view .LVU176
  647 001e 1340     		ands	r3, r2
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 27
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 27
 
 
  648              		.loc 1 841 19 view .LVU177
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  689 0006 8023     		movs	r3, #128
  690 0008 5B02     		lsls	r3, r3, #9
  691 000a 1340     		ands	r3, r2
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 28
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 28
 
 
  692              		.loc 1 856 14 view .LVU186
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  739 000a 60D0     		beq	.L58
  279:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  740              		.loc 1 279 3 discriminator 2 view .LVU198
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 29
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 29
 
 
  741 000c 314B     		ldr	r3, .L71
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  778 002e 2368     		ldr	r3, [r4]
  314:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
  779              		.loc 1 314 6 view .LVU216
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 30
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 30
 
 
  780 0030 1B07     		lsls	r3, r3, #28
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  818              		.loc 1 356 3 is_stmt 1 view .LVU232
  356:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  819              		.loc 1 356 3 view .LVU233
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 31
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 31
 
 
  820 0054 1F4B     		ldr	r3, .L71
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  863              		.loc 1 305 5 is_stmt 1 view .LVU244
  305:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     FLASH_OB_OptrConfig(pOBInit->USERType, pOBInit->USERConfig, optr);
  864              		.loc 1 305 12 is_stmt 0 view .LVU245
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 32
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 32
 
 
  865 0082 FFF7FEFF 		bl	FLASH_OB_GetRDP
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  911              		.loc 1 349 5 is_stmt 1 view .LVU254
  349:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 33
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 33
 
 
  912              		.loc 1 349 14 is_stmt 0 view .LVU255
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  961              		.cfi_def_cfa_offset 8
  962              		.cfi_offset 4, -8
  963              		.cfi_offset 14, -4
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 34
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 34
 
 
  964 0002 0400     		movs	r4, r0
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1004              		.loc 1 389 3 view .LVU276
  1005 0036 2100     		movs	r1, r4
  1006 0038 2C31     		adds	r1, r1, #44
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 35
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 35
 
 
  1007 003a 2000     		movs	r0, r4
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1054 0002 1168     		ldr	r1, [r2]
  403:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** }
  1055              		.loc 1 403 14 view .LVU286
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 36
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 36
 
 
  1056 0004 8023     		movs	r3, #128
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1107              		.code	16
  1108              		.thumb_func
  1110              	HAL_FLASHEx_FlashEmptyCheck:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 37
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 37
 
 
  1111              	.LFB348:
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1156              		.loc 1 442 7 view .LVU303
  1157 0004 0349     		ldr	r1, .L86+4
  1158 0006 0B40     		ands	r3, r1
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 38
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 38
 
 
  1159              	.LVL86:
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1205              	.L90:
  1206 000e C046     		.align	2
  1207              	.L89:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 39
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 39
 
 
  1208 0010 00200240 		.word	1073881088
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1252              	.L93:
  1253              		.align	2
  1254              	.L92:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 40
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 40
 
 
  1255 0014 00200240 		.word	1073881088
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1300 0014 0022     		movs	r2, #0
  1301 0016 5A60     		str	r2, [r3, #4]
  154:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 41
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 41
 
 
  1302              		.loc 1 154 3 is_stmt 1 view .LVU337
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
  1340              		.loc 1 174 9 is_stmt 1 view .LVU354
  1341 003c 2000     		movs	r0, r4
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 42
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 42
 
 
  1342              	.LVL97:
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  188:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****     }
  1382              		.loc 1 188 7 view .LVU369
  1383 0062 064A     		ldr	r2, .L105+4
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 43
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 43
 
 
  1384 0064 5369     		ldr	r3, [r2, #20]
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1431              		.cfi_startproc
  1432              		@ args = 0, pretend = 0, frame = 0
  1433              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 44
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 44
 
 
  207:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1473 0022 051E     		subs	r5, r0, #0
  1474              	.LVL115:
  225:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 45
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 45
 
 
  1475              		.loc 1 225 3 is_stmt 1 view .LVU394
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1514              		.loc 1 247 31 is_stmt 0 view .LVU409
  1515 0048 6068     		ldr	r0, [r4, #4]
  1516              	.LVL119:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 46
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 46
 
 
  247:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c **** 
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1563              		.loc 1 512 7 is_stmt 0 view .LVU419
  1564 0000 0B4B     		ldr	r3, .L118
  1565 0002 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 47
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 47
 
 
  512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_flash_ex.c ****   {
@@ -2816,83 +2816,83 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 1
  1611              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
  1612              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
  1613              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_flash.h"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 48
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 48
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32c0xx_hal_flash_ex.c
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:19     .text.FLASH_MassErase:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:24     .text.FLASH_MassErase:00000000 FLASH_MassErase
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:45     .text.FLASH_MassErase:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:51     .text.FLASH_OB_WRPConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:56     .text.FLASH_OB_WRPConfig:00000000 FLASH_OB_WRPConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:100    .text.FLASH_OB_WRPConfig:00000018 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:105    .text.FLASH_OB_OptrConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:110    .text.FLASH_OB_OptrConfig:00000000 FLASH_OB_OptrConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:155    .text.FLASH_OB_OptrConfig:00000014 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:160    .text.FLASH_OB_PCROP1AConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:165    .text.FLASH_OB_PCROP1AConfig:00000000 FLASH_OB_PCROP1AConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:251    .text.FLASH_OB_PCROP1AConfig:00000034 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:256    .text.FLASH_OB_PCROP1BConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:261    .text.FLASH_OB_PCROP1BConfig:00000000 FLASH_OB_PCROP1BConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:303    .text.FLASH_OB_PCROP1BConfig:00000018 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:308    .text.FLASH_OB_SecMemConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:313    .text.FLASH_OB_SecMemConfig:00000000 FLASH_OB_SecMemConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:353    .text.FLASH_OB_SecMemConfig:00000014 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:359    .text.FLASH_OB_GetWRP:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:364    .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:430    .text.FLASH_OB_GetWRP:00000030 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:435    .text.FLASH_OB_GetRDP:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:440    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:472    .text.FLASH_OB_GetRDP:00000014 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:477    .text.FLASH_OB_GetUser:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:482    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:504    .text.FLASH_OB_GetUser:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:510    .text.FLASH_OB_GetPCROP1A:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:515    .text.FLASH_OB_GetPCROP1A:00000000 FLASH_OB_GetPCROP1A
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:590    .text.FLASH_OB_GetPCROP1A:0000003c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:596    .text.FLASH_OB_GetPCROP1B:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:601    .text.FLASH_OB_GetPCROP1B:00000000 FLASH_OB_GetPCROP1B
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:662    .text.FLASH_OB_GetPCROP1B:0000002c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:668    .text.FLASH_OB_GetSecMem:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:673    .text.FLASH_OB_GetSecMem:00000000 FLASH_OB_GetSecMem
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:706    .text.FLASH_OB_GetSecMem:00000018 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:711    .text.HAL_FLASHEx_OBProgram:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:717    .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:937    .text.HAL_FLASHEx_OBProgram:000000d4 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:945    .text.HAL_FLASHEx_OBGetConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:951    .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1033   .text.HAL_FLASHEx_OBGetConfig:00000058 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1038   .text.HAL_FLASHEx_EnableDebugger:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1044   .text.HAL_FLASHEx_EnableDebugger:00000000 HAL_FLASHEx_EnableDebugger
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1066   .text.HAL_FLASHEx_EnableDebugger:00000010 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1071   .text.HAL_FLASHEx_DisableDebugger:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1077   .text.HAL_FLASHEx_DisableDebugger:00000000 HAL_FLASHEx_DisableDebugger
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1098   .text.HAL_FLASHEx_DisableDebugger:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1104   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1110   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 HAL_FLASHEx_FlashEmptyCheck
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1131   .text.HAL_FLASHEx_FlashEmptyCheck:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1136   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1142   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 HAL_FLASHEx_ForceFlashEmpty
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1172   .text.HAL_FLASHEx_ForceFlashEmpty:00000010 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1178   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 $t
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s 			page 49
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:19     .text.FLASH_MassErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:24     .text.FLASH_MassErase:00000000 FLASH_MassErase
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:45     .text.FLASH_MassErase:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:51     .text.FLASH_OB_WRPConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:56     .text.FLASH_OB_WRPConfig:00000000 FLASH_OB_WRPConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:100    .text.FLASH_OB_WRPConfig:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:105    .text.FLASH_OB_OptrConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:110    .text.FLASH_OB_OptrConfig:00000000 FLASH_OB_OptrConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:155    .text.FLASH_OB_OptrConfig:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:160    .text.FLASH_OB_PCROP1AConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:165    .text.FLASH_OB_PCROP1AConfig:00000000 FLASH_OB_PCROP1AConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:251    .text.FLASH_OB_PCROP1AConfig:00000034 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:256    .text.FLASH_OB_PCROP1BConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:261    .text.FLASH_OB_PCROP1BConfig:00000000 FLASH_OB_PCROP1BConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:303    .text.FLASH_OB_PCROP1BConfig:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:308    .text.FLASH_OB_SecMemConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:313    .text.FLASH_OB_SecMemConfig:00000000 FLASH_OB_SecMemConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:353    .text.FLASH_OB_SecMemConfig:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:359    .text.FLASH_OB_GetWRP:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:364    .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:430    .text.FLASH_OB_GetWRP:00000030 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:435    .text.FLASH_OB_GetRDP:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:440    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:472    .text.FLASH_OB_GetRDP:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:477    .text.FLASH_OB_GetUser:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:482    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:504    .text.FLASH_OB_GetUser:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:510    .text.FLASH_OB_GetPCROP1A:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:515    .text.FLASH_OB_GetPCROP1A:00000000 FLASH_OB_GetPCROP1A
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:590    .text.FLASH_OB_GetPCROP1A:0000003c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:596    .text.FLASH_OB_GetPCROP1B:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:601    .text.FLASH_OB_GetPCROP1B:00000000 FLASH_OB_GetPCROP1B
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:662    .text.FLASH_OB_GetPCROP1B:0000002c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:668    .text.FLASH_OB_GetSecMem:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:673    .text.FLASH_OB_GetSecMem:00000000 FLASH_OB_GetSecMem
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:706    .text.FLASH_OB_GetSecMem:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:711    .text.HAL_FLASHEx_OBProgram:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:717    .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:937    .text.HAL_FLASHEx_OBProgram:000000d4 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:945    .text.HAL_FLASHEx_OBGetConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:951    .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1033   .text.HAL_FLASHEx_OBGetConfig:00000058 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1038   .text.HAL_FLASHEx_EnableDebugger:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1044   .text.HAL_FLASHEx_EnableDebugger:00000000 HAL_FLASHEx_EnableDebugger
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1066   .text.HAL_FLASHEx_EnableDebugger:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1071   .text.HAL_FLASHEx_DisableDebugger:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1077   .text.HAL_FLASHEx_DisableDebugger:00000000 HAL_FLASHEx_DisableDebugger
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1098   .text.HAL_FLASHEx_DisableDebugger:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1104   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1110   .text.HAL_FLASHEx_FlashEmptyCheck:00000000 HAL_FLASHEx_FlashEmptyCheck
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1131   .text.HAL_FLASHEx_FlashEmptyCheck:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1136   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1142   .text.HAL_FLASHEx_ForceFlashEmpty:00000000 HAL_FLASHEx_ForceFlashEmpty
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1172   .text.HAL_FLASHEx_ForceFlashEmpty:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1178   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 $t
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s 			page 49
 
 
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1184   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 HAL_FLASHEx_EnableSecMemProtection
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1208   .text.HAL_FLASHEx_EnableSecMemProtection:00000010 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1213   .text.FLASH_PageErase:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1219   .text.FLASH_PageErase:00000000 FLASH_PageErase
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1255   .text.FLASH_PageErase:00000014 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1261   .text.HAL_FLASHEx_Erase:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1267   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1415   .text.HAL_FLASHEx_Erase:00000078 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1421   .text.HAL_FLASHEx_Erase_IT:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1427   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1543   .text.HAL_FLASHEx_Erase_IT:00000064 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1549   .text.FLASH_FlushCaches:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1555   .text.FLASH_FlushCaches:00000000 FLASH_FlushCaches
-C:\Users\W_Linus\AppData\Local\Temp\ccAuehl6.s:1601   .text.FLASH_FlushCaches:00000030 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1184   .text.HAL_FLASHEx_EnableSecMemProtection:00000000 HAL_FLASHEx_EnableSecMemProtection
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1208   .text.HAL_FLASHEx_EnableSecMemProtection:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1213   .text.FLASH_PageErase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1219   .text.FLASH_PageErase:00000000 FLASH_PageErase
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1255   .text.FLASH_PageErase:00000014 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1261   .text.HAL_FLASHEx_Erase:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1267   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1415   .text.HAL_FLASHEx_Erase:00000078 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1421   .text.HAL_FLASHEx_Erase_IT:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1427   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1543   .text.HAL_FLASHEx_Erase_IT:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1549   .text.FLASH_FlushCaches:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1555   .text.FLASH_FlushCaches:00000000 FLASH_FlushCaches
+C:\Users\W_Linus\AppData\Local\Temp\ccnPRvUR.s:1601   .text.FLASH_FlushCaches:00000030 $d
 
 UNDEFINED SYMBOLS
 FLASH_WaitForLastOperation
