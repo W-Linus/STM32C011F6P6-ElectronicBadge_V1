@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
   30:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
   31:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** /** @addtogroup PWREx
   32:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @{
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 2
 
 
   33:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
   87:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief Disable the Power Voltage Monitoring for USB peripheral (power domain Vddio2)
   88:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @retval None
   89:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 3
 
 
   90:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisablePVMUSB(void)
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  144:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
  145:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       if ((sConfigPVM->Mode & PVM_FALLING_EDGE) == PVM_FALLING_EDGE)
  146:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 4
 
 
  147:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****         __HAL_PWR_PVM_EXTI_ENABLE_FALLING_EDGE();
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  172:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   */
  173:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** void HAL_PWREx_DisableInternalWakeUpLine(void)
  174:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 5
 
 
   58              		.loc 1 174 1 is_stmt 1 view -0
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  199:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** {
   90              		.loc 1 199 1 is_stmt 1 view -0
   91              		.cfi_startproc
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 6
 
 
   92              		@ args = 0, pretend = 0, frame = 0
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  127 0022 14E0     		b	.L12
  128              	.LVL4:
  129              	.L9:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 7
 
 
  205:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  163 0046 5A6A     		ldr	r2, [r3, #36]
  164 0048 8A43     		bics	r2, r1
  165 004a 5A62     		str	r2, [r3, #36]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 8
 
 
  210:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  207              	.LVL12:
  208              	.LFB345:
  239:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 9
 
 
  240:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  232 0016 0020     		movs	r0, #0
  233              	.LVL13:
  234              		.loc 1 269 7 view .LVU45
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 10
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 10
 
 
  235 0018 10E0     		b	.L23
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  270 0034 136A     		ldr	r3, [r2, #32]
  271 0036 8B43     		bics	r3, r1
  272 0038 1362     		str	r3, [r2, #32]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 11
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 11
 
 
  265:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  293:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @brief  Enable GPIO pull-down state in Standby and Shutdown modes.
  294:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   Set the relevant PDy bit of PWR_PDCRx register to configure the I/O in
  295:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   *         pull-down state in Standby and Shutdown modes.
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 12
 
 
  296:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   * @note   This state is effective in Standby and Shutdown modes only if APC bit
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  334 0016 9A6A     		ldr	r2, [r3, #40]
  335 0018 8A43     		bics	r2, r1
  336 001a 9A62     		str	r2, [r3, #40]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 13
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 13
 
 
  328:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****       break;
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  370              	.LVL30:
  371              	.L37:
  318:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 14
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 14
 
 
  372              		.loc 1 318 3 view .LVU82
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  409              		.loc 1 313 21 is_stmt 0 view .LVU93
  410 005e 0020     		movs	r0, #0
  411              	.LVL35:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 15
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 15
 
 
  333:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** #if defined (GPIOD)
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  444 0008 13D0     		beq	.L43
  445 000a 0128     		cmp	r0, #1
  446 000c 05D1     		bne	.L47
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 16
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 16
 
 
  375:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   {
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  476              		.loc 1 369 21 is_stmt 0 view .LVU109
  477 002a 0020     		movs	r0, #0
  478              	.LVL41:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 17
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 17
 
 
  479              		.loc 1 394 7 view .LVU110
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  516 0048 F8E7     		b	.L45
  517              	.L50:
  518 004a C046     		.align	2
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 18
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 18
 
 
  519              	.L49:
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  560              		.thumb_func
  562              	HAL_PWREx_DisablePullUpPullDownConfig:
  563              	.LFB349:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 19
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 19
 
 
  419:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  597              		.cfi_startproc
  598              		@ args = 0, pretend = 0, frame = 0
  599              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 20
 
 
  600              		@ link register save eliminated.
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  637 0000 024A     		ldr	r2, .L61
  638 0002 1368     		ldr	r3, [r2]
  639              		.loc 1 460 12 view .LVU138
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 21
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 21
 
 
  640 0004 8343     		bics	r3, r0
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  672 000a 0B43     		orrs	r3, r1
  673 000c 1360     		str	r3, [r2]
  485:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 22
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 22
 
 
  486:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   /* Set SLEEPDEEP bit of Cortex System Control Register */
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  509:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****   [..]
  510:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    This subsection provides functions allowing to
  511:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    (+) Write a data in a specified PWR Backup data register
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 23
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 23
 
 
  512:Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_pwr_ex.c ****    (+) Read a data in a specified PWR Backup data register
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  735              	.LFE353:
  737              		.section	.text.HAL_PWREx_BKUPRead,"ax",%progbits
  738              		.align	1
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 24
 
 
  739              		.global	HAL_PWREx_BKUPRead
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  773              	.L70:
  774 000c 70700040 		.word	1073770608
  775              		.cfi_endproc
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 25
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 25
 
 
  776              	.LFE354:
@@ -1449,49 +1449,49 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 1
  782              		.file 4 "Drivers/CMSIS/Include/core_cm0plus.h"
  783              		.file 5 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
  784              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s 			page 26
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s 			page 26
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32c0xx_hal_pwr_ex.c
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:19     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:25     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 HAL_PWREx_EnableInternalWakeUpLine
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:45     .text.HAL_PWREx_EnableInternalWakeUpLine:00000010 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:50     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:56     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 HAL_PWREx_DisableInternalWakeUpLine
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:75     .text.HAL_PWREx_DisableInternalWakeUpLine:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:81     .text.HAL_PWREx_EnableGPIOPullUp:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:87     .text.HAL_PWREx_EnableGPIOPullUp:00000000 HAL_PWREx_EnableGPIOPullUp
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:195    .text.HAL_PWREx_EnableGPIOPullUp:00000064 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:200    .text.HAL_PWREx_DisableGPIOPullUp:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:206    .text.HAL_PWREx_DisableGPIOPullUp:00000000 HAL_PWREx_DisableGPIOPullUp
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:298    .text.HAL_PWREx_DisableGPIOPullUp:0000004c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:303    .text.HAL_PWREx_EnableGPIOPullDown:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:309    .text.HAL_PWREx_EnableGPIOPullDown:00000000 HAL_PWREx_EnableGPIOPullDown
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:417    .text.HAL_PWREx_EnableGPIOPullDown:00000064 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:422    .text.HAL_PWREx_DisableGPIOPullDown:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:428    .text.HAL_PWREx_DisableGPIOPullDown:00000000 HAL_PWREx_DisableGPIOPullDown
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:520    .text.HAL_PWREx_DisableGPIOPullDown:0000004c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:525    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:531    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 HAL_PWREx_EnablePullUpPullDownConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:551    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000010 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:556    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:562    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 HAL_PWREx_DisablePullUpPullDownConfig
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:581    .text.HAL_PWREx_DisablePullUpPullDownConfig:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:587    .text.HAL_PWREx_EnableFlashPowerDown:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:593    .text.HAL_PWREx_EnableFlashPowerDown:00000000 HAL_PWREx_EnableFlashPowerDown
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:615    .text.HAL_PWREx_EnableFlashPowerDown:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:620    .text.HAL_PWREx_DisableFlashPowerDown:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:626    .text.HAL_PWREx_DisableFlashPowerDown:00000000 HAL_PWREx_DisableFlashPowerDown
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:648    .text.HAL_PWREx_DisableFlashPowerDown:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:653    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:659    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 HAL_PWREx_EnterSHUTDOWNMode
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:692    .text.HAL_PWREx_EnterSHUTDOWNMode:0000001c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:698    .text.HAL_PWREx_BKUPWrite:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:704    .text.HAL_PWREx_BKUPWrite:00000000 HAL_PWREx_BKUPWrite
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:733    .text.HAL_PWREx_BKUPWrite:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:738    .text.HAL_PWREx_BKUPRead:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:744    .text.HAL_PWREx_BKUPRead:00000000 HAL_PWREx_BKUPRead
-C:\Users\W_Linus\AppData\Local\Temp\ccbL9dC2.s:774    .text.HAL_PWREx_BKUPRead:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:19     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:25     .text.HAL_PWREx_EnableInternalWakeUpLine:00000000 HAL_PWREx_EnableInternalWakeUpLine
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:45     .text.HAL_PWREx_EnableInternalWakeUpLine:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:50     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:56     .text.HAL_PWREx_DisableInternalWakeUpLine:00000000 HAL_PWREx_DisableInternalWakeUpLine
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:75     .text.HAL_PWREx_DisableInternalWakeUpLine:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:81     .text.HAL_PWREx_EnableGPIOPullUp:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:87     .text.HAL_PWREx_EnableGPIOPullUp:00000000 HAL_PWREx_EnableGPIOPullUp
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:195    .text.HAL_PWREx_EnableGPIOPullUp:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:200    .text.HAL_PWREx_DisableGPIOPullUp:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:206    .text.HAL_PWREx_DisableGPIOPullUp:00000000 HAL_PWREx_DisableGPIOPullUp
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:298    .text.HAL_PWREx_DisableGPIOPullUp:0000004c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:303    .text.HAL_PWREx_EnableGPIOPullDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:309    .text.HAL_PWREx_EnableGPIOPullDown:00000000 HAL_PWREx_EnableGPIOPullDown
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:417    .text.HAL_PWREx_EnableGPIOPullDown:00000064 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:422    .text.HAL_PWREx_DisableGPIOPullDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:428    .text.HAL_PWREx_DisableGPIOPullDown:00000000 HAL_PWREx_DisableGPIOPullDown
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:520    .text.HAL_PWREx_DisableGPIOPullDown:0000004c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:525    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:531    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000000 HAL_PWREx_EnablePullUpPullDownConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:551    .text.HAL_PWREx_EnablePullUpPullDownConfig:00000010 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:556    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:562    .text.HAL_PWREx_DisablePullUpPullDownConfig:00000000 HAL_PWREx_DisablePullUpPullDownConfig
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:581    .text.HAL_PWREx_DisablePullUpPullDownConfig:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:587    .text.HAL_PWREx_EnableFlashPowerDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:593    .text.HAL_PWREx_EnableFlashPowerDown:00000000 HAL_PWREx_EnableFlashPowerDown
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:615    .text.HAL_PWREx_EnableFlashPowerDown:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:620    .text.HAL_PWREx_DisableFlashPowerDown:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:626    .text.HAL_PWREx_DisableFlashPowerDown:00000000 HAL_PWREx_DisableFlashPowerDown
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:648    .text.HAL_PWREx_DisableFlashPowerDown:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:653    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:659    .text.HAL_PWREx_EnterSHUTDOWNMode:00000000 HAL_PWREx_EnterSHUTDOWNMode
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:692    .text.HAL_PWREx_EnterSHUTDOWNMode:0000001c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:698    .text.HAL_PWREx_BKUPWrite:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:704    .text.HAL_PWREx_BKUPWrite:00000000 HAL_PWREx_BKUPWrite
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:733    .text.HAL_PWREx_BKUPWrite:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:738    .text.HAL_PWREx_BKUPRead:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:744    .text.HAL_PWREx_BKUPRead:00000000 HAL_PWREx_BKUPRead
+C:\Users\W_Linus\AppData\Local\Temp\ccdBaXob.s:774    .text.HAL_PWREx_BKUPRead:0000000c $d
 
 NO UNDEFINED SYMBOLS

@@ -19,6 +19,8 @@
 #define ST7735_SPI_PORT hspi1
 extern SPI_HandleTypeDef ST7735_SPI_PORT;
 
+extern TIM_HandleTypeDef htim14;
+
 #define ST7735_RES_Pin       GPIO_PIN_3
 #define ST7735_RES_GPIO_Port GPIOA
 
@@ -265,4 +267,5 @@ void ST7735_WriteChinese(uint16_t x, uint16_t y, uint16_t ChineseIndex, uint8_t 
 void ST7735_DrawImageFromFlash(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint32_t flash_addr, uint8_t* buffer, uint16_t buffer_size);
 void ST7735_DrawImage_FromFlash(uint16_t x, uint16_t y,uint16_t w, uint16_t h,uint32_t flash_addr, uint8_t swap, uint16_t lines_per_read);
 void ST7735_SetVideoWindow(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t y1);
+void ST7735_SetBrightness(uint8_t brightness);
 #endif // __ST7735_H__

@@ -21,6 +21,7 @@
 #include "adc.h"
 #include "dma.h"
 #include "spi.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -62,6 +63,8 @@ uint8_t xmodemBuffer[256];
 vidplayer_t vidInfo;
 
 volatile uint8_t vidPlayFlag = 1;
+
+volatile uint8_t brightnessLevel = 9; // 0-20% 1-40% 2-60% 3-80% 4-100%
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -108,12 +111,14 @@ int main(void)
   MX_SPI1_Init();
   MX_USART1_UART_Init();
   MX_ADC1_Init();
+  MX_TIM14_Init();
   /* USER CODE BEGIN 2 */
+  HAL_TIM_PWM_Start(&htim14, TIM_CHANNEL_1);
 
   W25QXX_InitConfig();
   ST7735_BackLight_OFF();
   ST7735_Init();
-  ST7735_FillScreen(ST7735_BLUE);
+  ST7735_FillScreen(ST7735_BLACK);
   ST7735_BackLight_ON();
   HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
 
@@ -217,6 +222,17 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
             HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
         }
     }
+}
+
+void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_Pin){
+  if(GPIO_Pin == GPIO_PIN_6){
+    if(brightnessLevel >= 9){
+      brightnessLevel = 0;
+    }else{
+      brightnessLevel += 1;
+    }
+  }
+  ST7735_SetBrightness(brightnessLevel);
 }
 /* USER CODE END 4 */
 

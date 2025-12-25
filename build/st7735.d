@@ -30,6 +30,8 @@ build/st7735.o: Drivers/ST7735/Src/st7735.c \
  Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr_ex.h \
  Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h \
  Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi_ex.h \
+ Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h \
+ Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim_ex.h \
  Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h \
  Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart_ex.h \
  Drivers/ST7735/Inc/st7735.h Drivers/ST7735/Inc/fonts.h \
@@ -66,6 +68,8 @@ Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr.h:
 Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_pwr_ex.h:
 Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi.h:
 Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_spi_ex.h:
+Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h:
+Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim_ex.h:
 Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart.h:
 Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_uart_ex.h:
 Drivers/ST7735/Inc/st7735.h:

@@ -1,0 +1,599 @@
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"tim.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Core/Src/tim.c"
+  18              		.section	.text.HAL_TIM_Base_MspInit,"ax",%progbits
+  19              		.align	1
+  20              		.global	HAL_TIM_Base_MspInit
+  21              		.syntax unified
+  22              		.code	16
+  23              		.thumb_func
+  25              	HAL_TIM_Base_MspInit:
+  26              	.LVL0:
+  27              	.LFB346:
+   1:Core/Src/tim.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/tim.c **** /**
+   3:Core/Src/tim.c ****   ******************************************************************************
+   4:Core/Src/tim.c ****   * @file    tim.c
+   5:Core/Src/tim.c ****   * @brief   This file provides code for the configuration
+   6:Core/Src/tim.c ****   *          of the TIM instances.
+   7:Core/Src/tim.c ****   ******************************************************************************
+   8:Core/Src/tim.c ****   * @attention
+   9:Core/Src/tim.c ****   *
+  10:Core/Src/tim.c ****   * Copyright (c) 2025 STMicroelectronics.
+  11:Core/Src/tim.c ****   * All rights reserved.
+  12:Core/Src/tim.c ****   *
+  13:Core/Src/tim.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Core/Src/tim.c ****   * in the root directory of this software component.
+  15:Core/Src/tim.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Core/Src/tim.c ****   *
+  17:Core/Src/tim.c ****   ******************************************************************************
+  18:Core/Src/tim.c ****   */
+  19:Core/Src/tim.c **** /* USER CODE END Header */
+  20:Core/Src/tim.c **** /* Includes ------------------------------------------------------------------*/
+  21:Core/Src/tim.c **** #include "tim.h"
+  22:Core/Src/tim.c **** 
+  23:Core/Src/tim.c **** /* USER CODE BEGIN 0 */
+  24:Core/Src/tim.c **** 
+  25:Core/Src/tim.c **** /* USER CODE END 0 */
+  26:Core/Src/tim.c **** 
+  27:Core/Src/tim.c **** TIM_HandleTypeDef htim14;
+  28:Core/Src/tim.c **** 
+  29:Core/Src/tim.c **** /* TIM14 init function */
+  30:Core/Src/tim.c **** void MX_TIM14_Init(void)
+  31:Core/Src/tim.c **** {
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 2
+
+
+  32:Core/Src/tim.c **** 
+  33:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_Init 0 */
+  34:Core/Src/tim.c **** 
+  35:Core/Src/tim.c ****   /* USER CODE END TIM14_Init 0 */
+  36:Core/Src/tim.c **** 
+  37:Core/Src/tim.c ****   TIM_OC_InitTypeDef sConfigOC = {0};
+  38:Core/Src/tim.c **** 
+  39:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_Init 1 */
+  40:Core/Src/tim.c **** 
+  41:Core/Src/tim.c ****   /* USER CODE END TIM14_Init 1 */
+  42:Core/Src/tim.c ****   htim14.Instance = TIM14;
+  43:Core/Src/tim.c ****   htim14.Init.Prescaler = 48-1;
+  44:Core/Src/tim.c ****   htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
+  45:Core/Src/tim.c ****   htim14.Init.Period = 1000-1;
+  46:Core/Src/tim.c ****   htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  47:Core/Src/tim.c ****   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  48:Core/Src/tim.c ****   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
+  49:Core/Src/tim.c ****   {
+  50:Core/Src/tim.c ****     Error_Handler();
+  51:Core/Src/tim.c ****   }
+  52:Core/Src/tim.c ****   if (HAL_TIM_PWM_Init(&htim14) != HAL_OK)
+  53:Core/Src/tim.c ****   {
+  54:Core/Src/tim.c ****     Error_Handler();
+  55:Core/Src/tim.c ****   }
+  56:Core/Src/tim.c ****   sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  57:Core/Src/tim.c ****   sConfigOC.Pulse = 0;
+  58:Core/Src/tim.c ****   sConfigOC.OCPolarity = TIM_OCPOLARITY_LOW;
+  59:Core/Src/tim.c ****   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  60:Core/Src/tim.c ****   if (HAL_TIM_PWM_ConfigChannel(&htim14, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  61:Core/Src/tim.c ****   {
+  62:Core/Src/tim.c ****     Error_Handler();
+  63:Core/Src/tim.c ****   }
+  64:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_Init 2 */
+  65:Core/Src/tim.c **** 
+  66:Core/Src/tim.c ****   /* USER CODE END TIM14_Init 2 */
+  67:Core/Src/tim.c ****   HAL_TIM_MspPostInit(&htim14);
+  68:Core/Src/tim.c **** 
+  69:Core/Src/tim.c **** }
+  70:Core/Src/tim.c **** 
+  71:Core/Src/tim.c **** void HAL_TIM_Base_MspInit(TIM_HandleTypeDef* tim_baseHandle)
+  72:Core/Src/tim.c **** {
+  28              		.loc 1 72 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 8
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  33              		.loc 1 72 1 is_stmt 0 view .LVU1
+  34 0000 82B0     		sub	sp, sp, #8
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 8
+  73:Core/Src/tim.c **** 
+  74:Core/Src/tim.c ****   if(tim_baseHandle->Instance==TIM14)
+  37              		.loc 1 74 3 is_stmt 1 view .LVU2
+  38              		.loc 1 74 20 is_stmt 0 view .LVU3
+  39 0002 0268     		ldr	r2, [r0]
+  40              		.loc 1 74 5 view .LVU4
+  41 0004 074B     		ldr	r3, .L4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 3
+
+
+  42 0006 9A42     		cmp	r2, r3
+  43 0008 01D0     		beq	.L3
+  44              	.L1:
+  75:Core/Src/tim.c ****   {
+  76:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 0 */
+  77:Core/Src/tim.c **** 
+  78:Core/Src/tim.c ****   /* USER CODE END TIM14_MspInit 0 */
+  79:Core/Src/tim.c ****     /* TIM14 clock enable */
+  80:Core/Src/tim.c ****     __HAL_RCC_TIM14_CLK_ENABLE();
+  81:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  82:Core/Src/tim.c **** 
+  83:Core/Src/tim.c ****   /* USER CODE END TIM14_MspInit 1 */
+  84:Core/Src/tim.c ****   }
+  85:Core/Src/tim.c **** }
+  45              		.loc 1 85 1 view .LVU5
+  46 000a 02B0     		add	sp, sp, #8
+  47              		@ sp needed
+  48 000c 7047     		bx	lr
+  49              	.L3:
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  50              		.loc 1 80 5 is_stmt 1 view .LVU6
+  51              	.LBB2:
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  52              		.loc 1 80 5 view .LVU7
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  53              		.loc 1 80 5 view .LVU8
+  54 000e 064B     		ldr	r3, .L4+4
+  55 0010 1A6C     		ldr	r2, [r3, #64]
+  56 0012 8021     		movs	r1, #128
+  57 0014 0902     		lsls	r1, r1, #8
+  58 0016 0A43     		orrs	r2, r1
+  59 0018 1A64     		str	r2, [r3, #64]
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  60              		.loc 1 80 5 view .LVU9
+  61 001a 1B6C     		ldr	r3, [r3, #64]
+  62 001c 0B40     		ands	r3, r1
+  63 001e 0193     		str	r3, [sp, #4]
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  64              		.loc 1 80 5 view .LVU10
+  65 0020 019B     		ldr	r3, [sp, #4]
+  66              	.LBE2:
+  80:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspInit 1 */
+  67              		.loc 1 80 5 view .LVU11
+  68              		.loc 1 85 1 is_stmt 0 view .LVU12
+  69 0022 F2E7     		b	.L1
+  70              	.L5:
+  71              		.align	2
+  72              	.L4:
+  73 0024 00200040 		.word	1073750016
+  74 0028 00100240 		.word	1073876992
+  75              		.cfi_endproc
+  76              	.LFE346:
+  78              		.section	.text.HAL_TIM_MspPostInit,"ax",%progbits
+  79              		.align	1
+  80              		.global	HAL_TIM_MspPostInit
+  81              		.syntax unified
+  82              		.code	16
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 4
+
+
+  83              		.thumb_func
+  85              	HAL_TIM_MspPostInit:
+  86              	.LVL1:
+  87              	.LFB347:
+  86:Core/Src/tim.c **** void HAL_TIM_MspPostInit(TIM_HandleTypeDef* timHandle)
+  87:Core/Src/tim.c **** {
+  88              		.loc 1 87 1 is_stmt 1 view -0
+  89              		.cfi_startproc
+  90              		@ args = 0, pretend = 0, frame = 24
+  91              		@ frame_needed = 0, uses_anonymous_args = 0
+  92              		.loc 1 87 1 is_stmt 0 view .LVU14
+  93 0000 10B5     		push	{r4, lr}
+  94              	.LCFI1:
+  95              		.cfi_def_cfa_offset 8
+  96              		.cfi_offset 4, -8
+  97              		.cfi_offset 14, -4
+  98 0002 86B0     		sub	sp, sp, #24
+  99              	.LCFI2:
+ 100              		.cfi_def_cfa_offset 32
+ 101 0004 0400     		movs	r4, r0
+  88:Core/Src/tim.c **** 
+  89:Core/Src/tim.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 102              		.loc 1 89 3 is_stmt 1 view .LVU15
+ 103              		.loc 1 89 20 is_stmt 0 view .LVU16
+ 104 0006 1422     		movs	r2, #20
+ 105 0008 0021     		movs	r1, #0
+ 106 000a 01A8     		add	r0, sp, #4
+ 107              	.LVL2:
+ 108              		.loc 1 89 20 view .LVU17
+ 109 000c FFF7FEFF 		bl	memset
+ 110              	.LVL3:
+  90:Core/Src/tim.c ****   if(timHandle->Instance==TIM14)
+ 111              		.loc 1 90 3 is_stmt 1 view .LVU18
+ 112              		.loc 1 90 15 is_stmt 0 view .LVU19
+ 113 0010 2268     		ldr	r2, [r4]
+ 114              		.loc 1 90 5 view .LVU20
+ 115 0012 0D4B     		ldr	r3, .L9
+ 116 0014 9A42     		cmp	r2, r3
+ 117 0016 01D0     		beq	.L8
+ 118              	.L6:
+  91:Core/Src/tim.c ****   {
+  92:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspPostInit 0 */
+  93:Core/Src/tim.c **** 
+  94:Core/Src/tim.c ****   /* USER CODE END TIM14_MspPostInit 0 */
+  95:Core/Src/tim.c **** 
+  96:Core/Src/tim.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
+  97:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+  98:Core/Src/tim.c ****     PA4     ------> TIM14_CH1
+  99:Core/Src/tim.c ****     */
+ 100:Core/Src/tim.c ****     GPIO_InitStruct.Pin = GPIO_PIN_4;
+ 101:Core/Src/tim.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 102:Core/Src/tim.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 103:Core/Src/tim.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 104:Core/Src/tim.c ****     GPIO_InitStruct.Alternate = GPIO_AF4_TIM14;
+ 105:Core/Src/tim.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 106:Core/Src/tim.c **** 
+ 107:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspPostInit 1 */
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 5
+
+
+ 108:Core/Src/tim.c **** 
+ 109:Core/Src/tim.c ****   /* USER CODE END TIM14_MspPostInit 1 */
+ 110:Core/Src/tim.c ****   }
+ 111:Core/Src/tim.c **** 
+ 112:Core/Src/tim.c **** }
+ 119              		.loc 1 112 1 view .LVU21
+ 120 0018 06B0     		add	sp, sp, #24
+ 121              		@ sp needed
+ 122              	.LVL4:
+ 123              		.loc 1 112 1 view .LVU22
+ 124 001a 10BD     		pop	{r4, pc}
+ 125              	.LVL5:
+ 126              	.L8:
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 127              		.loc 1 96 5 is_stmt 1 view .LVU23
+ 128              	.LBB3:
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 129              		.loc 1 96 5 view .LVU24
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 130              		.loc 1 96 5 view .LVU25
+ 131 001c 0B4A     		ldr	r2, .L9+4
+ 132 001e 516B     		ldr	r1, [r2, #52]
+ 133 0020 0123     		movs	r3, #1
+ 134 0022 1943     		orrs	r1, r3
+ 135 0024 5163     		str	r1, [r2, #52]
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 136              		.loc 1 96 5 view .LVU26
+ 137 0026 526B     		ldr	r2, [r2, #52]
+ 138 0028 1340     		ands	r3, r2
+ 139 002a 0093     		str	r3, [sp]
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 140              		.loc 1 96 5 view .LVU27
+ 141 002c 009B     		ldr	r3, [sp]
+ 142              	.LBE3:
+  96:Core/Src/tim.c ****     /**TIM14 GPIO Configuration
+ 143              		.loc 1 96 5 view .LVU28
+ 100:Core/Src/tim.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 144              		.loc 1 100 5 view .LVU29
+ 100:Core/Src/tim.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 145              		.loc 1 100 25 is_stmt 0 view .LVU30
+ 146 002e 01A9     		add	r1, sp, #4
+ 147 0030 1023     		movs	r3, #16
+ 148 0032 0193     		str	r3, [sp, #4]
+ 101:Core/Src/tim.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 149              		.loc 1 101 5 is_stmt 1 view .LVU31
+ 101:Core/Src/tim.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 150              		.loc 1 101 26 is_stmt 0 view .LVU32
+ 151 0034 0E3B     		subs	r3, r3, #14
+ 152 0036 4B60     		str	r3, [r1, #4]
+ 102:Core/Src/tim.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 153              		.loc 1 102 5 is_stmt 1 view .LVU33
+ 103:Core/Src/tim.c ****     GPIO_InitStruct.Alternate = GPIO_AF4_TIM14;
+ 154              		.loc 1 103 5 view .LVU34
+ 104:Core/Src/tim.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 155              		.loc 1 104 5 view .LVU35
+ 104:Core/Src/tim.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 156              		.loc 1 104 31 is_stmt 0 view .LVU36
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 6
+
+
+ 157 0038 0233     		adds	r3, r3, #2
+ 158 003a 0B61     		str	r3, [r1, #16]
+ 105:Core/Src/tim.c **** 
+ 159              		.loc 1 105 5 is_stmt 1 view .LVU37
+ 160 003c A020     		movs	r0, #160
+ 161 003e C005     		lsls	r0, r0, #23
+ 162 0040 FFF7FEFF 		bl	HAL_GPIO_Init
+ 163              	.LVL6:
+ 164              		.loc 1 112 1 is_stmt 0 view .LVU38
+ 165 0044 E8E7     		b	.L6
+ 166              	.L10:
+ 167 0046 C046     		.align	2
+ 168              	.L9:
+ 169 0048 00200040 		.word	1073750016
+ 170 004c 00100240 		.word	1073876992
+ 171              		.cfi_endproc
+ 172              	.LFE347:
+ 174              		.section	.text.MX_TIM14_Init,"ax",%progbits
+ 175              		.align	1
+ 176              		.global	MX_TIM14_Init
+ 177              		.syntax unified
+ 178              		.code	16
+ 179              		.thumb_func
+ 181              	MX_TIM14_Init:
+ 182              	.LFB345:
+  31:Core/Src/tim.c **** 
+ 183              		.loc 1 31 1 is_stmt 1 view -0
+ 184              		.cfi_startproc
+ 185              		@ args = 0, pretend = 0, frame = 32
+ 186              		@ frame_needed = 0, uses_anonymous_args = 0
+ 187 0000 00B5     		push	{lr}
+ 188              	.LCFI3:
+ 189              		.cfi_def_cfa_offset 4
+ 190              		.cfi_offset 14, -4
+ 191 0002 89B0     		sub	sp, sp, #36
+ 192              	.LCFI4:
+ 193              		.cfi_def_cfa_offset 40
+  37:Core/Src/tim.c **** 
+ 194              		.loc 1 37 3 view .LVU40
+  37:Core/Src/tim.c **** 
+ 195              		.loc 1 37 22 is_stmt 0 view .LVU41
+ 196 0004 1C22     		movs	r2, #28
+ 197 0006 0021     		movs	r1, #0
+ 198 0008 01A8     		add	r0, sp, #4
+ 199 000a FFF7FEFF 		bl	memset
+ 200              	.LVL7:
+  42:Core/Src/tim.c ****   htim14.Init.Prescaler = 48-1;
+ 201              		.loc 1 42 3 is_stmt 1 view .LVU42
+  42:Core/Src/tim.c ****   htim14.Init.Prescaler = 48-1;
+ 202              		.loc 1 42 19 is_stmt 0 view .LVU43
+ 203 000e 1848     		ldr	r0, .L18
+ 204 0010 184B     		ldr	r3, .L18+4
+ 205 0012 0360     		str	r3, [r0]
+  43:Core/Src/tim.c ****   htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 206              		.loc 1 43 3 is_stmt 1 view .LVU44
+  43:Core/Src/tim.c ****   htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 207              		.loc 1 43 25 is_stmt 0 view .LVU45
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 7
+
+
+ 208 0014 2F23     		movs	r3, #47
+ 209 0016 4360     		str	r3, [r0, #4]
+  44:Core/Src/tim.c ****   htim14.Init.Period = 1000-1;
+ 210              		.loc 1 44 3 is_stmt 1 view .LVU46
+  44:Core/Src/tim.c ****   htim14.Init.Period = 1000-1;
+ 211              		.loc 1 44 27 is_stmt 0 view .LVU47
+ 212 0018 0023     		movs	r3, #0
+ 213 001a 8360     		str	r3, [r0, #8]
+  45:Core/Src/tim.c ****   htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+ 214              		.loc 1 45 3 is_stmt 1 view .LVU48
+  45:Core/Src/tim.c ****   htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+ 215              		.loc 1 45 22 is_stmt 0 view .LVU49
+ 216 001c 164A     		ldr	r2, .L18+8
+ 217 001e C260     		str	r2, [r0, #12]
+  46:Core/Src/tim.c ****   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ 218              		.loc 1 46 3 is_stmt 1 view .LVU50
+  46:Core/Src/tim.c ****   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ 219              		.loc 1 46 29 is_stmt 0 view .LVU51
+ 220 0020 0361     		str	r3, [r0, #16]
+  47:Core/Src/tim.c ****   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
+ 221              		.loc 1 47 3 is_stmt 1 view .LVU52
+  47:Core/Src/tim.c ****   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
+ 222              		.loc 1 47 33 is_stmt 0 view .LVU53
+ 223 0022 8361     		str	r3, [r0, #24]
+  48:Core/Src/tim.c ****   {
+ 224              		.loc 1 48 3 is_stmt 1 view .LVU54
+  48:Core/Src/tim.c ****   {
+ 225              		.loc 1 48 7 is_stmt 0 view .LVU55
+ 226 0024 FFF7FEFF 		bl	HAL_TIM_Base_Init
+ 227              	.LVL8:
+  48:Core/Src/tim.c ****   {
+ 228              		.loc 1 48 6 discriminator 1 view .LVU56
+ 229 0028 0028     		cmp	r0, #0
+ 230 002a 17D1     		bne	.L15
+ 231              	.L12:
+  52:Core/Src/tim.c ****   {
+ 232              		.loc 1 52 3 is_stmt 1 view .LVU57
+  52:Core/Src/tim.c ****   {
+ 233              		.loc 1 52 7 is_stmt 0 view .LVU58
+ 234 002c 1048     		ldr	r0, .L18
+ 235 002e FFF7FEFF 		bl	HAL_TIM_PWM_Init
+ 236              	.LVL9:
+  52:Core/Src/tim.c ****   {
+ 237              		.loc 1 52 6 discriminator 1 view .LVU59
+ 238 0032 0028     		cmp	r0, #0
+ 239 0034 15D1     		bne	.L16
+ 240              	.L13:
+  56:Core/Src/tim.c ****   sConfigOC.Pulse = 0;
+ 241              		.loc 1 56 3 is_stmt 1 view .LVU60
+  56:Core/Src/tim.c ****   sConfigOC.Pulse = 0;
+ 242              		.loc 1 56 20 is_stmt 0 view .LVU61
+ 243 0036 01A9     		add	r1, sp, #4
+ 244 0038 6023     		movs	r3, #96
+ 245 003a 0193     		str	r3, [sp, #4]
+  57:Core/Src/tim.c ****   sConfigOC.OCPolarity = TIM_OCPOLARITY_LOW;
+ 246              		.loc 1 57 3 is_stmt 1 view .LVU62
+  57:Core/Src/tim.c ****   sConfigOC.OCPolarity = TIM_OCPOLARITY_LOW;
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 8
+
+
+ 247              		.loc 1 57 19 is_stmt 0 view .LVU63
+ 248 003c 0023     		movs	r3, #0
+ 249 003e 4B60     		str	r3, [r1, #4]
+  58:Core/Src/tim.c ****   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+ 250              		.loc 1 58 3 is_stmt 1 view .LVU64
+  58:Core/Src/tim.c ****   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+ 251              		.loc 1 58 24 is_stmt 0 view .LVU65
+ 252 0040 0222     		movs	r2, #2
+ 253 0042 8A60     		str	r2, [r1, #8]
+  59:Core/Src/tim.c ****   if (HAL_TIM_PWM_ConfigChannel(&htim14, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+ 254              		.loc 1 59 3 is_stmt 1 view .LVU66
+  59:Core/Src/tim.c ****   if (HAL_TIM_PWM_ConfigChannel(&htim14, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+ 255              		.loc 1 59 24 is_stmt 0 view .LVU67
+ 256 0044 0B61     		str	r3, [r1, #16]
+  60:Core/Src/tim.c ****   {
+ 257              		.loc 1 60 3 is_stmt 1 view .LVU68
+  60:Core/Src/tim.c ****   {
+ 258              		.loc 1 60 7 is_stmt 0 view .LVU69
+ 259 0046 0A48     		ldr	r0, .L18
+ 260 0048 0022     		movs	r2, #0
+ 261 004a FFF7FEFF 		bl	HAL_TIM_PWM_ConfigChannel
+ 262              	.LVL10:
+  60:Core/Src/tim.c ****   {
+ 263              		.loc 1 60 6 discriminator 1 view .LVU70
+ 264 004e 0028     		cmp	r0, #0
+ 265 0050 0AD1     		bne	.L17
+ 266              	.L14:
+  67:Core/Src/tim.c **** 
+ 267              		.loc 1 67 3 is_stmt 1 view .LVU71
+ 268 0052 0748     		ldr	r0, .L18
+ 269 0054 FFF7FEFF 		bl	HAL_TIM_MspPostInit
+ 270              	.LVL11:
+  69:Core/Src/tim.c **** 
+ 271              		.loc 1 69 1 is_stmt 0 view .LVU72
+ 272 0058 09B0     		add	sp, sp, #36
+ 273              		@ sp needed
+ 274 005a 00BD     		pop	{pc}
+ 275              	.L15:
+  50:Core/Src/tim.c ****   }
+ 276              		.loc 1 50 5 is_stmt 1 view .LVU73
+ 277 005c FFF7FEFF 		bl	Error_Handler
+ 278              	.LVL12:
+ 279 0060 E4E7     		b	.L12
+ 280              	.L16:
+  54:Core/Src/tim.c ****   }
+ 281              		.loc 1 54 5 view .LVU74
+ 282 0062 FFF7FEFF 		bl	Error_Handler
+ 283              	.LVL13:
+ 284 0066 E6E7     		b	.L13
+ 285              	.L17:
+  62:Core/Src/tim.c ****   }
+ 286              		.loc 1 62 5 view .LVU75
+ 287 0068 FFF7FEFF 		bl	Error_Handler
+ 288              	.LVL14:
+ 289 006c F1E7     		b	.L14
+ 290              	.L19:
+ 291 006e C046     		.align	2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 9
+
+
+ 292              	.L18:
+ 293 0070 00000000 		.word	htim14
+ 294 0074 00200040 		.word	1073750016
+ 295 0078 E7030000 		.word	999
+ 296              		.cfi_endproc
+ 297              	.LFE345:
+ 299              		.section	.text.HAL_TIM_Base_MspDeInit,"ax",%progbits
+ 300              		.align	1
+ 301              		.global	HAL_TIM_Base_MspDeInit
+ 302              		.syntax unified
+ 303              		.code	16
+ 304              		.thumb_func
+ 306              	HAL_TIM_Base_MspDeInit:
+ 307              	.LVL15:
+ 308              	.LFB348:
+ 113:Core/Src/tim.c **** 
+ 114:Core/Src/tim.c **** void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef* tim_baseHandle)
+ 115:Core/Src/tim.c **** {
+ 309              		.loc 1 115 1 view -0
+ 310              		.cfi_startproc
+ 311              		@ args = 0, pretend = 0, frame = 0
+ 312              		@ frame_needed = 0, uses_anonymous_args = 0
+ 313              		@ link register save eliminated.
+ 116:Core/Src/tim.c **** 
+ 117:Core/Src/tim.c ****   if(tim_baseHandle->Instance==TIM14)
+ 314              		.loc 1 117 3 view .LVU77
+ 315              		.loc 1 117 20 is_stmt 0 view .LVU78
+ 316 0000 0268     		ldr	r2, [r0]
+ 317              		.loc 1 117 5 view .LVU79
+ 318 0002 054B     		ldr	r3, .L23
+ 319 0004 9A42     		cmp	r2, r3
+ 320 0006 00D0     		beq	.L22
+ 321              	.L20:
+ 118:Core/Src/tim.c ****   {
+ 119:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspDeInit 0 */
+ 120:Core/Src/tim.c **** 
+ 121:Core/Src/tim.c ****   /* USER CODE END TIM14_MspDeInit 0 */
+ 122:Core/Src/tim.c ****     /* Peripheral clock disable */
+ 123:Core/Src/tim.c ****     __HAL_RCC_TIM14_CLK_DISABLE();
+ 124:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspDeInit 1 */
+ 125:Core/Src/tim.c **** 
+ 126:Core/Src/tim.c ****   /* USER CODE END TIM14_MspDeInit 1 */
+ 127:Core/Src/tim.c ****   }
+ 128:Core/Src/tim.c **** }
+ 322              		.loc 1 128 1 view .LVU80
+ 323              		@ sp needed
+ 324 0008 7047     		bx	lr
+ 325              	.L22:
+ 123:Core/Src/tim.c ****   /* USER CODE BEGIN TIM14_MspDeInit 1 */
+ 326              		.loc 1 123 5 is_stmt 1 view .LVU81
+ 327 000a 044A     		ldr	r2, .L23+4
+ 328 000c 136C     		ldr	r3, [r2, #64]
+ 329 000e 0449     		ldr	r1, .L23+8
+ 330 0010 0B40     		ands	r3, r1
+ 331 0012 1364     		str	r3, [r2, #64]
+ 332              		.loc 1 128 1 is_stmt 0 view .LVU82
+ 333 0014 F8E7     		b	.L20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 10
+
+
+ 334              	.L24:
+ 335 0016 C046     		.align	2
+ 336              	.L23:
+ 337 0018 00200040 		.word	1073750016
+ 338 001c 00100240 		.word	1073876992
+ 339 0020 FF7FFFFF 		.word	-32769
+ 340              		.cfi_endproc
+ 341              	.LFE348:
+ 343              		.global	htim14
+ 344              		.section	.bss.htim14,"aw",%nobits
+ 345              		.align	2
+ 348              	htim14:
+ 349 0000 00000000 		.space	76
+ 349      00000000 
+ 349      00000000 
+ 349      00000000 
+ 349      00000000 
+ 350              		.text
+ 351              	.Letext0:
+ 352              		.file 2 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/machine/_default_types.h"
+ 353              		.file 3 "E:/Softwares/GCC_arm-none-eabi/14.3_rel1/arm-none-eabi/include/sys/_stdint.h"
+ 354              		.file 4 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
+ 355              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_def.h"
+ 356              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
+ 357              		.file 7 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_dma.h"
+ 358              		.file 8 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_tim.h"
+ 359              		.file 9 "Drivers/ST7735/Inc/st7735.h"
+ 360              		.file 10 "Core/Inc/main.h"
+ 361              		.file 11 "<built-in>"
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tim.c
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:19     .text.HAL_TIM_Base_MspInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:25     .text.HAL_TIM_Base_MspInit:00000000 HAL_TIM_Base_MspInit
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:73     .text.HAL_TIM_Base_MspInit:00000024 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:79     .text.HAL_TIM_MspPostInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:85     .text.HAL_TIM_MspPostInit:00000000 HAL_TIM_MspPostInit
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:169    .text.HAL_TIM_MspPostInit:00000048 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:175    .text.MX_TIM14_Init:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:181    .text.MX_TIM14_Init:00000000 MX_TIM14_Init
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:293    .text.MX_TIM14_Init:00000070 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:348    .bss.htim14:00000000 htim14
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:300    .text.HAL_TIM_Base_MspDeInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:306    .text.HAL_TIM_Base_MspDeInit:00000000 HAL_TIM_Base_MspDeInit
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:337    .text.HAL_TIM_Base_MspDeInit:00000018 $d
+C:\Users\W_Linus\AppData\Local\Temp\cc0NPliG.s:345    .bss.htim14:00000000 $d
+
+UNDEFINED SYMBOLS
+memset
+HAL_GPIO_Init
+HAL_TIM_Base_Init
+HAL_TIM_PWM_Init
+HAL_TIM_PWM_ConfigChannel
+Error_Handler

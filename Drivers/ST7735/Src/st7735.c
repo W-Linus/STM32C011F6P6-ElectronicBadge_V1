@@ -409,12 +409,14 @@ void ST7735_InvertColors(bool invert) {
 }
 
 void ST7735_BackLight_ON(void){
-	HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_RESET);
+  __HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+	//HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_RESET);
 }
 
 
 void ST7735_BackLight_OFF(void){
-	HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_SET);
+  __HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 0);
+	//HAL_GPIO_WritePin(ST7735_BackLight_GPIO_Port,ST7735_BackLight_Pin,GPIO_PIN_SET);
 }
 
 void ST7735_DrawImageFromFlash(uint16_t x, uint16_t y, uint16_t w, uint16_t h, 
@@ -516,4 +518,63 @@ void ST7735_SetVideoWindow(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t y1){
     ST7735_Select();
     ST7735_SetAddressWindow(x0, y0, x1, y1);
     ST7735_Unselect();
+}
+
+void ST7735_SetBrightness(uint8_t brightness){
+  switch(brightness){
+    case 0:
+    TIM14->CCR1 = 100-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 200-1);
+    break;
+
+    case 1:
+    TIM14->CCR1 = 200-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 400-1);
+    break;
+
+    case 2:
+    TIM14->CCR1 = 300-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 600-1);
+    break;
+
+    case 3:
+    TIM14->CCR1 = 400-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 800-1);
+    break;
+
+    case 4:
+    TIM14->CCR1 = 500-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+
+    case 5:
+    TIM14->CCR1 = 600-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+
+    case 6:
+    TIM14->CCR1 = 700-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+    
+    case 7:
+    TIM14->CCR1 = 800-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+    
+    case 8:
+    TIM14->CCR1 = 900-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+    
+    case 9:
+    TIM14->CCR1 = 1000-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+
+    default:
+    TIM14->CCR1 = 1000-1;
+    //__HAL_TIM_SET_COMPARE(&htim14, TIM_CHANNEL_1, 1000-1);
+    break;
+  }
 }

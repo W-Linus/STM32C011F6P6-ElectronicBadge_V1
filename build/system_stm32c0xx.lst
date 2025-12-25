@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
   30:Core/Src/system_stm32c0xx.c ****   *
   31:Core/Src/system_stm32c0xx.c ****   ******************************************************************************
   32:Core/Src/system_stm32c0xx.c ****   */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 2
 
 
   33:Core/Src/system_stm32c0xx.c **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
   87:Core/Src/system_stm32c0xx.c **** /*!< Uncomment the following line if you need to relocate your vector Table in
   88:Core/Src/system_stm32c0xx.c ****      Internal SRAM. */
   89:Core/Src/system_stm32c0xx.c **** //#define VECT_TAB_SRAM 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 3
 
 
   90:Core/Src/system_stm32c0xx.c **** #define VECT_TAB_OFFSET  0x0U /*!< Vector Table base offset field.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
   27              		.loc 1 143 1 view -0
   28              		.cfi_startproc
   29              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 4
 
 
   30              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
  173:Core/Src/system_stm32c0xx.c ****   *           - If SYSCLK source is LSE, SystemCoreClock will contain the LSE_VALUE
  174:Core/Src/system_stm32c0xx.c ****   *
  175:Core/Src/system_stm32c0xx.c ****   *         (**) HSI_VALUE is a constant defined in stm32c0xx_hal_conf.h file (default value
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 5
 
 
  176:Core/Src/system_stm32c0xx.c ****   *              48 MHz) but the real value may vary depending on the variations
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
   81              		.loc 1 205 7 is_stmt 1 view .LVU13
   82              		.loc 1 205 23 is_stmt 0 view .LVU14
   83 0014 124B     		ldr	r3, .L9+4
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 6
 
 
   84 0016 134A     		ldr	r2, .L9+8
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
  110              	.LVL2:
  111              	.L5:
  215:Core/Src/system_stm32c0xx.c ****       break;
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 7
 
 
  112              		.loc 1 215 7 is_stmt 1 view .LVU23
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
  153 005c 00100240 		.word	1073876992
  154 0060 00000000 		.word	SystemCoreClock
  155 0064 00127A00 		.word	8000000
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 8
 
 
  156 0068 00000000 		.word	AHBPrescTable
@@ -469,22 +469,22 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 1
  208              		.file 4 "Drivers/CMSIS/Include/core_cm0plus.h"
  209              		.file 5 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/system_stm32c0xx.h"
  210              		.file 6 "Drivers/CMSIS/Device/ST/STM32C0xx/Include/stm32c011xx.h"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s 			page 9
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 system_stm32c0xx.c
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:19     .text.SystemInit:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:25     .text.SystemInit:00000000 SystemInit
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:44     .text.SystemInit:0000000c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:49     .text.SystemCoreClockUpdate:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:55     .text.SystemCoreClockUpdate:00000000 SystemCoreClockUpdate
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:153    .text.SystemCoreClockUpdate:0000005c $d
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:202    .data.SystemCoreClock:00000000 SystemCoreClock
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:180    .rodata.AHBPrescTable:00000000 AHBPrescTable
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:166    .rodata.APBPrescTable:00000000 APBPrescTable
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:163    .rodata.APBPrescTable:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:177    .rodata.AHBPrescTable:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccmcvaWb.s:199    .data.SystemCoreClock:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:19     .text.SystemInit:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:25     .text.SystemInit:00000000 SystemInit
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:44     .text.SystemInit:0000000c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:49     .text.SystemCoreClockUpdate:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:55     .text.SystemCoreClockUpdate:00000000 SystemCoreClockUpdate
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:153    .text.SystemCoreClockUpdate:0000005c $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:202    .data.SystemCoreClock:00000000 SystemCoreClock
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:180    .rodata.AHBPrescTable:00000000 AHBPrescTable
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:166    .rodata.APBPrescTable:00000000 APBPrescTable
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:163    .rodata.APBPrescTable:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:177    .rodata.AHBPrescTable:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccEYfChd.s:199    .data.SystemCoreClock:00000000 $d
 
 NO UNDEFINED SYMBOLS

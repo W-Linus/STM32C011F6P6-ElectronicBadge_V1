@@ -69,8 +69,6 @@ void Error_Handler(void);
 #define LED_GPIO_Port GPIOB
 #define LCD_RESET_Pin GPIO_PIN_3
 #define LCD_RESET_GPIO_Port GPIOA
-#define LCD_BL_Pin GPIO_PIN_4
-#define LCD_BL_GPIO_Port GPIOA
 #define Flash_CS_Pin GPIO_PIN_5
 #define Flash_CS_GPIO_Port GPIOA
 #define LCD_DC_Pin GPIO_PIN_7
@@ -79,6 +77,7 @@ void Error_Handler(void);
 #define LCD_CS_GPIO_Port GPIOA
 #define button_Pin GPIO_PIN_6
 #define button_GPIO_Port GPIOB
+#define button_EXTI_IRQn EXTI4_15_IRQn
 
 /* USER CODE BEGIN Private defines */
 
