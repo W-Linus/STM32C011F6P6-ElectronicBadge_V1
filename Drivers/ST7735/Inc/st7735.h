@@ -164,24 +164,24 @@ extern TIM_HandleTypeDef htim14;
 */
 
 // mini 160x80, rotate left
-
-#define ST7735_IS_160X80 1
-#define ST7735_XSTART 0
-#define ST7735_YSTART 24
-#define ST7735_WIDTH  160
-#define ST7735_HEIGHT 80
-#define ST7735_ROTATION (ST7735_MADCTL_MX | ST7735_MADCTL_MV | ST7735_MADCTL_BGR)
-
-
-// mini 160x80, rotate right (默认使用这个配置)
 /*
 #define ST7735_IS_160X80 1
 #define ST7735_XSTART 0
 #define ST7735_YSTART 24
 #define ST7735_WIDTH  160
 #define ST7735_HEIGHT 80
-#define ST7735_ROTATION (ST7735_MADCTL_MY | ST7735_MADCTL_MV | ST7735_MADCTL_BGR)
+#define ST7735_ROTATION (ST7735_MADCTL_MX | ST7735_MADCTL_MV | ST7735_MADCTL_BGR)
 */
+
+// mini 160x80, rotate right (默认使用这个配置)
+
+#define ST7735_IS_160X80 1
+#define ST7735_XSTART 0
+#define ST7735_YSTART 24
+#define ST7735_WIDTH  160
+#define ST7735_HEIGHT 80
+#define ST7735_ROTATION (ST7735_MADCTL_MY | ST7735_MADCTL_MV | ST7735_MADCTL_BGR)
+
 /****************************/
 
 // 如果没有任何屏幕被定义，使用默认配置

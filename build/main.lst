@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
   16:Core/Src/main.c ****   ******************************************************************************
   17:Core/Src/main.c ****   */
   18:Core/Src/main.c **** /* USER CODE END Header */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 2
 
 
   19:Core/Src/main.c **** /* Includes ------------------------------------------------------------------*/
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
   73:Core/Src/main.c **** 
   74:Core/Src/main.c **** /* USER CODE END PFP */
   75:Core/Src/main.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 3
 
 
   76:Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  130:Core/Src/main.c ****     
  131:Core/Src/main.c ****   /* USER CODE END 2 */
  132:Core/Src/main.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 4
 
 
  133:Core/Src/main.c ****   /* Infinite loop */
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  187:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
  188:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV1;
  189:Core/Src/main.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 5
 
 
  190:Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  219:Core/Src/main.c ****                 cmdBuffer[cmdCharIndex] = rxByte;
  220:Core/Src/main.c ****                 cmdCharIndex++;
  221:Core/Src/main.c ****             }
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 6
 
 
  222:Core/Src/main.c ****             HAL_UART_Receive_IT(&huart1, &uart_rx_byte, 1);
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
   96              		.loc 1 220 17 is_stmt 1 view .LVU21
  220:Core/Src/main.c ****             }
   97              		.loc 1 220 29 is_stmt 0 view .LVU22
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 7
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 7
 
 
   98 002c 0132     		adds	r2, r2, #1
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  140 0052 1A70     		strb	r2, [r3]
  210:Core/Src/main.c ****                     xmodemDownloadMode = 1;
  141              		.loc 1 210 17 is_stmt 1 view .LVU36
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 8
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 8
 
 
  210:Core/Src/main.c ****                     xmodemDownloadMode = 1;
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  187              		.align	2
  188              	.L10:
  189 0098 00380140 		.word	1073821696
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 9
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 9
 
 
  190 009c 00000000 		.word	xmodemDownloadMode
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  236              		.loc 1 235 3 is_stmt 0 view .LVU51
  237 000a C0B2     		uxtb	r0, r0
  238 000c FFF7FEFF 		bl	ST7735_SetBrightness
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 10
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 10
 
 
  239              	.LVL17:
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  240:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
  241:Core/Src/main.c ****   * @retval None
  242:Core/Src/main.c ****   */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 11
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 11
 
 
  243:Core/Src/main.c **** void Error_Handler(void)
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
   40:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ASM
   41:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __ASM                                  __asm
   42:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 12
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 12
 
 
   43:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __INLINE
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
   97:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
   98:Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_WRITE { uint32_t v; };
   99:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 13
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 13
 
 
  100:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_WRITE(addr, val)    (void)((((struct T_UINT32_WRITE *)(void *)(addr))-
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  154:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
  155:Drivers/CMSIS/Include/cmsis_gcc.h ****   }
  156:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 14
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 14
 
 
  157:Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__zero_table_t const* pTable = &__zero_table_start__; pTable < &__zero_table_end__; ++pTable
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  211:Drivers/CMSIS/Include/cmsis_gcc.h **** /* Define macros for porting to both thumb1 and thumb2.
  212:Drivers/CMSIS/Include/cmsis_gcc.h ****  * For thumb1, use low register (r0-r7), specified by constraint "l"
  213:Drivers/CMSIS/Include/cmsis_gcc.h ****  * Otherwise, use general registers, specified by constraint "r" */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 15
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 15
 
 
  214:Drivers/CMSIS/Include/cmsis_gcc.h **** #if defined (__thumb__) && !defined (__thumb2__)
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  268:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  269:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __DSB(void)
  270:Drivers/CMSIS/Include/cmsis_gcc.h **** {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 16
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 16
 
 
  271:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("dsb 0xF":::"memory");
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  325:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  326:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE int16_t __REVSH(int16_t value)
  327:Drivers/CMSIS/Include/cmsis_gcc.h **** {
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 17
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 17
 
 
  328:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  382:Drivers/CMSIS/Include/cmsis_gcc.h ****   uint32_t s = (4U /*sizeof(v)*/ * 8U) - 1U; /* extra shift needed at end */
  383:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  384:Drivers/CMSIS/Include/cmsis_gcc.h ****   result = value;                      /* r will be reversed bits of v; first get LSB of v */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 18
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 18
 
 
  385:Drivers/CMSIS/Include/cmsis_gcc.h ****   for (value >>= 1U; value != 0U; value >>= 1U)
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  439:Drivers/CMSIS/Include/cmsis_gcc.h ****     /* Prior to GCC 4.8, "Q" will be expanded to [rx, #0] which is not
  440:Drivers/CMSIS/Include/cmsis_gcc.h ****        accepted by assembler. So has to use following less efficient pattern.
  441:Drivers/CMSIS/Include/cmsis_gcc.h ****     */
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 19
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 19
 
 
  442:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrexb %0, [%1]" : "=r" (result) : "r" (addr) : "memory" );
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  496:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  497:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("strexb %0, %2, %1" : "=&r" (result), "=Q" (*addr) : "r" ((uint32_t)value) );
  498:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 20
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 20
 
 
  499:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  553:Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1))    )
  554:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  555:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Signed Saturate
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 21
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 21
 
 
  556:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates a signed value.
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  610:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
  611:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  612:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 22
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 22
 
 
  613:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrbt %0, %1" : "=r" (result) : "Q" (*ptr) );
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  667:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __STRBT(uint8_t value, volatile uint8_t *ptr)
  668:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  669:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("strbt %1, %0" : "=Q" (*ptr) : "r" ((uint32_t)value) );
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 23
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 23
 
 
  670:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  724:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  725:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  726:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Unsigned Saturate
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 24
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 24
 
 
  727:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates an unsigned value.
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  781:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldah %0, %1" : "=r" (result) : "Q" (*ptr) : "memory" );
  782:Drivers/CMSIS/Include/cmsis_gcc.h ****    return ((uint16_t) result);
  783:Drivers/CMSIS/Include/cmsis_gcc.h **** }
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 25
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 25
 
 
  784:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  838:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire Exclusive (8 bit)
  839:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDAB exclusive instruction for 8 bit value.
  840:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 26
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 26
 
 
  841:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             value of type uint8_t at (*ptr)
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  895:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  896:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  897:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 27
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 27
 
 
  898:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  952:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  953:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  954:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 28
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 28
 
 
  955:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  335              		.loc 1 164 22 is_stmt 0 view .LVU69
  336 0004 05AC     		add	r4, sp, #20
  337 0006 1C22     		movs	r2, #28
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 29
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 29
 
 
  338 0008 0021     		movs	r1, #0
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  378              		.loc 1 176 6 discriminator 1 view .LVU83
  379 003e 0028     		cmp	r0, #0
  380 0040 0ED1     		bne	.L23
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 30
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 30
 
 
  183:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1;
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  419              	.L26:
  420              		.align	2
  421              	.L25:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 31
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 31
 
 
  422 0068 00200240 		.word	1073881088
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  467 0018 FFF7FEFF 		bl	MX_USART1_UART_Init
  468              	.LVL30:
  113:Core/Src/main.c ****   MX_TIM14_Init();
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 32
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 32
 
 
  469              		.loc 1 113 3 view .LVU107
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  513              	.L32:
  139:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
  514              		.loc 1 139 7 view .LVU118
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 33
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 33
 
 
  139:Core/Src/main.c ****         xmodemWaitTimeOut(&xmodemHandle);
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  557 0098 012B     		cmp	r3, #1
  558 009a F7D1     		bne	.L28
  148:Core/Src/main.c ****     } 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 34
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 34
 
 
  559              		.loc 1 148 8 is_stmt 1 view .LVU131
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  605 00f8 00000000 		.word	xmodemBuffer
  606              		.cfi_endproc
  607              	.LFE345:
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 35
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 35
 
 
  609              		.section	.bss.cmdBuffer.0,"aw",%nobits
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  667              		.align	2
  670              	readTemp:
  671 0000 00000000 		.space	256
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 36
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 36
 
 
  671      00000000 
@@ -2136,47 +2136,47 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 1
  702              		.file 24 "Core/Inc/gpio.h"
  703              		.file 25 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal.h"
  704              		.file 26 "<built-in>"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 37
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 37
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:19     .rodata.HAL_UART_RxCpltCallback.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:26     .text.HAL_UART_RxCpltCallback:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:32     .text.HAL_UART_RxCpltCallback:00000000 HAL_UART_RxCpltCallback
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:189    .text.HAL_UART_RxCpltCallback:00000098 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:663    .bss.uart_rx_byte:00000000 uart_rx_byte
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:618    .bss.cmdCharIndex.1:00000000 cmdCharIndex.1
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:613    .bss.cmdBuffer.0:00000000 cmdBuffer.0
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:630    .data.vidPlayFlag:00000000 vidPlayFlag
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:637    .bss.vidInfo:00000000 vidInfo
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:644    .bss.xmodemBuffer:00000000 xmodemBuffer
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:651    .bss.xmodemHandle:00000000 xmodemHandle
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:208    .text.HAL_GPIO_EXTI_Falling_Callback:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:214    .text.HAL_GPIO_EXTI_Falling_Callback:00000000 HAL_GPIO_EXTI_Falling_Callback
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:271    .text.HAL_GPIO_EXTI_Falling_Callback:00000030 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:624    .data.brightnessLevel:00000000 brightnessLevel
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:276    .text.Error_Handler:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:282    .text.Error_Handler:00000000 Error_Handler
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:314    .text.SystemClock_Config:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:320    .text.SystemClock_Config:00000000 SystemClock_Config
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:422    .text.SystemClock_Config:00000068 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:427    .rodata.main.str1.4:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:431    .text.main:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:437    .text.main:00000000 main
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:592    .text.main:000000c4 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:610    .bss.cmdBuffer.0:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:619    .bss.cmdCharIndex.1:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:634    .bss.vidInfo:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:641    .bss.xmodemBuffer:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:648    .bss.xmodemHandle:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:657    .bss.rx_byte:00000000 rx_byte
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:658    .bss.rx_byte:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:664    .bss.uart_rx_byte:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:670    .bss.readTemp:00000000 readTemp
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:667    .bss.readTemp:00000000 $d
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:677    .bss.FlashChipID:00000000 FlashChipID
-C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s:674    .bss.FlashChipID:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:19     .rodata.HAL_UART_RxCpltCallback.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:26     .text.HAL_UART_RxCpltCallback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:32     .text.HAL_UART_RxCpltCallback:00000000 HAL_UART_RxCpltCallback
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:189    .text.HAL_UART_RxCpltCallback:00000098 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:663    .bss.uart_rx_byte:00000000 uart_rx_byte
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:618    .bss.cmdCharIndex.1:00000000 cmdCharIndex.1
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:613    .bss.cmdBuffer.0:00000000 cmdBuffer.0
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:630    .data.vidPlayFlag:00000000 vidPlayFlag
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:637    .bss.vidInfo:00000000 vidInfo
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:644    .bss.xmodemBuffer:00000000 xmodemBuffer
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:651    .bss.xmodemHandle:00000000 xmodemHandle
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:208    .text.HAL_GPIO_EXTI_Falling_Callback:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:214    .text.HAL_GPIO_EXTI_Falling_Callback:00000000 HAL_GPIO_EXTI_Falling_Callback
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:271    .text.HAL_GPIO_EXTI_Falling_Callback:00000030 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:624    .data.brightnessLevel:00000000 brightnessLevel
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:276    .text.Error_Handler:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:282    .text.Error_Handler:00000000 Error_Handler
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:314    .text.SystemClock_Config:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:320    .text.SystemClock_Config:00000000 SystemClock_Config
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:422    .text.SystemClock_Config:00000068 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:427    .rodata.main.str1.4:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:431    .text.main:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:437    .text.main:00000000 main
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:592    .text.main:000000c4 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:610    .bss.cmdBuffer.0:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:619    .bss.cmdCharIndex.1:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:634    .bss.vidInfo:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:641    .bss.xmodemBuffer:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:648    .bss.xmodemHandle:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:657    .bss.rx_byte:00000000 rx_byte
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:658    .bss.rx_byte:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:664    .bss.uart_rx_byte:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:670    .bss.readTemp:00000000 readTemp
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:667    .bss.readTemp:00000000 $d
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:677    .bss.FlashChipID:00000000 FlashChipID
+C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s:674    .bss.FlashChipID:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_UART_Receive_IT
@@ -2196,7 +2196,7 @@ MX_GPIO_Init
 MX_DMA_Init
 MX_SPI1_Init
 MX_USART1_UART_Init
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccnlCh1q.s 			page 38
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccMk5DiQ.s 			page 38
 
 
 MX_ADC1_Init

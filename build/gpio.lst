@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 1
 
 
    1              		.cpu cortex-m0plus
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
   30:Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
   31:Core/Src/gpio.c **** /* USER CODE BEGIN 1 */
   32:Core/Src/gpio.c **** 
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 2
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 2
 
 
   33:Core/Src/gpio.c **** /* USER CODE END 1 */
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
   65 001e 5963     		str	r1, [r3, #52]
   66              		.loc 1 48 3 view .LVU6
   67 0020 596B     		ldr	r1, [r3, #52]
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 3
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 3
 
 
   68 0022 0A40     		ands	r2, r1
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
  112 005c 0393     		str	r3, [sp, #12]
   59:Core/Src/gpio.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
  113              		.loc 1 59 3 is_stmt 1 view .LVU19
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 4
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 4
 
 
  114              		.loc 1 59 24 is_stmt 0 view .LVU20
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
   74:Core/Src/gpio.c ****   GPIO_InitStruct.Pull = GPIO_PULLUP;
  154              		.loc 1 74 3 is_stmt 1 view .LVU39
  155              		.loc 1 74 24 is_stmt 0 view .LVU40
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 5
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 5
 
 
  156 0088 0595     		str	r5, [sp, #20]
@@ -287,14 +287,14 @@ ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 1
  193              		.file 5 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_gpio.h"
  194              		.file 6 "Drivers/STM32C0xx_HAL_Driver/Inc/stm32c0xx_hal_cortex.h"
  195              		.file 7 "<built-in>"
-ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s 			page 6
+ARM GAS  C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 gpio.c
-C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s:19     .text.MX_GPIO_Init:00000000 $t
-C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s:25     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
-C:\Users\W_Linus\AppData\Local\Temp\ccJfrfwC.s:182    .text.MX_GPIO_Init:000000ac $d
+C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s:19     .text.MX_GPIO_Init:00000000 $t
+C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s:25     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+C:\Users\W_Linus\AppData\Local\Temp\ccAcKUYO.s:182    .text.MX_GPIO_Init:000000ac $d
 
 UNDEFINED SYMBOLS
 memset
